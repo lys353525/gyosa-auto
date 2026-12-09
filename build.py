@@ -384,13 +384,15 @@ def post_card(post: dict) -> str:
 
 def page_shell(title: str, description: str, canonical: str, body: str,
                og_type: str = "website", head_extra: str = "",
-               active_cat: str = "", is_home: bool = False) -> str:
+               active_cat: str = "", is_home: bool = False,
+               body_class: str = "") -> str:
     brand = (
         f'<h1 class="brand"><a href="{rel("/")}">{esc(SITE_NAME)}</a></h1>'
         if is_home
         else f'<p class="brand"><a href="{rel("/")}">{esc(SITE_NAME)}</a></p>'
     )
     og_title = title if title == SITE_NAME else f"{title} · {SITE_NAME}"
+    body_attr = f' class="{esc(body_class)}"' if body_class else ""
     return f"""<!DOCTYPE html>
 <html lang="{esc(CFG.get('lang', 'ko'))}">
 <head>
@@ -416,13 +418,14 @@ def page_shell(title: str, description: str, canonical: str, body: str,
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{rel('/static/style.css')}">
 {head_extra}</head>
-<body>
+<body{body_attr}>
 <a class="skip" href="#main">본문으로 바로 가기</a>
 <header class="site-header">
   <div class="wrap">
     {brand}
     <p class="tagline">{esc(CFG.get('tagline', ''))}</p>
-    <nav class="chips" aria-label="카테고리">
+    <nav class="chips" aria-label="메뉴">
+      <a class="chip chip-tool" href="{rel('/tools/activity-report/')}">무료 도구</a>
 {category_chips(active_cat)}
     </nav>
   </div>
@@ -433,6 +436,7 @@ def page_shell(title: str, description: str, canonical: str, body: str,
 <footer class="site-footer">
   <div class="wrap">
     <nav class="foot-links" aria-label="바닥글">
+      <a href="{rel('/tools/activity-report/')}">도구</a>
       <a href="{rel('/about/')}">소개</a>
       <a href="{rel('/downloads/')}">자료실</a>
       <a href="{rel('/rss.xml')}">RSS</a>
@@ -478,6 +482,13 @@ def build_home(posts: list[dict]) -> str:
   <section class="post-list" aria-label="최근 글">
     <h2 class="section-title">최근 글</h2>
 {cards}
+  </section>
+
+  <section class="home-tool" aria-label="무료 도구">
+    <p class="kicker">무료 도구</p>
+    <h2>학생 활동보고서 양식 생성기</h2>
+    <p>활동 유형을 고르고 필요한 항목만 체크하면 A4 양식이 바로 만들어집니다. 설치도 로그인도 없이 브라우저에서 인쇄하거나 PDF로 저장하세요. 학생 개인정보는 입력받지 않습니다.</p>
+    <a class="btn" href="{rel('/tools/activity-report/')}">도구 열기</a>
   </section>
 
   <section class="topics" aria-label="다루는 주제">
@@ -607,7 +618,7 @@ def build_downloads(page: dict) -> str:
         badge = esc(item.get("status", ""))
         link = ""
         if item.get("url"):
-            label = "유페이퍼에서 보기" if paid else "내려받기"
+            label = item.get("label") or ("유페이퍼에서 보기" if paid else "내려받기")
             link = f'<a class="mini-btn" href="{esc(item["url"])}" rel="noopener"> {label}</a>'
         else:
             link = '<span class="mini-btn is-off">준비 중</span>'
@@ -663,6 +674,43 @@ def build_simple_page(page: dict, path: str, kicker: str = "") -> str:
     return page_shell(page["title"], page["description"], abs_url(path), body)
 
 
+def build_tool() -> str:
+    """학생 활동보고서 양식 생성기 — 정적 HTML + site 공통 껍데기."""
+    body = (ROOT / "templates" / "activity-report.html").read_text(encoding="utf-8")
+    body = body.replace("{{ROOT}}", ROOT_PATH)
+    desc = (
+        "활동 유형을 고르고 필요한 항목만 체크하면 학생이 직접 채울 A4 활동보고서 "
+        "양식이 만들어집니다. 설치와 로그인 없이 브라우저에서 인쇄하거나 PDF로 저장하세요."
+    )
+    tool_url = abs_url("/tools/activity-report/")
+    app_ld = {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "학생 활동보고서 양식 생성기",
+        "url": tool_url,
+        "description": desc,
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "웹 브라우저",
+        "inLanguage": "ko",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+        "publisher": {"@type": "Organization", "name": SITE_NAME},
+    }
+    head = (
+        f'<link rel="stylesheet" href="{rel("/static/tools/activity-report.css")}">\n'
+        f'<script defer src="{rel("/static/tools/activity-report.js")}"></script>\n'
+        f'<script type="application/ld+json">{json.dumps(app_ld, ensure_ascii=False)}</script>\n'
+    )
+    return page_shell(
+        "학생 활동보고서 양식 생성기",
+        desc,
+        tool_url,
+        body,
+        head_extra=head,
+        body_class="page-tool",
+    )
+
+
 def build_404() -> str:
     body = f"""  <section class="notfound">
     <p class="kicker">404</p>
@@ -710,7 +758,7 @@ def build_rss(posts: list[dict]) -> str:
 
 
 def build_sitemap(posts: list[dict]) -> str:
-    urls = [("/", None)]
+    urls = [("/", None), ("/tools/activity-report/", None)]
     urls += [("/about/", None), ("/downloads/", None)]
     filled = {p["category"] for p in posts}
     urls += [(f"/category/{c['slug']}/", None) for c in CATEGORIES if c["slug"] in filled]
@@ -765,6 +813,13 @@ def main() -> int:
         target.write_text(text, encoding="utf-8")
         written += 1
 
+    def copy_asset(src: Path) -> None:
+        nonlocal written
+        target = DIST / "static" / src.relative_to(STATIC)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, target)
+        written += 1
+
     # 홈
     write("index.html", build_home(posts))
 
@@ -786,13 +841,17 @@ def main() -> int:
     downloads = load_page("downloads")
     write("downloads/index.html", build_downloads(downloads))
 
+    write("tools/activity-report/index.html", build_tool())
+
     write("404.html", build_404())
     write("rss.xml", build_rss(posts))
     write("sitemap.xml", build_sitemap(posts))
     write("robots.txt", build_robots())
     write(".nojekyll", "")
-    write("static/style.css", (STATIC / "style.css").read_text(encoding="utf-8"))
     write("static/favicon.svg", FAVICON)
+    for src in sorted(STATIC.rglob("*")):
+        if src.is_file():
+            copy_asset(src)
 
     print(f"빌드 완료: {written}개 파일, 공개 글 {len(posts)}편"
           + (f", 초안 {len(drafts)}편(제외)" if drafts else ""))

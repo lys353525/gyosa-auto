@@ -1,0 +1,88 @@
+<div class="tool-head">
+  <p class="kicker">무료 도구</p>
+  <h1>학생 활동보고서 양식 생성기</h1>
+  <p class="tool-lead">활동 유형을 고르고 필요한 항목만 체크하면, 학생이 직접 채울 <strong>빈 양식</strong>이 만들어집니다. 학생 이름·번호 같은 개인정보는 입력받지 않고, 어디에도 저장하거나 보내지 않습니다.</p>
+</div>
+
+<p class="tool-notice">이 양식은 학생이 활동을 스스로 정리하기 위한 것입니다. 학교생활기록부 기재는 교사의 판단과 교육부 기재요령에 따릅니다.</p>
+
+<noscript>
+  <p class="tool-noscript">이 도구는 브라우저에서 바로 양식을 만듭니다. 자바스크립트를 켜면 사용할 수 있습니다.</p>
+</noscript>
+
+<div class="app" id="app">
+  <div class="panel">
+    <section class="step" aria-labelledby="step1">
+      <h2 id="step1"><span class="num">1</span>활동 유형</h2>
+      <p class="step-help">오늘 정리할 활동에 가장 가까운 것을 하나 고르세요. 양식의 안내 문구가 유형에 맞게 바뀝니다.</p>
+      <div class="type-grid" id="typeGrid" role="radiogroup" aria-labelledby="step1"></div>
+      <p class="type-tip" id="typeTip"></p>
+    </section>
+
+    <section class="step" aria-labelledby="step2">
+      <h2 id="step2"><span class="num">2</span>넣을 항목
+        <span class="step-count" id="stepCount"></span>
+      </h2>
+      <p class="step-help">기본 항목은 늘 들어갑니다. 권장 항목은 그대로 두고, 필요한 것만 더 켜면 됩니다.</p>
+      <div id="itemGroups"></div>
+
+      <details class="adv" id="adv">
+        <summary>세부 설정 <span>교과명·날짜·문항 바꾸기</span></summary>
+        <div class="adv-body">
+          <div class="field">
+            <label for="fSubj">교과명</label>
+            <input id="fSubj" type="text" maxlength="40" placeholder="예: 생명과학Ⅰ" autocomplete="off">
+            <p class="field-help">비우면 양식에 빈칸으로 인쇄됩니다.</p>
+          </div>
+          <div class="field">
+            <label for="fDate">작성일</label>
+            <input id="fDate" type="date">
+          </div>
+          <div class="field">
+            <label for="fSe">자기평가 문항 (한 줄에 하나, 최대 5개)</label>
+            <textarea id="fSe" rows="5" spellcheck="false"></textarea>
+            <p class="field-help">자기평가 항목을 켰을 때만 양식에 들어갑니다.</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fVol">작성 분량(자)</label>
+              <input id="fVol" type="number" min="100" max="5000" step="100" inputmode="numeric" placeholder="예: 800">
+            </div>
+            <div class="field">
+              <label for="fDue">제출 기한</label>
+              <input id="fDue" type="date">
+            </div>
+          </div>
+          <div class="field">
+            <label for="fHow">제출 방법</label>
+            <input id="fHow" type="text" maxlength="60" placeholder="예: 수업 끝나고 제출함에" autocomplete="off">
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="step" aria-labelledby="step3">
+      <h2 id="step3"><span class="num">3</span>내보내기</h2>
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="printBtn">인쇄 / PDF로 저장</button>
+        <button type="button" class="btn" id="copyBtn">설정 링크 복사</button>
+        <button type="button" class="btn ghost" id="resetBtn">처음부터</button>
+      </div>
+      <label class="share-label" for="shareUrl">지금 설정 주소</label>
+      <input id="shareUrl" class="share" type="text" readonly>
+      <p class="btn-help">링크를 열면 같은 설정이 그대로 나타납니다. 학급 게시판이나 다른 교사에게 그대로 보내도 됩니다. 인쇄 대화상자에서 용지 크기는 A4, 여백은 '기본'으로 두세요.</p>
+      <p class="panel-foot">이 도구를 만든 이유와 사용법은 <a href="{{ROOT}}/posts/activity-report-tool/">소개 글</a>에 적어 두었습니다.</p>
+    </section>
+  </div>
+
+  <div class="preview" aria-labelledby="pvTitle">
+    <div class="preview-bar">
+      <span class="pv-title" id="pvTitle">A4 미리보기</span>
+      <span class="pv-note">화면에서는 양식의 구성과 순서를 보여 줍니다. 실제 여백과 쪽 나눔은 인쇄 미리보기에서 확인하세요.</span>
+    </div>
+    <div class="sheet" id="sheet"></div>
+  </div>
+</div>
+
+<p class="sr-only" role="status" id="live"></p>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
