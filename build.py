@@ -847,6 +847,7 @@ def main() -> int:
     write("rss.xml", build_rss(posts))
     write("sitemap.xml", build_sitemap(posts))
     write("robots.txt", build_robots())
+    write("CNAME", urlparse(BASE_URL).netloc + "\n")
     write(".nojekyll", "")
     write("static/favicon.svg", FAVICON)
     for src in sorted(STATIC.rglob("*")):

@@ -35,4 +35,4 @@ draft: false
 
 학기 초에 활동별 양식을 미리 뽑아 두었다가, 활동이 끝난 날 마지막 10분에 학생에게 나눠 주는 방식이 가장 잘 맞았습니다. 기록은 그날 남길 때 가장 정확합니다.
 
-도구는 여기에서 열 수 있습니다. [학생 활동보고서 양식 생성기](https://lys353525.github.io/gyosa-auto/tools/activity-report/)
+도구는 여기에서 열 수 있습니다. [학생 활동보고서 양식 생성기](https://gyosalab.kr/tools/activity-report/)

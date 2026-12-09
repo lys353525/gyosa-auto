@@ -2,7 +2,7 @@
   "site_name": "교사 자동화 연구소",
   "tagline": "학교의 반복 업무를 엑셀과 스크립트로 줄이는 기록",
   "description": "수능 감독관 배정, 인쇄물 발주 검수, 수행평가 정리처럼 학교에서 반복되는 일을 자동화한 과정과 파일을 정리합니다.",
-  "base_url": "https://lys353525.github.io/gyosa-auto",
+  "base_url": "https://gyosalab.kr",
   "lang": "ko",
   "author": "교사 자동화 연구소",
   "accent": "#3F6B52",
@@ -43,7 +43,7 @@
         "title": "학생 활동보고서 양식 생성기",
         "desc": "활동 유형과 항목을 고르면 A4 활동보고서 양식이 만들어지는 웹 도구입니다. 설치·로그인 없이 브라우저에서 인쇄하거나 PDF로 저장합니다. 학생 개인정보는 입력받지 않습니다.",
         "status": "무료 · 설치 없음",
-        "url": "https://lys353525.github.io/gyosa-auto/tools/activity-report/",
+        "url": "https://gyosalab.kr/tools/activity-report/",
         "label": "도구 열기"
       },
       {
