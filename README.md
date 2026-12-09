@@ -50,12 +50,20 @@ draft: true             # false 로 바꾸면 공개
 *기울임*, [링크](https://example.com), 구분선(`---`).
 표는 모바일에서 자동으로 가로 스크롤됩니다.
 
-## 처음 설정할 것
+## 처음 설정할 것 (완료됨)
 
-1. 저장소 `lys353525/gyosa-auto` (public) 를 만들고 이 폴더를 main 에 푸시합니다.
-2. `./publish.sh` 로 gh-pages 브랜치를 만듭니다.
-3. 저장소 Settings → Pages → Source를 **Deploy from a branch / `gh-pages` / `(root)`** 로 지정합니다.
-   (`gh api` 로도 됩니다: `POST /repos/lys353525/gyosa-auto/pages` 에 `{"source":{"branch":"gh-pages","path":"/"}}`)
+1. ~~저장소 `lys353525/gyosa-auto` (public) 를 만들고 이 폴더를 main 에 푸시~~ — 완료
+2. ~~`./publish.sh` 로 gh-pages 브랜치 생성~~ — 완료
+3. ~~Settings → Pages 를 `gh-pages` / `(root)` 로 설정~~ — gh-pages 브랜치를 처음 올릴 때 GitHub이 자동으로 켰습니다(현재 상태 `built`, https 강제).
+   나중에 바뀌었는지 확인하려면: `gh api repos/lys353525/gyosa-auto/pages`
+
+> 이후에는 `./publish.sh` 만 실행하면 gh-pages 가 갱신되고 30~60초 뒤 사이트에 반영됩니다.
+
+## 모바일 레이아웃 확인
+
+`tools/preview390.html` 은 페이지를 390px 폭 iframe 으로 띄워 폰 화면을 확인하는 도우미입니다.
+`dist/_p390.html` 로 복사해 배포한 뒤 브라우저에서 열면 홈·글을 390px 로 나란히 볼 수 있습니다.
+(확인 후에는 `python3 build.py --clean` 으로 지우고 다시 배포하세요. 사이트에는 올리지 않습니다.)
 
 ## 검색 등록 (나중에 토큰만 넣으면 됨)
 
