@@ -569,7 +569,7 @@
 
   function secHtml(no, s) {
     return '<section class="sec">'
-      + '<h2 class="sec-t"><span class="no">' + no + '</span>' + esc(s.title)
+      + '<h2 class="sec-t"><span class="no">' + no + '</span> ' + esc(s.title)
       + (s.tag ? '<span class="tag">' + esc(s.tag) + '</span>' : '') + '</h2>'
       + (s.hint ? '<p class="sec-h">' + esc(s.hint) + '</p>' : '')
       + s.body
