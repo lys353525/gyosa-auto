@@ -49,8 +49,9 @@
       {
         "title": "감독관 배정표 엑셀 서식 (샘플)",
         "desc": "시험실·인원·조건을 넣으면 배정표가 나오는 서식의 축소판입니다. 사용법은 「수능 감독관 배정표, 엑셀로 30분 만에 끝내기」 글에 정리했습니다.",
-        "status": "준비 중",
-        "url": ""
+        "status": "무료 · 엑셀 파일",
+        "url": "/static/files/exam-supervision-assignment-template.xlsx",
+        "label": "내려받기"
       },
       {
         "title": "인쇄물 시안 검수 체크리스트 (A4 1장)",
