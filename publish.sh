@@ -16,12 +16,16 @@ else
 fi
 
 REMOTE="$(git remote get-url origin)"
+GIT_NAME="$(git config user.name || echo '교사 자동화 연구소')"
+GIT_EMAIL="$(git config user.email || echo 'noreply@localhost')"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 cp -R dist/. "$TMP"/
 (
   cd "$TMP"
   git init -q -b gh-pages
+  git config user.name "$GIT_NAME"
+  git config user.email "$GIT_EMAIL"
   git add -A
   git commit -q -m "build: $(date '+%Y-%m-%d %H:%M')"
   git remote add origin "$REMOTE"
