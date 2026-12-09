@@ -14,9 +14,19 @@ site.json           사이트 설정: 이름·설명·주소·카테고리·자�
 content/posts/      글 (2026-12-10-start.md 처럼 날짜로 시작하는 파일명)
 content/pages/      고정 페이지 (about, downloads)
 static/style.css    스타일시트
+static/tools/       도구 페이지의 CSS·JS (activity-report.*)
+templates/          도구 페이지 본문 HTML (build.py가 static/ 링크와 함께 감싸서 내보냅니다)
 dist/               빌드 결과 (git에 올리지 않음, gh-pages 브랜치로 배포)
 publish.sh          빌드 + main 푸시 + gh-pages 배포를 한 번에
 ```
+
+## 도구 페이지
+
+`/tools/activity-report/` 는 학생 활동보고서 양식을 만드는 클라이언트 사이드 도구입니다.
+빌드 결과는 `dist/tools/activity-report/index.html` 이고, 본문은 `templates/activity-report.html`,
+동작은 `static/tools/activity-report.js`, 스타일은 `static/tools/activity-report.css` 에 있습니다.
+서버·로그인·외부 라이브러리가 없고, 학생 개인정보는 입력받지 않습니다(설정만 localStorage 와 URL 해시에 남습니다).
+도구를 고친 뒤에는 `./publish.sh` 로 배포하고, 라이브에서 유형 변경·항목 토글·인쇄(PDF)를 확인하세요.
 
 ## 글 발행 절차 (3줄)
 
@@ -63,7 +73,7 @@ draft: true             # false 로 바꾸면 공개
 
 `tools/preview390.html` 은 페이지를 390px 폭 iframe 으로 띄워 폰 화면을 확인하는 도우미입니다.
 `dist/_p390.html` 로 복사해 배포한 뒤 브라우저에서 열면 홈·글을 390px 로 나란히 볼 수 있습니다.
-(확인 후에는 `python3 build.py --clean` 으로 지우고 다시 배포하세요. 사이트에는 올리지 않습니다.)
+(도구 페이지를 볼 때는 `src`와 `?y=` 만 바꾸면 됩니다. 확인 후에는 `python3 build.py --clean` 으로 지우고 다시 배포하세요. 사이트에는 올리지 않습니다.)
 
 ## 검색 등록 (나중에 토큰만 넣으면 됨)
 
