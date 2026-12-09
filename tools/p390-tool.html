@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>390px 미리보기 — 활동보고서 도구</title>
+<style>
+  html, body { margin: 0; background: #2b2f2d; font-family: sans-serif; }
+  .phone {
+    width: 390px; height: 720px; margin: 0 auto; overflow: hidden;
+    background: #fff; border-radius: 14px; box-shadow: 0 6px 22px rgba(0,0,0,.45);
+  }
+  iframe { width: 390px; height: 720px; border: 0; display: block; }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <iframe id="fr" src="/gyosa-auto/tools/activity-report/?v=3" title="활동보고서 도구 390px"></iframe>
+  </div>
+<script>
+  var y = parseInt((location.search.match(/y=(\d+)/) || [0, 0])[1], 10);
+  var fr = document.getElementById('fr');
+  fr.addEventListener('load', function () {
+    setTimeout(function () {
+      try { fr.contentWindow.scrollTo(0, y); } catch (e) {}
+    }, 300);
+  });
+</script>
+</body>
+</html>
