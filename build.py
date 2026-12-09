@@ -1,0 +1,790 @@
+#!/usr/bin/env python3
+"""교사 자동화 연구소 — 정적 사이트 빌더.
+
+Python 3 표준 라이브러리만 사용합니다.
+content/posts/*.md 를 읽어 dist/ 에 HTML·RSS·sitemap 을 생성합니다.
+
+사용:
+    python3 build.py            # dist/ 생성
+    python3 build.py --clean    # dist/ 지우고 다시 생성
+"""
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import shutil
+import sys
+import unicodedata
+from datetime import datetime, timezone, timedelta
+from email.utils import format_datetime
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent
+CONTENT = ROOT / "content"
+STATIC = ROOT / "static"
+DIST = ROOT / "dist"
+KST = timezone(timedelta(hours=9))
+
+CFG = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
+SITE_NAME = CFG["site_name"]
+BASE_URL = CFG["base_url"].rstrip("/")
+ROOT_PATH = urlparse(BASE_URL).path.rstrip("/")  # 예: /gyosa-auto
+CATEGORIES = CFG["categories"]
+CAT_BY_SLUG = {c["slug"]: c for c in CATEGORIES}
+
+
+# --------------------------------------------------------------------------
+# 작은 도구들
+# --------------------------------------------------------------------------
+def esc(text: str) -> str:
+    return html.escape(str(text), quote=True)
+
+
+def abs_url(path: str) -> str:
+    """사이트 루트 기준 경로(/posts/..)를 절대 URL로."""
+    if path.startswith("http"):
+        return path
+    return BASE_URL + ("" if path == "/" else path)
+
+
+def rel(path: str) -> str:
+    """사이트 루트 기준 경로에 배포 하위 경로(/gyosa-auto)를 붙임."""
+    if path.startswith("http"):
+        return path
+    if path == "/":
+        return ROOT_PATH + "/"
+    return ROOT_PATH + path
+
+
+def slugify(name: str) -> str:
+    name = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", name)
+    name = unicodedata.normalize("NFC", name)
+    name = re.sub(r"[^\w\s-]", "", name, flags=re.UNICODE).strip().lower()
+    return re.sub(r"[\s_]+", "-", name)
+
+
+# --------------------------------------------------------------------------
+# front matter (아주 단순한 YAML)
+# --------------------------------------------------------------------------
+def parse_front_matter(text: str) -> tuple[dict, str]:
+    if not text.startswith("---"):
+        return {}, text
+    parts = text.split("---", 2)
+    if len(parts) < 3:
+        return {}, text
+    raw, body = parts[1], parts[2]
+    meta: dict = {}
+    key = None
+    for line in raw.splitlines():
+        if not line.strip() or line.strip().startswith("#"):
+            continue
+        if re.match(r"^\s+-\s+", line) and key:  # 목록 항목
+            meta.setdefault(key, [])
+            if isinstance(meta[key], list):
+                meta[key].append(_yaml_scalar(line.strip()[1:].strip()))
+            continue
+        m = re.match(r"^([A-Za-z0-9_-]+)\s*:\s*(.*)$", line)
+        if not m:
+            continue
+        key, value = m.group(1), m.group(2).strip()
+        if not value:
+            meta[key] = []
+        elif value.startswith("[") and value.endswith("]"):
+            inner = value[1:-1].strip()
+            meta[key] = [_yaml_scalar(v) for v in inner.split(",")] if inner else []
+        else:
+            meta[key] = _yaml_scalar(value)
+    return meta, body.lstrip("\n")
+
+
+def _yaml_scalar(value: str):
+    value = value.strip()
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        return value[1:-1]
+    low = value.lower()
+    if low in ("true", "yes", "on"):
+        return True
+    if low in ("false", "no", "off"):
+        return False
+    if re.fullmatch(r"-?\d+", value):
+        return int(value)
+    return value
+
+
+# --------------------------------------------------------------------------
+# 마크다운 (제목·문단·목록·표·이미지·인용·코드)
+# --------------------------------------------------------------------------
+def inline(text: str) -> str:
+    codes: list[str] = []
+
+    def keep_code(m):
+        codes.append(esc(m.group(1)))
+        return f"\x00{len(codes) - 1}\x00"
+
+    text = re.sub(r"`([^`]+)`", keep_code, text)
+
+    imgs: list[str] = []
+
+    def keep_img(m):
+        alt, src = m.group(1), m.group(2)
+        imgs.append(
+            f'<img src="{esc(src)}" alt="{esc(alt)}" loading="lazy">'
+        )
+        return f"\x01{len(imgs) - 1}\x01"
+
+    text = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", keep_img, text)
+    text = esc(text)
+    text = re.sub(
+        r"\[([^\]]+)\]\(([^)\s]+)\)",
+        lambda m: f'<a href="{esc(m.group(2))}">{m.group(1)}</a>',
+        text,
+    )
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", text)
+    for i, code in enumerate(codes):
+        text = text.replace(f"\x00{i}\x00", f"<code>{code}</code>")
+    for i, img in enumerate(imgs):
+        text = text.replace(f"\x01{i}\x01", img)
+    return text
+
+
+def render_table(rows: list[str]) -> str:
+    def cells(line: str) -> list[str]:
+        line = line.strip().strip("|")
+        return [c.strip() for c in line.split("|")]
+
+    head = cells(rows[0])
+    body = [cells(r) for r in rows[2:]]
+    out = ['<div class="table-wrap"><table>', "<thead><tr>"]
+    out += [f"<th>{inline(c)}</th>" for c in head]
+    out.append("</tr></thead>")
+    if body:
+        out.append("<tbody>")
+        for row in body:
+            row = (row + [""] * len(head))[: len(head)]
+            out.append("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in row) + "</tr>")
+        out.append("</tbody>")
+    out.append("</table></div>")
+    return "\n".join(out)
+
+
+def render_markdown(md: str) -> str:
+    lines = md.replace("\r\n", "\n").split("\n")
+    out: list[str] = []
+    i, n = 0, len(lines)
+    is_block_start = re.compile(
+        r"^(#{1,4}\s|```|>\s?|[-*]\s|\d+\.\s|\||!\[|---\s*$|\*\*\*\s*$)"
+    )
+
+    while i < n:
+        line = lines[i]
+        stripped = line.strip()
+
+        if not stripped:
+            i += 1
+            continue
+
+        # 코드 블록
+        if stripped.startswith("```"):
+            lang = stripped[3:].strip()
+            i += 1
+            buf = []
+            while i < n and not lines[i].strip().startswith("```"):
+                buf.append(lines[i])
+                i += 1
+            i += 1
+            cls = f' class="language-{esc(lang)}"' if lang else ""
+            out.append(
+                f'<div class="code-wrap"><pre><code{cls}>'
+                f"{esc(chr(10).join(buf))}</code></pre></div>"
+            )
+            continue
+
+        # 제목
+        m = re.match(r"^(#{1,4})\s+(.*)$", stripped)
+        if m:
+            level = min(len(m.group(1)) + 1, 5)  # 본문 h1은 페이지 제목이므로 h2부터
+            out.append(f"<h{level}>{inline(m.group(2).strip())}</h{level}>")
+            i += 1
+            continue
+
+        # 수평선
+        if re.fullmatch(r"(-{3,}|\*{3,})", stripped):
+            out.append("<hr>")
+            i += 1
+            continue
+
+        # 인용
+        if stripped.startswith(">"):
+            buf = []
+            while i < n and lines[i].strip().startswith(">"):
+                buf.append(lines[i].strip()[1:].strip())
+                i += 1
+            out.append(f"<blockquote><p>{inline(' '.join(buf))}</p></blockquote>")
+            continue
+
+        # 표
+        if stripped.startswith("|") and i + 1 < n and re.match(
+            r"^\|?[\s:|-]+\|?$", lines[i + 1].strip()
+        ):
+            rows = []
+            while i < n and lines[i].strip().startswith("|"):
+                rows.append(lines[i])
+                i += 1
+            if len(rows) >= 2:
+                out.append(render_table(rows))
+            continue
+
+        # 목록
+        if re.match(r"^[-*]\s+", stripped):
+            buf = []
+            while i < n and re.match(r"^[-*]\s+", lines[i].strip()):
+                buf.append(re.sub(r"^[-*]\s+", "", lines[i].strip()))
+                i += 1
+            out.append("<ul>" + "".join(f"<li>{inline(b)}</li>" for b in buf) + "</ul>")
+            continue
+
+        if re.match(r"^\d+\.\s+", stripped):
+            buf = []
+            while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
+                buf.append(re.sub(r"^\d+\.\s+", "", lines[i].strip()))
+                i += 1
+            out.append("<ol>" + "".join(f"<li>{inline(b)}</li>" for b in buf) + "</ol>")
+            continue
+
+        # 이미지 단독 줄
+        m = re.fullmatch(r"!\[([^\]]*)\]\(([^)\s]+)\)", stripped)
+        if m:
+            out.append(
+                '<figure><img src="{}" alt="{}" loading="lazy"></figure>'.format(
+                    esc(m.group(2)), esc(m.group(1))
+                )
+            )
+            i += 1
+            continue
+
+        # 문단
+        buf = [stripped]
+        i += 1
+        while i < n and lines[i].strip() and not is_block_start.match(lines[i].strip()):
+            buf.append(lines[i].strip())
+            i += 1
+        out.append(f"<p>{inline(' '.join(buf))}</p>")
+
+    return "\n".join(out)
+
+
+# --------------------------------------------------------------------------
+# 콘텐츠 읽기
+# --------------------------------------------------------------------------
+def plain_text(md: str) -> str:
+    text = re.sub(r"```.*?```", " ", md, flags=re.S)
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"[#>*`|-]", " ", text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def reading_minutes(md: str) -> int:
+    chars = len(re.sub(r"\s", "", plain_text(md)))
+    return max(1, round(chars / 450))
+
+
+def load_posts() -> list[dict]:
+    posts = []
+    for path in sorted((CONTENT / "posts").glob("*.md")):
+        meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
+        date_raw = str(meta.get("date", ""))[:10]
+        try:
+            date = datetime.strptime(date_raw, "%Y-%m-%d").replace(tzinfo=KST)
+        except ValueError:
+            print(f"  ! 날짜 형식 오류, 건너뜀: {path.name}", file=sys.stderr)
+            continue
+        cat_slug = str(meta.get("category", "")).strip()
+        if cat_slug not in CAT_BY_SLUG:
+            print(f"  ! 알 수 없는 카테고리 '{cat_slug}', 기본값 news: {path.name}",
+                  file=sys.stderr)
+            cat_slug = "news"
+        tags = meta.get("tags") or []
+        if isinstance(tags, str):
+            tags = [tags]
+        slug = str(meta.get("slug") or slugify(path.stem))
+        posts.append(
+            {
+                "path": path,
+                "slug": slug,
+                "title": str(meta.get("title", path.stem)).strip(),
+                "date": date,
+                "category": cat_slug,
+                "category_name": CAT_BY_SLUG[cat_slug]["name"],
+                "tags": [str(t).strip() for t in tags if str(t).strip()],
+                "description": str(meta.get("description", "")).strip(),
+                "draft": bool(meta.get("draft", False)),
+                "body_md": body,
+                "html": render_markdown(body),
+                "minutes": reading_minutes(body),
+                "updated": str(meta.get("updated", ""))[:10],
+            }
+        )
+    posts.sort(key=lambda p: (p["date"], p["slug"]), reverse=True)
+    return posts
+
+
+def load_page(name: str) -> dict:
+    path = CONTENT / "pages" / f"{name}.md"
+    meta, body = parse_front_matter(path.read_text(encoding="utf-8"))
+    return {
+        "title": str(meta.get("title", name)),
+        "description": str(meta.get("description", "")),
+        "html": render_markdown(body),
+        "body_md": body,
+    }
+
+
+# --------------------------------------------------------------------------
+# HTML 조각
+# --------------------------------------------------------------------------
+def verification_tags() -> str:
+    v = CFG.get("verification") or {}
+    tags = []
+    if v.get("google"):
+        tags.append(
+            f'<meta name="google-site-verification" content="{esc(v["google"])}">'
+        )
+    if v.get("naver"):
+        tags.append(
+            f'<meta name="naver-site-verification" content="{esc(v["naver"])}">'
+        )
+    return "\n".join(tags)
+
+
+def category_chips(active: str = "") -> str:
+    items = [
+        f'<a class="chip{" is-active" if c["slug"] == active else ""}" '
+        f'href="{rel("/category/" + c["slug"] + "/")}">{esc(c["name"])}</a>'
+        for c in CATEGORIES
+    ]
+    return "\n".join(items)
+
+
+def post_card(post: dict) -> str:
+    return f"""      <article class="post-item">
+        <div class="post-meta">
+          <a class="post-cat" href="{rel('/category/' + post['category'] + '/')}">{esc(post['category_name'])}</a>
+          <time datetime="{post['date']:%Y-%m-%d}">{post['date']:%Y년 %-m월 %-d일}</time>
+        </div>
+        <h2 class="post-title"><a href="{rel('/posts/' + post['slug'] + '/')}">{esc(post['title'])}</a></h2>
+        <p class="post-excerpt">{esc(post['description'])}</p>
+        <p class="post-foot">약 {post['minutes']}분</p>
+      </article>"""
+
+
+def page_shell(title: str, description: str, canonical: str, body: str,
+               og_type: str = "website", head_extra: str = "",
+               active_cat: str = "", is_home: bool = False) -> str:
+    brand = (
+        f'<h1 class="brand"><a href="{rel("/")}">{esc(SITE_NAME)}</a></h1>'
+        if is_home
+        else f'<p class="brand"><a href="{rel("/")}">{esc(SITE_NAME)}</a></p>'
+    )
+    og_title = title if title == SITE_NAME else f"{title} · {SITE_NAME}"
+    return f"""<!DOCTYPE html>
+<html lang="{esc(CFG.get('lang', 'ko'))}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(og_title)}</title>
+<meta name="description" content="{esc(description)}">
+<meta name="author" content="{esc(CFG.get('author', SITE_NAME))}">
+<link rel="canonical" href="{esc(canonical)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+{verification_tags()}
+<meta property="og:type" content="{esc(og_type)}">
+<meta property="og:site_name" content="{esc(SITE_NAME)}">
+<meta property="og:title" content="{esc(og_title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:url" content="{esc(canonical)}">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{esc(og_title)}">
+<meta name="twitter:description" content="{esc(description)}">
+<link rel="alternate" type="application/rss+xml" title="{esc(SITE_NAME)} RSS" href="{rel('/rss.xml')}">
+<link rel="icon" href="{rel('/static/favicon.svg')}" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{rel('/static/style.css')}">
+{head_extra}</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap">
+    {brand}
+    <p class="tagline">{esc(CFG.get('tagline', ''))}</p>
+    <nav class="chips" aria-label="카테고리">
+{category_chips(active_cat)}
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+{body}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="바닥글">
+      <a href="{rel('/about/')}">소개</a>
+      <a href="{rel('/downloads/')}">자료실</a>
+      <a href="{rel('/rss.xml')}">RSS</a>
+      <a href="{rel('/sitemap.xml')}">사이트맵</a>
+    </nav>
+    <p class="foot-note">현직 교사가 익명으로 운영합니다. 학교명·실명·개별 학생 정보는 싣지 않습니다.</p>
+    <p class="foot-copy">© {datetime.now(KST).year} {esc(SITE_NAME)}</p>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+# --------------------------------------------------------------------------
+# 페이지 생성
+# --------------------------------------------------------------------------
+def build_home(posts: list[dict]) -> str:
+    cards = "\n".join(post_card(p) for p in posts) if posts else (
+        '      <p class="empty">아직 공개된 글이 없습니다.</p>'
+    )
+    jsonld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": SITE_NAME,
+            "url": abs_url("/") ,
+            "description": CFG.get("description", ""),
+            "inLanguage": "ko",
+        },
+        ensure_ascii=False,
+    )
+    body = f"""  <section class="home-intro">
+    <p>{esc(CFG.get('description', ''))}</p>
+  </section>
+
+  <section class="post-list" aria-label="최근 글">
+    <h2 class="section-title">최근 글</h2>
+{cards}
+  </section>
+
+  <section class="home-cta">
+    <h2>자료실</h2>
+    <p>글에서 설명한 엑셀 서식과 체크리스트를 모아 둡니다. 지금은 준비 중이고, 완성되는 대로 하나씩 올립니다.</p>
+    <a class="btn" href="{rel('/downloads/')}">자료실 둘러보기</a>
+  </section>
+"""
+    head = f'<script type="application/ld+json">{jsonld}</script>\n'
+    return page_shell(
+        SITE_NAME,
+        CFG.get("description", ""),
+        abs_url("/"),
+        body,
+        head_extra=head,
+        is_home=True,
+    )
+
+
+def build_post(post: dict, prev: dict | None, nxt: dict | None) -> str:
+    canonical = abs_url(f"/posts/{post['slug']}/")
+    tags = ""
+    if post["tags"]:
+        tags = '<ul class="tags">' + "".join(
+            f"<li>#{esc(t)}</li>" for t in post["tags"]
+        ) + "</ul>"
+    nav = []
+    if nxt:
+        nav.append(
+            f'<a class="pn prev" href="{rel("/posts/" + nxt["slug"] + "/")}">'
+            f'<span>이전 글</span>{esc(nxt["title"])}</a>'
+        )
+    if prev:
+        nav.append(
+            f'<a class="pn next" href="{rel("/posts/" + prev["slug"] + "/")}">'
+            f'<span>다음 글</span>{esc(prev["title"])}</a>'
+        )
+    pn_html = '<nav class="post-nav">' + "".join(nav) + "</nav>" if nav else ""
+    updated = post["updated"] or f"{post['date']:%Y-%m-%d}"
+    jsonld = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": post["title"],
+            "description": post["description"],
+            "datePublished": f"{post['date']:%Y-%m-%dT%H:%M:00+09:00}",
+            "dateModified": f"{updated}T09:00:00+09:00",
+            "inLanguage": "ko",
+            "articleSection": post["category_name"],
+            "keywords": ", ".join(post["tags"]) if post["tags"] else None,
+            "author": {"@type": "Organization", "name": SITE_NAME},
+            "publisher": {"@type": "Organization", "name": SITE_NAME},
+            "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
+            "url": canonical,
+        },
+        ensure_ascii=False,
+    )
+    jsonld = jsonld.replace(", null", "")
+    body = f"""  <article class="post">
+    <header class="post-header">
+      <div class="post-meta">
+        <a class="post-cat" href="{rel('/category/' + post['category'] + '/')}">{esc(post['category_name'])}</a>
+        <time datetime="{post['date']:%Y-%m-%d}">{post['date']:%Y년 %-m월 %-d일}</time>
+        <span class="dot">·</span><span>약 {post['minutes']}분</span>
+      </div>
+      <h1 class="post-h1">{esc(post['title'])}</h1>
+    </header>
+    <div class="post-body">
+{post['html']}
+{tags}
+    </div>
+    <aside class="post-cta">
+      <p class="cta-title">이 글이 도움이 됐다면</p>
+      <p class="cta-desc">글에 쓴 엑셀 서식과 체크리스트를 자료실에 모아 두고 있습니다.</p>
+      <a class="btn" href="{rel('/downloads/')}">자료실에서 받기</a>
+    </aside>
+{pn_html}
+  </article>
+"""
+    head = f'<script type="application/ld+json">{jsonld}</script>\n'
+    return page_shell(
+        post["title"],
+        post["description"],
+        canonical,
+        body,
+        og_type="article",
+        head_extra=head,
+        active_cat=post["category"],
+    )
+
+
+def build_category(cat: dict, posts: list[dict]) -> str:
+    slug = cat["slug"]
+    cards = "\n".join(post_card(p) for p in posts) or (
+        '      <p class="empty">아직 이 분류의 글이 없습니다.</p>'
+    )
+    body = f"""  <header class="page-header">
+    <p class="kicker">카테고리</p>
+    <h1>{esc(cat['name'])}</h1>
+    <p class="lead">{esc(cat['description'])}</p>
+  </header>
+  <section class="post-list">
+{cards}
+  </section>
+"""
+    return page_shell(
+        cat["name"],
+        cat["description"],
+        abs_url(f"/category/{slug}/"),
+        body,
+        active_cat=slug,
+    )
+
+
+def build_downloads(page: dict) -> str:
+    d = CFG.get("downloads", {})
+
+    def card(item: dict, paid: bool) -> str:
+        badge = esc(item.get("status", ""))
+        link = ""
+        if item.get("url"):
+            label = "유페이퍼에서 보기" if paid else "내려받기"
+            link = f'<a class="mini-btn" href="{esc(item["url"])}" rel="noopener"> {label}</a>'
+        else:
+            link = '<span class="mini-btn is-off">준비 중</span>'
+        return f"""      <li class="dl-card{' is-paid' if paid else ''}">
+        <p class="dl-title">{esc(item['title'])}</p>
+        <p class="dl-desc">{esc(item['desc'])}</p>
+        <div class="dl-foot"><span class="badge">{badge}</span>{link}</div>
+      </li>"""
+
+    free = "\n".join(card(i, False) for i in d.get("free", []))
+    paid = "\n".join(card(i, True) for i in d.get("paid", []))
+    body = f"""  <header class="page-header">
+    <p class="kicker">자료실</p>
+    <h1>{esc(page['title'])}</h1>
+  </header>
+  <div class="page-body">
+{page['html']}
+  </div>
+
+  <section class="dl-section">
+    <h2>무료 자료</h2>
+    <p class="dl-lead">글에서 설명한 서식의 축소판입니다. 로그인 없이 바로 받을 수 있습니다.</p>
+    <ul class="dl-list">
+{free}
+    </ul>
+  </section>
+
+  <section class="dl-section">
+    <h2>유료 자료</h2>
+    <p class="dl-lead">실제 업무에 그대로 쓰는 완성본입니다. 유페이퍼에서 판매할 예정이고, 출간되면 이곳에 링크를 답니다.</p>
+    <ul class="dl-list">
+{paid}
+    </ul>
+  </section>
+"""
+    return page_shell(page["title"], page["description"], abs_url("/downloads/"), body)
+
+
+def build_simple_page(page: dict, path: str, kicker: str = "") -> str:
+    kick = f'<p class="kicker">{esc(kicker)}</p>' if kicker else ""
+    body = f"""  <header class="page-header">
+    {kick}
+    <h1>{esc(page['title'])}</h1>
+  </header>
+  <div class="page-body">
+{page['html']}
+  </div>
+  <section class="home-cta">
+    <p>글에서 다룬 서식은 자료실에 모아 둡니다.</p>
+    <a class="btn" href="{rel('/downloads/')}">자료실 보기</a>
+  </section>
+"""
+    return page_shell(page["title"], page["description"], abs_url(path), body)
+
+
+def build_404() -> str:
+    body = f"""  <section class="notfound">
+    <p class="kicker">404</p>
+    <h1>찾는 페이지가 없습니다</h1>
+    <p>주소가 바뀌었거나 글이 내려갔을 수 있습니다. 아래에서 다시 찾아보세요.</p>
+    <p class="nf-links">
+      <a class="btn" href="{rel('/')}">홈으로</a>
+      <a class="btn ghost" href="{rel('/downloads/')}">자료실</a>
+    </p>
+  </section>
+"""
+    return page_shell(
+        "페이지를 찾을 수 없습니다", "요청한 페이지가 없습니다.",
+        abs_url("/404.html"), body,
+    )
+
+
+def build_rss(posts: list[dict]) -> str:
+    now = datetime.now(KST)
+    items = []
+    for p in posts:
+        items.append(
+            f"""    <item>
+      <title>{esc(p['title'])}</title>
+      <link>{esc(abs_url('/posts/' + p['slug'] + '/'))}</link>
+      <guid isPermaLink="true">{esc(abs_url('/posts/' + p['slug'] + '/'))}</guid>
+      <pubDate>{format_datetime(p['date'])}</pubDate>
+      <category>{esc(p['category_name'])}</category>
+      <description>{esc(p['description'])}</description>
+    </item>"""
+        )
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{esc(SITE_NAME)}</title>
+    <link>{esc(abs_url('/'))}</link>
+    <description>{esc(CFG.get('description', ''))}</description>
+    <language>ko</language>
+    <lastBuildDate>{format_datetime(now)}</lastBuildDate>
+    <atom:link href="{esc(abs_url('/rss.xml'))}" rel="self" type="application/rss+xml"/>
+{chr(10).join(items)}
+  </channel>
+</rss>
+"""
+
+
+def build_sitemap(posts: list[dict]) -> str:
+    urls = [("/", None)]
+    urls += [("/about/", None), ("/downloads/", None)]
+    urls += [(f"/category/{c['slug']}/", None) for c in CATEGORIES]
+    urls += [(f"/posts/{p['slug']}/", p["date"]) for p in posts]
+    entries = []
+    for path, date in urls:
+        last = f"<lastmod>{date:%Y-%m-%d}</lastmod>" if date else ""
+        entries.append(
+            f"  <url><loc>{esc(abs_url(path))}</loc>{last}"
+            f"<changefreq>{'daily' if path == '/' else 'monthly'}</changefreq>"
+            f"<priority>{'1.0' if path == '/' else '0.7'}</priority></url>"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "\n".join(entries)
+        + "\n</urlset>\n"
+    )
+
+
+def build_robots() -> str:
+    return f"User-agent: *\nAllow: /\n\nSitemap: {abs_url('/sitemap.xml')}\n"
+
+
+FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#3F6B52"/>
+  <path d="M18 42V22h6l8 13 8-13h6v20h-5V30l-7 11h-4l-7-11v12z" fill="#fff"/>
+</svg>
+"""
+
+
+# --------------------------------------------------------------------------
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--clean", action="store_true", help="dist/ 를 지우고 다시 만듭니다")
+    args = ap.parse_args()
+
+    if args.clean and DIST.exists():
+        shutil.rmtree(DIST)
+    DIST.mkdir(parents=True, exist_ok=True)
+
+    all_posts = load_posts()
+    drafts = [p for p in all_posts if p["draft"]]
+    posts = [p for p in all_posts if not p["draft"]]
+
+    written = 0
+
+    def write(path: str, text: str) -> None:
+        nonlocal written
+        target = DIST / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+        written += 1
+
+    # 홈
+    write("index.html", build_home(posts))
+
+    # 글
+    for idx, post in enumerate(posts):
+        newer = posts[idx - 1] if idx > 0 else None
+        older = posts[idx + 1] if idx + 1 < len(posts) else None
+        write(f"posts/{post['slug']}/index.html", build_post(post, newer, older))
+
+    # 카테고리
+    for cat in CATEGORIES:
+        cat_posts = [p for p in posts if p["category"] == cat["slug"]]
+        write(f"category/{cat['slug']}/index.html", build_category(cat, cat_posts))
+
+    # 고정 페이지
+    about = load_page("about")
+    write("about/index.html", build_simple_page(about, "/about/", "소개"))
+
+    downloads = load_page("downloads")
+    write("downloads/index.html", build_downloads(downloads))
+
+    write("404.html", build_404())
+    write("rss.xml", build_rss(posts))
+    write("sitemap.xml", build_sitemap(posts))
+    write("robots.txt", build_robots())
+    write(".nojekyll", "")
+    write("static/style.css", (STATIC / "style.css").read_text(encoding="utf-8"))
+    write("static/favicon.svg", FAVICON)
+
+    print(f"빌드 완료: {written}개 파일, 공개 글 {len(posts)}편"
+          + (f", 초안 {len(drafts)}편(제외)" if drafts else ""))
+    for d in drafts:
+        print(f"  - 초안: {d['path'].name} ({d['title']})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
