@@ -47,7 +47,7 @@ def abs_url(path: str) -> str:
     """사이트 루트 기준 경로(/posts/..)를 절대 URL로."""
     if path.startswith("http"):
         return path
-    return BASE_URL + ("" if path == "/" else path)
+    return BASE_URL + (path if path != "/" else "/")
 
 
 def rel(path: str) -> str:
@@ -454,6 +454,12 @@ def build_home(posts: list[dict]) -> str:
     cards = "\n".join(post_card(p) for p in posts) if posts else (
         '      <p class="empty">아직 공개된 글이 없습니다.</p>'
     )
+    topic_items = "\n".join(
+        f'      <li><a href="{rel("/category/" + c["slug"] + "/")}">'
+        f'<span class="topic-name">{esc(c["name"])}</span>'
+        f'<span class="topic-desc">{esc(c["description"])}</span></a></li>'
+        for c in CATEGORIES
+    )
     jsonld = json.dumps(
         {
             "@context": "https://schema.org",
@@ -472,6 +478,13 @@ def build_home(posts: list[dict]) -> str:
   <section class="post-list" aria-label="최근 글">
     <h2 class="section-title">최근 글</h2>
 {cards}
+  </section>
+
+  <section class="topics" aria-label="다루는 주제">
+    <h2 class="section-title">다루는 주제</h2>
+    <ul class="topic-list">
+{topic_items}
+    </ul>
   </section>
 
   <section class="home-cta">
@@ -511,25 +524,23 @@ def build_post(post: dict, prev: dict | None, nxt: dict | None) -> str:
         )
     pn_html = '<nav class="post-nav">' + "".join(nav) + "</nav>" if nav else ""
     updated = post["updated"] or f"{post['date']:%Y-%m-%d}"
-    jsonld = json.dumps(
-        {
-            "@context": "https://schema.org",
-            "@type": "Article",
-            "headline": post["title"],
-            "description": post["description"],
-            "datePublished": f"{post['date']:%Y-%m-%dT%H:%M:00+09:00}",
-            "dateModified": f"{updated}T09:00:00+09:00",
-            "inLanguage": "ko",
-            "articleSection": post["category_name"],
-            "keywords": ", ".join(post["tags"]) if post["tags"] else None,
-            "author": {"@type": "Organization", "name": SITE_NAME},
-            "publisher": {"@type": "Organization", "name": SITE_NAME},
-            "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
-            "url": canonical,
-        },
-        ensure_ascii=False,
-    )
-    jsonld = jsonld.replace(", null", "")
+    article_ld = {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": post["title"],
+        "description": post["description"],
+        "datePublished": f"{post['date']:%Y-%m-%dT%H:%M:00+09:00}",
+        "dateModified": f"{updated}T09:00:00+09:00",
+        "inLanguage": "ko",
+        "articleSection": post["category_name"],
+        "author": {"@type": "Organization", "name": SITE_NAME},
+        "publisher": {"@type": "Organization", "name": SITE_NAME},
+        "mainEntityOfPage": {"@type": "WebPage", "@id": canonical},
+        "url": canonical,
+    }
+    if post["tags"]:
+        article_ld["keywords"] = ", ".join(post["tags"])
+    jsonld = json.dumps(article_ld, ensure_ascii=False)
     body = f"""  <article class="post">
     <header class="post-header">
       <div class="post-meta">
@@ -566,7 +577,8 @@ def build_post(post: dict, prev: dict | None, nxt: dict | None) -> str:
 def build_category(cat: dict, posts: list[dict]) -> str:
     slug = cat["slug"]
     cards = "\n".join(post_card(p) for p in posts) or (
-        '      <p class="empty">아직 이 분류의 글이 없습니다.</p>'
+        '      <p class="empty">이 분류의 글은 아직 준비 중입니다. '
+        '첫 글이 올라오면 이곳에 모아 둡니다.</p>'
     )
     body = f"""  <header class="page-header">
     <p class="kicker">카테고리</p>
@@ -577,11 +589,13 @@ def build_category(cat: dict, posts: list[dict]) -> str:
 {cards}
   </section>
 """
+    head = "" if posts else '<meta name="robots" content="noindex, follow">\n'
     return page_shell(
         cat["name"],
         cat["description"],
         abs_url(f"/category/{slug}/"),
         body,
+        head_extra=head,
         active_cat=slug,
     )
 
@@ -698,7 +712,8 @@ def build_rss(posts: list[dict]) -> str:
 def build_sitemap(posts: list[dict]) -> str:
     urls = [("/", None)]
     urls += [("/about/", None), ("/downloads/", None)]
-    urls += [(f"/category/{c['slug']}/", None) for c in CATEGORIES]
+    filled = {p["category"] for p in posts}
+    urls += [(f"/category/{c['slug']}/", None) for c in CATEGORIES if c["slug"] in filled]
     urls += [(f"/posts/{p['slug']}/", p["date"]) for p in posts]
     entries = []
     for path, date in urls:

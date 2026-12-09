@@ -321,6 +321,41 @@ main { padding: 30px 0 60px; }
 }
 .tags li { margin: 0; }
 
+/* ---------- download area ---------- */
+.topics { margin-top: 38px; }
+.topic-list {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.topic-list li { margin: 0; }
+.topic-list a {
+  display: block;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.topic-list a:hover { border-color: var(--accent-line); text-decoration: none; }
+.topic-name {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+.topic-desc {
+  display: block;
+  color: var(--fg-soft);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+@media (min-width: 560px) {
+  .topic-list { grid-template-columns: 1fr 1fr; }
+}
+
 /* ---------- CTA ---------- */
 .post-cta, .home-cta {
   margin: 34px 0 0;
