@@ -238,10 +238,23 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
-  function fmtDate(iso) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  function dateISO(v) {
+    var m = /(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/.exec(String(v || ''));
     if (!m) return '';
-    return m[1] + '. ' + Number(m[2]) + '. ' + Number(m[3]) + '.';
+    var mo = Number(m[2]), d = Number(m[3]);
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return '';
+    return m[1] + '-' + pad2(mo) + '-' + pad2(d);
+  }
+  /* 날짜 표기: 2026-12-18 · 2026.12.18 · 2026/12/18 을 받아 "2026. 12. 18." 로 */
+  function fmtDate(iso) {
+    var s = String(iso || '').trim();
+    if (!s) return '';
+    var full = dateISO(s);
+    if (full) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(full);
+      return m[1] + '. ' + Number(m[2]) + '. ' + Number(m[3]) + '.';
+    }
+    return esc(s.slice(0, 20));
   }
   function lines(n, cls) {
     var out = '';
@@ -687,13 +700,21 @@
       state.how = el.fHow.value.slice(0, 60);
       debounce(commit);
     });
-    el.fDate.addEventListener('change', function () {
-      state.date = el.fDate.value;
-      commit();
+    el.fDate.addEventListener('input', function () {
+      state.date = el.fDate.value.slice(0, 10);
+      debounce(commit);
     });
-    el.fDue.addEventListener('change', function () {
-      state.due = el.fDue.value;
-      commit();
+    el.fDue.addEventListener('input', function () {
+      state.due = el.fDue.value.slice(0, 10);
+      debounce(commit);
+    });
+    el.fDate.addEventListener('blur', function () {
+      var iso = dateISO(el.fDate.value);
+      if (iso) { state.date = iso; el.fDate.value = iso; commit(); }
+    });
+    el.fDue.addEventListener('blur', function () {
+      var iso = dateISO(el.fDue.value);
+      if (iso) { state.due = iso; el.fDue.value = iso; commit(); }
     });
 
     el.printBtn.addEventListener('click', function () {
