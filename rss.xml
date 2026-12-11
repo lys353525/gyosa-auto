@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>교사 자동화 연구소</title>
+    <link>https://gyosalab.kr/</link>
+    <description>수능 감독관 배정, 인쇄물 발주 검수, 수행평가 정리처럼 학교에서 반복되는 일을 자동화한 과정과 파일을 정리합니다.</description>
+    <language>ko</language>
+    <lastBuildDate>Fri, 11 Dec 2026 20:35:45 +0900</lastBuildDate>
+    <atom:link href="https://gyosalab.kr/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>인쇄물 시안 검수, 발주 전 꼭 볼 체크리스트</title>
+      <link>https://gyosalab.kr/posts/print-proof-checklist/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/print-proof-checklist/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0900</pubDate>
+      <category>인쇄·발주</category>
+      <description>인쇄소에서 받은 시안 PDF를 발주 전에 확인하는 순서와 기준을 정리합니다. 도련 3mm, 제본 안쪽 여백, CMYK와 300dpi, 쪽번호와 오탈자까지 한 번에 점검합니다.</description>
+    </item>
+    <item>
+      <title>교사 자동화 연구소를 시작합니다</title>
+      <link>https://gyosalab.kr/posts/start/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/start/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0900</pubDate>
+      <category>연구소 소식</category>
+      <description>수능 감독관 배정표부터 인쇄물 시안 검수까지, 학교에서 되풀이되는 일을 엑셀과 스크립트로 줄여 온 기록을 이곳에 정리합니다.</description>
+    </item>
+    <item>
+      <title>학생 활동보고서 양식, 필요한 항목만 골라서 3분 만에 만들기</title>
+      <link>https://gyosalab.kr/posts/activity-report-tool/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/activity-report-tool/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0900</pubDate>
+      <category>엑셀·도구</category>
+      <description>학기말에 학생 활동 기록이 없어 세특을 못 쓰는 일을 줄이려고 만든 무료 도구입니다. 활동 유형과 항목을 고르면 A4 활동보고서 양식이 바로 만들어집니다.</description>
+    </item>
+    <item>
+      <title>수능 감독관 배정표, 엑셀로 30분 만에 끝내기</title>
+      <link>https://gyosalab.kr/posts/exam-supervision-assignment/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/exam-supervision-assignment/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0900</pubDate>
+      <category>수능·평가</category>
+      <description>감독관 명단과 고사실 목록만 넣으면 후보를 추천하고 중복·연속 배정을 잡아내는 엑셀 배정표를 만드는 절차와 수식을 정리합니다.</description>
+    </item>
+  </channel>
+</rss>

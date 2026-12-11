@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://gyosalab.kr/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://gyosalab.kr/tools/activity-report/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gyosalab.kr/about/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gyosalab.kr/downloads/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gyosalab.kr/category/exam/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gyosalab.kr/category/print/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gyosalab.kr/category/tools/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gyosalab.kr/category/news/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gyosalab.kr/posts/print-proof-checklist/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gyosalab.kr/posts/start/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gyosalab.kr/posts/activity-report-tool/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://gyosalab.kr/posts/exam-supervision-assignment/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학생 활동보고서 양식 생성기 · 교사 자동화 연구소</title>
+<meta name="description" content="활동 유형을 고르고 필요한 항목만 체크하면 학생이 직접 채울 A4 활동보고서 양식이 만들어집니다. 설치와 로그인 없이 브라우저에서 인쇄하거나 PDF로 저장하세요.">
+<meta name="author" content="교사 자동화 연구소">
+<link rel="canonical" href="https://gyosalab.kr/tools/activity-report/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="7C0MgbH_cVhMlOo1iZmqfOOvE4cN2hqTyoHaV2kJU3c">
+<meta name="naver-site-verification" content="0ae27d883dcc2f8f797599c77f827257716bbdc8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="교사 자동화 연구소">
+<meta property="og:title" content="학생 활동보고서 양식 생성기 · 교사 자동화 연구소">
+<meta property="og:description" content="활동 유형을 고르고 필요한 항목만 체크하면 학생이 직접 채울 A4 활동보고서 양식이 만들어집니다. 설치와 로그인 없이 브라우저에서 인쇄하거나 PDF로 저장하세요.">
+<meta property="og:url" content="https://gyosalab.kr/tools/activity-report/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="학생 활동보고서 양식 생성기 · 교사 자동화 연구소">
+<meta name="twitter:description" content="활동 유형을 고르고 필요한 항목만 체크하면 학생이 직접 채울 A4 활동보고서 양식이 만들어집니다. 설치와 로그인 없이 브라우저에서 인쇄하거나 PDF로 저장하세요.">
+<link rel="alternate" type="application/rss+xml" title="교사 자동화 연구소 RSS" href="/rss.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/tools/activity-report.css">
+<script defer src="/static/tools/activity-report.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "학생 활동보고서 양식 생성기", "url": "https://gyosalab.kr/tools/activity-report/", "description": "활동 유형을 고르고 필요한 항목만 체크하면 학생이 직접 채울 A4 활동보고서 양식이 만들어집니다. 설치와 로그인 없이 브라우저에서 인쇄하거나 PDF로 저장하세요.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "교사 자동화 연구소"}}</script>
+</head>
+<body class="page-tool">
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="/">교사 자동화 연구소</a></p>
+    <p class="tagline">학교의 반복 업무를 엑셀과 스크립트로 줄이는 기록</p>
+    <nav class="chips" aria-label="메뉴">
+      <a class="chip chip-tool" href="/tools/activity-report/">무료 도구</a>
+<a class="chip" href="/category/exam/">수능·평가</a>
+<a class="chip" href="/category/print/">인쇄·발주</a>
+<a class="chip" href="/category/class/">학급 운영</a>
+<a class="chip" href="/category/tools/">엑셀·도구</a>
+<a class="chip" href="/category/news/">연구소 소식</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="tool-head">
+  <p class="kicker">무료 도구</p>
+  <h1>학생 활동보고서 양식 생성기</h1>
+  <p class="tool-lead">활동 유형을 고르고 필요한 항목만 체크하면, 학생이 직접 채울 <strong>빈 양식</strong>이 만들어집니다. 학생 이름·번호 같은 개인정보는 입력받지 않고, 어디에도 저장하거나 보내지 않습니다.</p>
+</div>
+
+<p class="tool-notice">이 양식은 학생이 활동을 스스로 정리하기 위한 것입니다. 학교생활기록부 기재는 교사의 판단과 교육부 기재요령에 따릅니다.</p>
+
+<noscript>
+  <p class="tool-noscript">이 도구는 브라우저에서 바로 양식을 만듭니다. 자바스크립트를 켜면 사용할 수 있습니다.</p>
+</noscript>
+
+<div class="app" id="app">
+  <div class="panel">
+    <section class="step" aria-labelledby="step1">
+      <h2 id="step1"><span class="num">1</span>활동 유형</h2>
+      <p class="step-help">오늘 정리할 활동에 가장 가까운 것을 하나 고르세요. 양식의 안내 문구가 유형에 맞게 바뀝니다.</p>
+      <div class="type-grid" id="typeGrid" role="radiogroup" aria-labelledby="step1"></div>
+      <p class="type-tip" id="typeTip"></p>
+    </section>
+
+    <section class="step" aria-labelledby="step2">
+      <h2 id="step2"><span class="num">2</span>넣을 항목
+        <span class="step-count" id="stepCount"></span>
+      </h2>
+      <p class="step-help">기본 항목은 늘 들어갑니다. 권장 항목은 그대로 두고, 필요한 것만 더 켜면 됩니다.</p>
+      <div id="itemGroups"></div>
+
+      <details class="adv" id="adv">
+        <summary>세부 설정 <span>교과명·날짜·문항 바꾸기</span></summary>
+        <div class="adv-body">
+          <div class="field">
+            <label for="fSubj">교과명</label>
+            <input id="fSubj" type="text" maxlength="40" placeholder="예: 생명과학Ⅰ" autocomplete="off">
+            <p class="field-help">비우면 양식에 빈칸으로 인쇄됩니다.</p>
+          </div>
+          <div class="field">
+            <label for="fDate">작성일</label>
+            <input id="fDate" type="text" inputmode="text" maxlength="10" placeholder="2026-12-18" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="fSe">자기평가 문항 (한 줄에 하나, 최대 5개)</label>
+            <textarea id="fSe" rows="5" spellcheck="false"></textarea>
+            <p class="field-help">자기평가 항목을 켰을 때만 양식에 들어갑니다.</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fVol">작성 분량(자)</label>
+              <input id="fVol" type="number" min="100" max="5000" step="100" inputmode="numeric" placeholder="예: 800">
+            </div>
+            <div class="field">
+              <label for="fDue">제출 기한</label>
+              <input id="fDue" type="text" inputmode="text" maxlength="10" placeholder="2026-12-18" autocomplete="off" spellcheck="false">
+            </div>
+          </div>
+          <div class="field">
+            <label for="fHow">제출 방법</label>
+            <input id="fHow" type="text" maxlength="60" placeholder="예: 수업 끝나고 제출함에" autocomplete="off">
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="step" aria-labelledby="step3">
+      <h2 id="step3"><span class="num">3</span>내보내기</h2>
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="printBtn">인쇄 / PDF로 저장</button>
+        <button type="button" class="btn" id="copyBtn">설정 링크 복사</button>
+        <button type="button" class="btn ghost" id="resetBtn">처음부터</button>
+      </div>
+      <label class="share-label" for="shareUrl">지금 설정 주소</label>
+      <input id="shareUrl" class="share" type="text" readonly>
+      <p class="btn-help">링크를 열면 같은 설정이 그대로 나타납니다. 학급 게시판이나 다른 교사에게 그대로 보내도 됩니다. 인쇄 대화상자에서 용지 크기는 A4, 여백은 '기본'으로 두세요.</p>
+      <p class="panel-foot">이 도구를 만든 이유와 사용법은 <a href="/posts/activity-report-tool/">소개 글</a>에 적어 두었습니다.</p>
+    </section>
+  </div>
+
+  <div class="preview" aria-labelledby="pvTitle">
+    <div class="preview-bar">
+      <span class="pv-title" id="pvTitle">A4 미리보기</span>
+      <span class="pv-note">화면에서는 양식의 구성과 순서를 보여 줍니다. 실제 여백과 쪽 나눔은 인쇄 미리보기에서 확인하세요.</span>
+    </div>
+    <div class="sheet" id="sheet"></div>
+  </div>
+</div>
+
+<p class="sr-only" role="status" id="live"></p>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="바닥글">
+      <a href="/tools/activity-report/">도구</a>
+      <a href="/about/">소개</a>
+      <a href="/downloads/">자료실</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="foot-note">현직 교사가 익명으로 운영합니다. 학교명·실명·개별 학생 정보는 싣지 않습니다.</p>
+    <p class="foot-copy">© 2026 교사 자동화 연구소</p>
+  </div>
+</footer>
+</body>
+</html>

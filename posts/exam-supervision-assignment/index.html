@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수능 감독관 배정표, 엑셀로 30분 만에 끝내기 · 교사 자동화 연구소</title>
+<meta name="description" content="감독관 명단과 고사실 목록만 넣으면 후보를 추천하고 중복·연속 배정을 잡아내는 엑셀 배정표를 만드는 절차와 수식을 정리합니다.">
+<meta name="author" content="교사 자동화 연구소">
+<link rel="canonical" href="https://gyosalab.kr/posts/exam-supervision-assignment/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="7C0MgbH_cVhMlOo1iZmqfOOvE4cN2hqTyoHaV2kJU3c">
+<meta name="naver-site-verification" content="0ae27d883dcc2f8f797599c77f827257716bbdc8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="교사 자동화 연구소">
+<meta property="og:title" content="수능 감독관 배정표, 엑셀로 30분 만에 끝내기 · 교사 자동화 연구소">
+<meta property="og:description" content="감독관 명단과 고사실 목록만 넣으면 후보를 추천하고 중복·연속 배정을 잡아내는 엑셀 배정표를 만드는 절차와 수식을 정리합니다.">
+<meta property="og:url" content="https://gyosalab.kr/posts/exam-supervision-assignment/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="수능 감독관 배정표, 엑셀로 30분 만에 끝내기 · 교사 자동화 연구소">
+<meta name="twitter:description" content="감독관 명단과 고사실 목록만 넣으면 후보를 추천하고 중복·연속 배정을 잡아내는 엑셀 배정표를 만드는 절차와 수식을 정리합니다.">
+<link rel="alternate" type="application/rss+xml" title="교사 자동화 연구소 RSS" href="/rss.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/static/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "수능 감독관 배정표, 엑셀로 30분 만에 끝내기", "description": "감독관 명단과 고사실 목록만 넣으면 후보를 추천하고 중복·연속 배정을 잡아내는 엑셀 배정표를 만드는 절차와 수식을 정리합니다.", "datePublished": "2026-12-09T00:00:00+09:00", "dateModified": "2026-12-09T09:00:00+09:00", "inLanguage": "ko", "articleSection": "수능·평가", "author": {"@type": "Organization", "name": "교사 자동화 연구소"}, "publisher": {"@type": "Organization", "name": "교사 자동화 연구소"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gyosalab.kr/posts/exam-supervision-assignment/"}, "url": "https://gyosalab.kr/posts/exam-supervision-assignment/", "keywords": "수능, 감독관, 엑셀"}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="/">교사 자동화 연구소</a></p>
+    <p class="tagline">학교의 반복 업무를 엑셀과 스크립트로 줄이는 기록</p>
+    <nav class="chips" aria-label="메뉴">
+      <a class="chip chip-tool" href="/tools/activity-report/">무료 도구</a>
+<a class="chip is-active" href="/category/exam/">수능·평가</a>
+<a class="chip" href="/category/print/">인쇄·발주</a>
+<a class="chip" href="/category/class/">학급 운영</a>
+<a class="chip" href="/category/tools/">엑셀·도구</a>
+<a class="chip" href="/category/news/">연구소 소식</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <article class="post">
+    <header class="post-header">
+      <div class="post-meta">
+        <a class="post-cat" href="/category/exam/">수능·평가</a>
+        <time datetime="2026-12-09">2026년 12월 9일</time>
+        <span class="dot">·</span><span>약 3분</span>
+      </div>
+      <h1 class="post-h1">수능 감독관 배정표, 엑셀로 30분 만에 끝내기</h1>
+    </header>
+    <div class="post-body">
+<p>감독관 배정표는 시험실 수에 교시와 감독 두 명을 곱하면 금세 나옵니다. 문제는 채우는 일입니다. 같은 사람이 한 교시에 두 방에 들어가고, 이어지는 교시에도 이름이 오르고, 제1감독 칸만 몇 사람이 차지합니다. 채운 뒤 눈으로 고치는 시간이 표 만드는 시간보다 깁니다.</p>
+<p>그래서 채우는 동안 후보를 추천하고 틀린 칸에 색을 칠하는 표로 만들었습니다.</p>
+<h3>준비물</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>시트</th>
+<th>열</th>
+</tr></thead>
+<tbody>
+<tr><td><code>명단</code></td><td>성명·소속·제외 사유·배정 횟수·제1감독 횟수</td></tr>
+<tr><td><code>고사실</code></td><td>고사실·필요 인원</td></tr>
+<tr><td><code>교시제외</code></td><td>교시·성명</td></tr>
+<tr><td><code>배정</code></td><td>교시·고사실·제1감독·제2감독</td></tr>
+</tbody>
+</table></div>
+<h3>1단계 — 횟수 세기</h3>
+<p><code>명단</code> D2에 배정 횟수, E2에 제1감독 횟수를 넣고 채웁니다. 제외 인원은 E열이 비어 편차에서 빠집니다.</p>
+<p><code>=COUNTIFS(배정!$C$2:$D$300,$A2)</code></p>
+<p><code>=IF($C2&lt;&gt;&quot;&quot;,&quot;&quot;,COUNTIFS(배정!$C$2:$C$300,$A2))</code></p>
+<h3>2단계 — 이번 교시 후보</h3>
+<p><code>배정</code> F1(노란 칸)에 교시를 숫자로 적으면 <code>명단</code> F2가 그 교시에 넣어도 되는 사람인지 판정합니다.</p>
+<p><code>=IF($C2&lt;&gt;&quot;&quot;,&quot;제외&quot;,IF(COUNTIFS(배정!$A$2:$A$300,배정!$F$1,배정!$C$2:$C$300,$A2)+COUNTIFS(배정!$A$2:$A$300,배정!$F$1,배정!$D$2:$D$300,$A2)&gt;0,&quot;이미&quot;,IF(COUNTIFS(교시제외!$A$2:$A$100,배정!$F$1,교시제외!$B$2:$B$100,$A2)&gt;0,&quot;제외&quot;,&quot;가능&quot;)))</code></p>
+<p>G2는 후보 점수입니다. 배정이 적을수록 앞서고, 바로 앞 교시에 들어간 사람은 10,000점을 더해 뒤로 밉니다.</p>
+<p><code>=IF($F2&lt;&gt;&quot;가능&quot;,&quot;&quot;,$D2*100+IF(SUMPRODUCT((배정!$A$2:$A$300=배정!$F$1-1)*((배정!$C$2:$C$300=$A2)+(배정!$D$2:$D$300=$A2)))&gt;0,10000,0)+ROW())</code></p>
+<p><code>배정</code> F2에 1순위, G2에 2순위 후보가 뜹니다.</p>
+<p><code>=IFERROR(INDEX(명단!$A:$A,MATCH(SMALL(명단!$G:$G,1),명단!$G:$G,0)),&quot;후보 없음&quot;)</code></p>
+<p>F2를 제1감독 칸에 넣으면 F2가 다음 후보로 바뀝니다. 그 이름을 제2감독 칸에 넣고 다음 줄로 넘어가면 됩니다. 제1·2감독이 번갈아 섞입니다.</p>
+<h3>3단계 — 확인표</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>확인할 것</th>
+<th>방법</th>
+<th>정상</th>
+</tr></thead>
+<tbody>
+<tr><td>채운 칸 수</td><td><code>=COUNTA(배정!C2:D31)</code></td><td>필요 인원 합과 같음</td></tr>
+<tr><td>같은 교시 중복</td><td>배정 C2:D31 조건부 서식</td><td>색 칠한 칸 0개</td></tr>
+<tr><td>연속 감독</td><td>명단 G열 10,000 이상</td><td>0명</td></tr>
+<tr><td>제1감독 편차</td><td><code>=MAX(명단!E2:E40)-MIN(명단!E2:E40)</code></td><td>1 이하</td></tr>
+</tbody>
+</table></div>
+<p>조건부 서식은 <code>배정!C2:D31</code>에 아래 수식을 넣습니다. 한 교시에 같은 이름이 두 번 나오면 색이 칠해집니다.</p>
+<p><code>=COUNTIFS($A$2:$A$200,$A2,$C$2:$C$200,C2)+COUNTIFS($A$2:$A$200,$A2,$D$2:$D$200,C2)&gt;1</code></p>
+<h3>자주 걸리는 지점</h3>
+<ul><li>교시를 &quot;1교시&quot;로 적으면 앞 교시를 못 찾습니다. 숫자로 넣으세요.</li><li>결원은 <code>명단</code> C열에 사유를 적거나, 교시 도중이면 <code>교시제외</code>에 넣습니다.</li><li>조건부 서식 참조는 <code>$C$2:$C$200</code>처럼 넓게 두어야 줄을 늘려도 삽니다.</li></ul>
+<p>배정이 끝나면 같은 표로 인쇄용 명렬표와 개인별 확인서를 뽑습니다. 다음 글에서 그 방법을 정리하겠습니다. 서식 파일은 <a href="/downloads/">자료실</a>에 올려 두었습니다 — 빈 서식이라 그대로 내려받아 쓰시면 됩니다.</p>
+<ul class="tags"><li>#수능</li><li>#감독관</li><li>#엑셀</li></ul>
+    </div>
+    <aside class="post-cta">
+      <p class="cta-title">이 글이 도움이 됐다면</p>
+      <p class="cta-desc">글에 쓴 엑셀 서식과 체크리스트를 자료실에 모아 두고 있습니다.</p>
+      <a class="btn" href="/downloads/">자료실에서 받기</a>
+    </aside>
+<nav class="post-nav"><a class="pn next" href="/posts/activity-report-tool/"><span>다음 글</span>학생 활동보고서 양식, 필요한 항목만 골라서 3분 만에 만들기</a></nav>
+  </article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="바닥글">
+      <a href="/tools/activity-report/">도구</a>
+      <a href="/about/">소개</a>
+      <a href="/downloads/">자료실</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="foot-note">현직 교사가 익명으로 운영합니다. 학교명·실명·개별 학생 정보는 싣지 않습니다.</p>
+    <p class="foot-copy">© 2026 교사 자동화 연구소</p>
+  </div>
+</footer>
+</body>
+</html>
