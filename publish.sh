@@ -12,8 +12,9 @@ if git diff --cached --quiet; then
   echo "변경된 소스가 없습니다. 배포만 진행합니다."
 else
   git commit -m "발행: $(date '+%Y-%m-%d %H:%M')"
-  git push origin main
 fi
+# 앞선 실행에서 푸시만 실패했을 수 있으므로, 변경이 없어도 main은 맞춰 둡니다.
+git push origin main
 
 REMOTE="$(git remote get-url origin)"
 GIT_NAME="$(git config user.name || echo '교사 자동화 연구소')"
