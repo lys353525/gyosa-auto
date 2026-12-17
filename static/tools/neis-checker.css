@@ -645,6 +645,17 @@ body.page-tool main.wrap { max-width: 1240px; }
   line-height: 1.68;
 }
 .help-d b { color: var(--fg); font-weight: 700; }
+.help-numbers {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--fg-soft);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+.help-numbers b { color: var(--accent); font-weight: 700; }
 .help-foot {
   margin: 12px 0 0;
   padding-top: 10px;

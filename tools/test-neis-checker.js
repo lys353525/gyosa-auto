@@ -66,6 +66,8 @@
   eq(s2[0], '값이 3.14로 나옴.', 'B3 소수점 문장 유지');
   var s3 = sents('2026.12.17. 실험을 함.');
   ok(s3[0].indexOf('2026.12.17.') === 0, 'B4 날짜에서 끊기지 않음', JSON.stringify(s3));
+  eq(byRid(scan('3.14와 2.71을 비교함.'), 'PARANO').length, 0, 'B4b 소수점을 문단 번호로 오인하지 않음');
+  eq(byRid(scan('1. 첫째 항목임'), 'PARANO').length, 1, 'B4c 줄 머리 번호는 문단 기호');
   var s4 = sents('보고서(U.S. 사례 포함)를 읽음. 다음임.');
   eq(s4.length, 2, 'B5 영문 약어에서 끊기지 않음');
   var s5 = sents('첫 줄임\n둘째 줄임');
