@@ -400,6 +400,11 @@ main { padding: 30px 0 60px; }
   font-size: 0.93rem;
   line-height: 1.7;
 }
+.home-tool h2.home-tool-2 {
+  margin: 20px 0 8px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--accent-line);
+}
 .post-cta, .home-cta {
   margin: 34px 0 0;
   padding: 22px 22px 24px;

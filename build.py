@@ -436,7 +436,8 @@ def page_shell(title: str, description: str, canonical: str, body: str,
 <footer class="site-footer">
   <div class="wrap">
     <nav class="foot-links" aria-label="바닥글">
-      <a href="{rel('/tools/activity-report/')}">도구</a>
+      <a href="{rel('/tools/activity-report/')}">활동보고서</a>
+      <a href="{rel('/tools/neis-checker/')}">생기부 교정기</a>
       <a href="{rel('/about/')}">소개</a>
       <a href="{rel('/downloads/')}">자료실</a>
       <a href="{rel('/rss.xml')}">RSS</a>
@@ -489,6 +490,9 @@ def build_home(posts: list[dict]) -> str:
     <h2>학생 활동보고서 양식 생성기</h2>
     <p>활동 유형을 고르고 필요한 항목만 체크하면 A4 양식이 바로 만들어집니다. 설치도 로그인도 없이 브라우저에서 인쇄하거나 PDF로 저장하세요. 학생 개인정보는 입력받지 않습니다.</p>
     <a class="btn" href="{rel('/tools/activity-report/')}">도구 열기</a>
+    <h2 class="home-tool-2">2026 생기부 자동 교정기</h2>
+    <p>나이스에 붙여 넣을 문장을 검사해 바이트와 기재 금지 표현, 문체, 맞춤법을 짚어 줍니다. 진로 500자·행특 300자 축소까지 반영했습니다.</p>
+    <a class="btn" href="{rel('/tools/neis-checker/')}">도구 열기</a>
   </section>
 
   <section class="topics" aria-label="다루는 주제">
@@ -674,21 +678,17 @@ def build_simple_page(page: dict, path: str, kicker: str = "") -> str:
     return page_shell(page["title"], page["description"], abs_url(path), body)
 
 
-def build_tool() -> str:
-    """학생 활동보고서 양식 생성기 — 정적 HTML + site 공통 껍데기."""
-    body = (ROOT / "templates" / "activity-report.html").read_text(encoding="utf-8")
+def build_tool(spec: dict) -> str:
+    """도구 페이지 — 정적 HTML + 사이트 공통 껍데기."""
+    body = (ROOT / "templates" / spec["template"]).read_text(encoding="utf-8")
     body = body.replace("{{ROOT}}", ROOT_PATH)
-    desc = (
-        "활동 유형을 고르고 필요한 항목만 체크하면 학생이 직접 채울 A4 활동보고서 "
-        "양식이 만들어집니다. 설치와 로그인 없이 브라우저에서 인쇄하거나 PDF로 저장하세요."
-    )
-    tool_url = abs_url("/tools/activity-report/")
+    tool_url = abs_url(f"/tools/{spec['slug']}/")
     app_ld = {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "학생 활동보고서 양식 생성기",
+        "name": spec["name"],
         "url": tool_url,
-        "description": desc,
+        "description": spec["desc"],
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "웹 브라우저",
         "inLanguage": "ko",
@@ -696,19 +696,46 @@ def build_tool() -> str:
         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
         "publisher": {"@type": "Organization", "name": SITE_NAME},
     }
-    head = (
-        f'<link rel="stylesheet" href="{rel("/static/tools/activity-report.css")}">\n'
-        f'<script defer src="{rel("/static/tools/activity-report.js")}"></script>\n'
-        f'<script type="application/ld+json">{json.dumps(app_ld, ensure_ascii=False)}</script>\n'
-    )
+    head = ""
+    head += f'<link rel="stylesheet" href="{rel("/static/tools/" + spec["css"])}">\n'
+    for js in spec["js"]:
+        head += f'<script defer src="{rel("/static/tools/" + js)}"></script>\n'
+    head += f'<script type="application/ld+json">{json.dumps(app_ld, ensure_ascii=False)}</script>\n'
     return page_shell(
-        "학생 활동보고서 양식 생성기",
-        desc,
+        spec["name"],
+        spec["desc"],
         tool_url,
         body,
         head_extra=head,
         body_class="page-tool",
     )
+
+
+TOOLS = [
+    {
+        "slug": "activity-report",
+        "template": "activity-report.html",
+        "css": "activity-report.css",
+        "js": ["activity-report.js"],
+        "name": "학생 활동보고서 양식 생성기",
+        "desc": (
+            "활동 유형을 고르고 필요한 항목만 체크하면 학생이 직접 채울 A4 활동보고서 "
+            "양식이 만들어집니다. 설치와 로그인 없이 브라우저에서 인쇄하거나 PDF로 저장하세요."
+        ),
+    },
+    {
+        "slug": "neis-checker",
+        "template": "neis-checker.html",
+        "css": "neis-checker.css",
+        "js": ["neis-rules.js", "neis-checker.js"],
+        "name": "2026 생기부 자동 교정기",
+        "desc": (
+            "나이스에 붙여 넣을 문장을 넣으면 2026학년도 기재요령 기준으로 나이스 바이트와 "
+            "기재 금지 표현, 문체, 맞춤법을 한 번에 검사합니다. 브라우저 안에서만 동작하고 "
+            "입력한 문장을 서버로 보내지 않습니다."
+        ),
+    },
+]
 
 
 def build_404() -> str:
@@ -758,7 +785,8 @@ def build_rss(posts: list[dict]) -> str:
 
 
 def build_sitemap(posts: list[dict]) -> str:
-    urls = [("/", None), ("/tools/activity-report/", None)]
+    urls = [("/", None)]
+    urls += [(f"/tools/{spec['slug']}/", None) for spec in TOOLS]
     urls += [("/about/", None), ("/downloads/", None)]
     filled = {p["category"] for p in posts}
     urls += [(f"/category/{c['slug']}/", None) for c in CATEGORIES if c["slug"] in filled]
@@ -841,7 +869,9 @@ def main() -> int:
     downloads = load_page("downloads")
     write("downloads/index.html", build_downloads(downloads))
 
-    write("tools/activity-report/index.html", build_tool())
+    write("tools/activity-report/index.html", build_tool(TOOLS[0]))
+    for spec in TOOLS[1:]:
+        write(f"tools/{spec['slug']}/index.html", build_tool(spec))
 
     write("404.html", build_404())
     write("rss.xml", build_rss(posts))
