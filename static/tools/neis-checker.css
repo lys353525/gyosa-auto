@@ -447,9 +447,9 @@ body.page-tool main.wrap { max-width: 1240px; }
   border-bottom: 2px solid transparent;
   cursor: pointer;
 }
-.preview mark.hl-ban { background: rgba(208, 72, 63, 0.16); border-bottom-color: rgba(208, 72, 63, 0.7); }
-.preview mark.hl-avoid { background: rgba(192, 125, 23, 0.16); border-bottom-color: rgba(192, 125, 23, 0.7); }
-.preview mark.hl-fix { background: rgba(47, 111, 159, 0.13); border-bottom-color: rgba(47, 111, 159, 0.6); }
+.preview mark.hl-ban { background: rgba(208, 72, 63, 0.2); border-bottom-color: rgba(208, 72, 63, 0.85); }
+.preview mark.hl-avoid { background: rgba(192, 125, 23, 0.22); border-bottom-color: rgba(192, 125, 23, 0.85); }
+.preview mark.hl-fix { background: rgba(47, 111, 159, 0.16); border-bottom-color: rgba(47, 111, 159, 0.7); }
 .preview mark:hover { background: rgba(63, 107, 82, 0.16); }
 .preview mark.is-flash { animation: flash 1.1s ease; }
 @keyframes flash {

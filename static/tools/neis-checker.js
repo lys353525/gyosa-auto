@@ -197,6 +197,36 @@
     return false;
   }
 
+  /* 한글 받침 확인 — 뒤에 오는 조사를 맞춰 주기 위해 */
+  function hasFinalConsonant(word) {
+    if (!word) return false;
+    var c = word.charCodeAt(word.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return false;
+    return (c - 0xAC00) % 28 !== 0;
+  }
+  function hasRieul(word) {
+    if (!word) return false;
+    var c = word.charCodeAt(word.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return false;
+    return (c - 0xAC00) % 28 === 8;
+  }
+  /* 약자를 한글명으로 바꿀 때 뒤 조사를 자연스럽게 (DNA와 → 디옥시리보핵산과) */
+  function adjustParticle(ko, following) {
+    var fin = hasFinalConsonant(ko);
+    var map = {
+      '은': fin ? '은' : '는', '는': fin ? '은' : '는',
+      '이': fin ? '이' : '가', '가': fin ? '이' : '가',
+      '을': fin ? '을' : '를', '를': fin ? '을' : '를',
+      '과': fin ? '과' : '와', '와': fin ? '과' : '와',
+      '로': (fin && !hasRieul(ko)) ? '으로' : '로'
+    };
+    var two = following.slice(0, 2);
+    if (two === '으로') return { consume: 2, text: (fin && !hasRieul(ko)) ? '으로' : '로' };
+    var one = following.slice(0, 1);
+    if (map[one]) return { consume: 1, text: map[one] };
+    return null;
+  }
+
   function scanAbbreviations(text, out) {
     R.ABBREVIATIONS.forEach(function (entry) {
       var abbr = entry.a;
@@ -205,15 +235,28 @@
       while ((m = re.exec(text)) !== null) {
         var s = m.index + m[1].length, e = s + abbr.length;
         if (isIntroduced(text, s, e)) return;      /* 이미 병기됨 → 이 약자는 통과 */
+
+        var ko = entry.ko;
+        var rep = ko + '(' + abbr + ')';
+        var fixEnd = e;
+        var following = text.slice(e, e + 3);
+        var part = adjustParticle(ko, following);
+        var afterChar = part ? text.charAt(e + part.consume) : '';
+        if (part && (afterChar === '' || /[\s,.)\]·]/.test(afterChar))) {
+          /* 조사까지 함께 바꿔 문장이 어색해지지 않게 */
+          rep += part.text;
+          fixEnd = e + part.consume;
+        }
+
         pushFinding(out, {
           rid: 'ABBR', tier: 'avoid', sev: 'mid',
           label: '영문 약자 단독 사용',
           provision: '서술형 항목 기재 방법 · 금지 아님(가독성 권고)',
-          reason: '‘' + abbr + '’이(가) 한글 풀이 없이 처음 나왔습니다. 기재요령상 금지는 아니지만, 처음 한 번은 ‘' + entry.ko + '(' + abbr + ')' + '처럼 병기하면 읽기 쉽습니다.',
-          alt: entry.ko + '(' + abbr + ')',
+          reason: '‘' + abbr + '’이(가) 한글 풀이 없이 처음 나왔습니다. 기재요령상 금지는 아니지만, 처음 한 번은 ‘' + ko + '(' + abbr + ')' + '처럼 병기하면 읽기 쉽습니다.',
+          alt: rep,
           quote: abbr,
           spans: [{ s: s, e: e }],
-          fix: { s: s, e: e, text: entry.ko + '(' + abbr + ')', label: '병기 넣기', bulk: true }
+          fix: { s: s, e: fixEnd, text: rep, label: '병기 넣기', bulk: true }
         });
         return;  /* 첫 등장만 검사 */
       }
@@ -1017,7 +1060,10 @@
     var max = 120;
     var shown = list.slice(0, max);
     var html = shown.map(function (f) {
-      var ctx = state.text.slice(Math.max(0, f.spans[0].s - 18), Math.min(state.text.length, f.spans[0].e + 18));
+      var cs = Math.max(0, f.spans[0].s - 20), ce = Math.min(state.text.length, f.spans[0].e + 20);
+      while (cs > 0 && !/\s/.test(state.text.charAt(cs))) cs -= 1;
+      while (ce < state.text.length && !/\s/.test(state.text.charAt(ce))) ce += 1;
+      var ctx = state.text.slice(cs, ce).trim();
       var mark = f.quote && f.quote.length <= 30 ? f.quote : '';
       var actions = '';
       if (f.fix) {

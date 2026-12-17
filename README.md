@@ -22,11 +22,27 @@ publish.sh          빌드 + main 푸시 + gh-pages 배포를 한 번에
 
 ## 도구 페이지
 
-`/tools/activity-report/` 는 학생 활동보고서 양식을 만드는 클라이언트 사이드 도구입니다.
-빌드 결과는 `dist/tools/activity-report/index.html` 이고, 본문은 `templates/activity-report.html`,
-동작은 `static/tools/activity-report.js`, 스타일은 `static/tools/activity-report.css` 에 있습니다.
-서버·로그인·외부 라이브러리가 없고, 학생 개인정보는 입력받지 않습니다(설정만 localStorage 와 URL 해시에 남습니다).
-도구를 고친 뒤에는 `./publish.sh` 로 배포하고, 라이브에서 유형 변경·항목 토글·인쇄(PDF)를 확인하세요.
+도구는 `build.py` 의 `TOOLS` 목록에 한 번만 추가하면 빌드·사이트맵·바닥글 링크까지 함께 처리됩니다.
+각 항목은 `slug`(주소), `template`(본문 HTML), `css`, `js`(배열, 순서대로 로드), `name`, `desc` 를 가집니다.
+
+### 1) `/tools/activity-report/` — 학생 활동보고서 양식 생성기
+- 본문 `templates/activity-report.html`, 동작 `static/tools/activity-report.js`, 스타일 `static/tools/activity-report.css`
+- 서버·로그인·외부 라이브러리가 없고, 학생 개인정보는 입력받지 않습니다(설정만 localStorage 와 URL 해시에 남습니다).
+- 라이브에서 유형 변경·항목 토글·인쇄(PDF)를 확인하세요.
+
+### 2) `/tools/neis-checker/` — 2026 생기부 자동 교정기
+- 본문 `templates/neis-checker.html`, 스타일 `static/tools/neis-checker.css`
+- 규칙 데이터 `static/tools/neis-rules.js` → 엔진·UI `static/tools/neis-checker.js` 순서로 로드합니다.
+  (규칙 데이터를 고칠 때는 엔진을 건드리지 않아도 됩니다)
+- 입력한 문장은 서버로 보내지 않습니다. localStorage·쿠키에도 남기지 않습니다.
+- 등급은 3단계입니다.
+  - 🔴 `ban` — 기재요령 유의사항 3항 가~파목, 4항 (반드시 삭제·수정)
+  - 🟡 `avoid` — 영문 약자·특수문자·자소서체·어미·반복·만연체 (금지 아님, 입력 지양)
+  - 🔵 `fix` — 오타·띄어쓰기·이중피동·문장부호 (원클릭 교정)
+- 오탐 방지: `whitelist`(주변 문맥 허용), `ignore`(규칙별 제외 패턴),
+  `genericPrefix`(일반 명사 접두어), `skipWords`(예외 낱말) 를 규칙 객체에 함께 둡니다.
+- 테스트: `python3 tools/run-tests.py` (Node 가 있으면 `node tools/test-neis-checker.js`).
+  규칙을 고치면 **반드시 테스트를 먼저 돌리고** `./publish.sh` 로 배포하세요.
 
 ## 글 발행 절차 (3줄)
 

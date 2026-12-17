@@ -171,7 +171,13 @@
   var ab = scan('AI를 활용하여 자료를 정리함.');
   var abF = byRid(ab, 'ABBR');
   ok(abF.length === 1, 'F1 약자 단독 사용 검출');
-  eq(abF[0].fix.text, '인공지능(AI)', 'F2 병기 치환 제안');
+  eq(abF[0].fix.text, '인공지능(AI)을', 'F2 병기 치환 제안 + 조사(을) 맞춤');
+  eq(scan('DNA와 RNA를 비교함.').findings.filter(function (f) { return f.rid === 'ABBR'; })[0].fix.text,
+     '디옥시리보핵산(DNA)과', 'F2b 뒤 조사를 받침에 맞춤(DNA와 → …과)');
+  eq(NEIS.applyEdits('DNA와 RNA를 비교함.', (function () {
+        var f = scan('DNA와 RNA를 비교함.').findings.filter(function (x) { return x.rid === 'ABBR'; })[0];
+        return [{ s: f.fix.s, e: f.fix.e, text: f.fix.text }];
+      }())), '디옥시리보핵산(DNA)과 RNA를 비교함.', 'F2c 조사까지 자연스럽게 치환');
   eq(abF[0].tier, 'avoid', 'F3 약자는 금지가 아니라 지양');
   ok(abF[0].reason.indexOf('금지') >= 0, 'F4 안내에 “금지 아님” 명시');
 
