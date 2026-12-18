@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 생기부 자동 교정기 · 교사 자동화 연구소</title>
+<meta name="description" content="나이스에 붙여 넣을 문장을 넣으면 2026학년도 기재요령 기준으로 나이스 바이트와 기재 금지 표현, 문체, 맞춤법을 한 번에 검사합니다. 브라우저 안에서만 동작하고 입력한 문장을 서버로 보내지 않습니다.">
+<meta name="author" content="교사 자동화 연구소">
+<link rel="canonical" href="https://gyosalab.kr/tools/neis-checker/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="7C0MgbH_cVhMlOo1iZmqfOOvE4cN2hqTyoHaV2kJU3c">
+<meta name="naver-site-verification" content="0ae27d883dcc2f8f797599c77f827257716bbdc8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="교사 자동화 연구소">
+<meta property="og:title" content="2026 생기부 자동 교정기 · 교사 자동화 연구소">
+<meta property="og:description" content="나이스에 붙여 넣을 문장을 넣으면 2026학년도 기재요령 기준으로 나이스 바이트와 기재 금지 표현, 문체, 맞춤법을 한 번에 검사합니다. 브라우저 안에서만 동작하고 입력한 문장을 서버로 보내지 않습니다.">
+<meta property="og:url" content="https://gyosalab.kr/tools/neis-checker/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="2026 생기부 자동 교정기 · 교사 자동화 연구소">
+<meta name="twitter:description" content="나이스에 붙여 넣을 문장을 넣으면 2026학년도 기재요령 기준으로 나이스 바이트와 기재 금지 표현, 문체, 맞춤법을 한 번에 검사합니다. 브라우저 안에서만 동작하고 입력한 문장을 서버로 보내지 않습니다.">
+<link rel="alternate" type="application/rss+xml" title="교사 자동화 연구소 RSS" href="/rss.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/tools/neis-checker.css">
+<script defer src="/static/tools/neis-rules.js"></script>
+<script defer src="/static/tools/neis-checker.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "2026 생기부 자동 교정기", "url": "https://gyosalab.kr/tools/neis-checker/", "description": "나이스에 붙여 넣을 문장을 넣으면 2026학년도 기재요령 기준으로 나이스 바이트와 기재 금지 표현, 문체, 맞춤법을 한 번에 검사합니다. 브라우저 안에서만 동작하고 입력한 문장을 서버로 보내지 않습니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "교사 자동화 연구소"}}</script>
+</head>
+<body class="page-tool">
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="/">교사 자동화 연구소</a></p>
+    <p class="tagline">학교의 반복 업무를 엑셀과 스크립트로 줄이는 기록</p>
+    <nav class="chips" aria-label="메뉴">
+      <a class="chip chip-tool" href="/tools/activity-report/">무료 도구</a>
+<a class="chip" href="/category/exam/">수능·평가</a>
+<a class="chip" href="/category/print/">인쇄·발주</a>
+<a class="chip" href="/category/class/">학급 운영</a>
+<a class="chip" href="/category/tools/">엑셀·도구</a>
+<a class="chip" href="/category/news/">연구소 소식</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="tool-head">
+  <p class="kicker">무료 도구</p>
+  <h1>2026 생기부 자동 교정기</h1>
+  <p class="tool-lead">나이스에 붙여 넣을 문장을 그대로 넣으면 <strong>바이트</strong>와 <strong>기재 금지 표현</strong>, 문체, 맞춤법을 한 번에 짚어 줍니다. 2026학년도 기재요령(진로 500자·행특 300자·봉사 50자 축소)에 맞춰 검사합니다.</p>
+</div>
+
+<p class="tool-notice privacy"><span class="lock-ico" aria-hidden="true">🔒</span> 입력한 문장은 외부 서버로 전송되지 않으며 브라우저 안에서만 검사됩니다. 저장하지도, 어디에도 남기지도 않습니다.</p>
+
+<noscript>
+  <p class="tool-noscript">이 도구는 브라우저 안에서 바로 검사합니다. 자바스크립트를 켜면 사용할 수 있습니다.</p>
+</noscript>
+
+<div class="neis" id="neis">
+
+  <!-- ① 영역 -->
+  <section class="neis-setup" aria-labelledby="setupLabel">
+    <div class="setup-row">
+      <p class="setup-label" id="setupLabel">기재 영역</p>
+      <div class="area-chips" id="areaChips" role="radiogroup" aria-label="기재 영역"></div>
+    </div>
+    <p class="area-hint" id="areaHint"></p>
+    <label class="prev-row" for="prevBytes">
+      <span>이미 입력한 분량 (바이트, 선택)</span>
+      <input id="prevBytes" type="number" min="0" step="10" inputmode="numeric" placeholder="0" autocomplete="off">
+      <em>공통과목 1학기처럼 앞서 쓴 분량이 있으면 넣으세요. 합쳐서 계산합니다.</em>
+    </label>
+  </section>
+
+  <!-- ② 종합 검수 -->
+  <section class="summary" aria-live="polite">
+    <div class="sum-top">
+      <div class="sum-grade">
+        <span class="grade" id="grade">통과</span>
+        <span class="delta" id="deltaChip" aria-hidden="true"></span>
+      </div>
+      <p class="grade-desc" id="gradeDesc"></p>
+    </div>
+    <div class="tier-counts" id="tierCounts"></div>
+    <div class="meter">
+      <div class="meter-bar" aria-hidden="true">
+        <span class="meter-fill" id="meterFill"></span>
+        <span class="meter-safe" id="meterSafe"></span>
+      </div>
+      <p class="meter-line" id="meterLine"></p>
+      <p class="meter-sub" id="meterSub"></p>
+    </div>
+  </section>
+
+  <div class="neis-body">
+
+    <!-- ③ 입력 + 미리보기 -->
+    <div class="col-edit">
+      <div class="samples">
+        <span class="samples-label">예시로 먼저 시험해 보기</span>
+        <button type="button" class="smp" data-sample="subject">과목별 세특</button>
+        <button type="button" class="smp" data-sample="behavior">행동특성</button>
+        <button type="button" class="smp" data-sample="career">창체·진로</button>
+      </div>
+
+      <div class="editor-wrap">
+        <label class="sr-only" for="editor">검수할 문장</label>
+        <textarea id="editor" spellcheck="false" autocomplete="off" placeholder="나이스에 입력할 문장을 그대로 붙여 넣으세요.&#10;&#10;예) 본 학생은 생명과학Ⅰ 수업에서 DNA 구조를 탐구함. 모둠 활동에서 열심히 참여했다."></textarea>
+        <div class="counter" id="counter" aria-live="off"></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="bulkFix">표기 일괄 교정</button>
+        <button type="button" class="btn" id="endingFix">어미 일괄 정리</button>
+        <button type="button" class="btn ghost" id="undoBtn">되돌리기</button>
+        <button type="button" class="btn" id="copyBtn">교정본 복사</button>
+        <button type="button" class="btn ghost" id="resetBtn">초기화</button>
+      </div>
+      <p class="action-note">🔵 표기 오류만 골라 고칩니다(금지·지양 항목은 손대지 않습니다). 어미 정리는 문장 끝을 <b>~함/~임/~됨</b>으로 바꿉니다.</p>
+
+      <div class="pv-head">
+        <span class="pv-title">하이라이트 미리보기</span>
+        <span class="pv-legend"><i class="lg lg-ban"></i>금지 <i class="lg lg-avoid"></i>지양 <i class="lg lg-fix"></i>표기</span>
+      </div>
+      <div class="preview" id="preview"></div>
+    </div>
+
+    <!-- ④ 검수 리포트 -->
+    <aside class="col-report" aria-labelledby="reportTitle">
+      <h2 class="sr-only" id="reportTitle">검수 리포트</h2>
+      <div class="filters" id="filters" role="group" aria-label="등급 필터"></div>
+      <div class="report" id="report"></div>
+    </aside>
+  </div>
+
+  <!-- ⑤ 등급 안내 -->
+  <section class="neis-help">
+    <h2>세 가지 등급, 이렇게 다릅니다</h2>
+    <ul class="help-list">
+      <li class="help-ban">
+        <p class="help-t"><span>🔴</span> 기재 금지</p>
+        <p class="help-d"><b>유의사항 3항 가~파목, 4항.</b> 공인어학시험·교내외 대회·교외상·인증시험·모의고사 성적·논문·도서 출간·지식재산권·해외 활동·부모 직업·장학금·특정 대학명/기관명/상호명/강사명·자격증, 그리고 학교명·축제명입니다. 어떤 항목에도 쓸 수 없으니 지우거나 다른 사실로 바꿔야 합니다.</p>
+      </li>
+      <li class="help-avoid">
+        <p class="help-t"><span>🟡</span> 입력 지양 · 문체</p>
+        <p class="help-d"><b>금지는 아닙니다.</b> 영문 약자 단독 사용, 특수문자·문단 번호, 1인칭·자기 다짐, 과장·추측, 서술형 어미(~했다/~습니다), 상투어 반복, 120자를 넘는 만연체가 여기에 듭니다. 고치면 읽기 쉬워지고 학생만의 특징이 드러납니다.</p>
+      </li>
+      <li class="help-fix">
+        <p class="help-t"><span>🔵</span> 맞춤법 · 표기</p>
+        <p class="help-d"><b>원클릭으로 바로 고칩니다.</b> 되/돼, 이중피동(되어지다·보여지다), 몇일→며칠, 의존명사 띄어쓰기, 가운데점 공백(A · B → A·B), 문장부호, 마침표 누락입니다.</p>
+      </li>
+    </ul>
+    <p class="help-numbers">규칙 <b>76종</b>(맞춤법·띄어쓰기·문장부호) · 영문 약자 <b>81종</b> · 어미 변환 <b>102가지</b> · 기재 금지 항목 <b>23종</b> · 상투어 <b>23종</b>을 내장했습니다. 모두 브라우저 안에서 계산합니다.</p>
+    <p class="help-foot">교육부·시도교육청·교육지원청 같은 교육관련기관 이름은 기재할 수 있어 예외로 둡니다. ‘대학’·‘대학교’ 같은 일반 명사와 특정 대학명도 구분합니다. 이 도구는 기계적 검사이므로 <b>최종 판단은 교사가</b> 합니다. 걸리지 않았다고 안전이 보장되는 것은 아닙니다.</p>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" role="status" id="live"></p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="바닥글">
+      <a href="/tools/activity-report/">활동보고서</a>
+      <a href="/tools/neis-checker/">생기부 교정기</a>
+      <a href="/about/">소개</a>
+      <a href="/downloads/">자료실</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="foot-note">현직 교사가 익명으로 운영합니다. 학교명·실명·개별 학생 정보는 싣지 않습니다.</p>
+    <p class="foot-copy">© 2026 교사 자동화 연구소</p>
+  </div>
+</footer>
+</body>
+</html>

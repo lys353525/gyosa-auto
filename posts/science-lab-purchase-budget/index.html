@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과학실 기자재 구매 요청서, 엑셀로 예산까지 · 교사 자동화 연구소</title>
+<meta name="description" content="과학실 기자재 구매 요청서를 엑셀 한 시트에 모으고, SUMIFS로 예산 항목별 집행액과 잔액을 맞추는 방법을 정리합니다. 부가세·배송비·수수료까지 넣은 합계 검증 수식과 실수 지점도 함께 봅니다.">
+<meta name="author" content="교사 자동화 연구소">
+<link rel="canonical" href="https://gyosalab.kr/posts/science-lab-purchase-budget/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="7C0MgbH_cVhMlOo1iZmqfOOvE4cN2hqTyoHaV2kJU3c">
+<meta name="naver-site-verification" content="0ae27d883dcc2f8f797599c77f827257716bbdc8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="교사 자동화 연구소">
+<meta property="og:title" content="과학실 기자재 구매 요청서, 엑셀로 예산까지 · 교사 자동화 연구소">
+<meta property="og:description" content="과학실 기자재 구매 요청서를 엑셀 한 시트에 모으고, SUMIFS로 예산 항목별 집행액과 잔액을 맞추는 방법을 정리합니다. 부가세·배송비·수수료까지 넣은 합계 검증 수식과 실수 지점도 함께 봅니다.">
+<meta property="og:url" content="https://gyosalab.kr/posts/science-lab-purchase-budget/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="과학실 기자재 구매 요청서, 엑셀로 예산까지 · 교사 자동화 연구소">
+<meta name="twitter:description" content="과학실 기자재 구매 요청서를 엑셀 한 시트에 모으고, SUMIFS로 예산 항목별 집행액과 잔액을 맞추는 방법을 정리합니다. 부가세·배송비·수수료까지 넣은 합계 검증 수식과 실수 지점도 함께 봅니다.">
+<link rel="alternate" type="application/rss+xml" title="교사 자동화 연구소 RSS" href="/rss.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/static/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "과학실 기자재 구매 요청서, 엑셀로 예산까지", "description": "과학실 기자재 구매 요청서를 엑셀 한 시트에 모으고, SUMIFS로 예산 항목별 집행액과 잔액을 맞추는 방법을 정리합니다. 부가세·배송비·수수료까지 넣은 합계 검증 수식과 실수 지점도 함께 봅니다.", "datePublished": "2026-12-18T00:00:00+09:00", "dateModified": "2026-12-18T09:00:00+09:00", "inLanguage": "ko", "articleSection": "엑셀·도구", "author": {"@type": "Organization", "name": "교사 자동화 연구소"}, "publisher": {"@type": "Organization", "name": "교사 자동화 연구소"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gyosalab.kr/posts/science-lab-purchase-budget/"}, "url": "https://gyosalab.kr/posts/science-lab-purchase-budget/", "keywords": "과학실, 기자재, 구매요청서, 예산, 엑셀, SUMIFS"}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="/">교사 자동화 연구소</a></p>
+    <p class="tagline">학교의 반복 업무를 엑셀과 스크립트로 줄이는 기록</p>
+    <nav class="chips" aria-label="메뉴">
+      <a class="chip chip-tool" href="/tools/activity-report/">무료 도구</a>
+<a class="chip" href="/category/exam/">수능·평가</a>
+<a class="chip" href="/category/print/">인쇄·발주</a>
+<a class="chip" href="/category/class/">학급 운영</a>
+<a class="chip is-active" href="/category/tools/">엑셀·도구</a>
+<a class="chip" href="/category/news/">연구소 소식</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <article class="post">
+    <header class="post-header">
+      <div class="post-meta">
+        <a class="post-cat" href="/category/tools/">엑셀·도구</a>
+        <time datetime="2026-12-18">2026년 12월 18일</time>
+        <span class="dot">·</span><span>약 3분</span>
+      </div>
+      <h1 class="post-h1">과학실 기자재 구매 요청서, 엑셀로 예산까지</h1>
+    </header>
+    <div class="post-body">
+<p>예산이 내려오면 과학실 기자재 요청이 몰립니다. 메모, 메신저, 견적서 사진으로 흩어져 들어오고 예산은 항목별로 쪼개져 있습니다. 단가×수량에 부가세·배송비·조달수수료까지 섞이면 어느 항목이 얼마 남았는지 따라가기 어렵습니다. 품의서 숫자가 견적서와 어긋나면 다시 계산해야 합니다.</p>
+<p>요청은 <code>요청</code>, 예산은 <code>예산</code>, 두 시트면 됩니다.</p>
+<h3>준비물: 시트 두 장</h3>
+<p><code>예산</code> 시트에는 품의서에 쓰는 예산 항목 이름을 그대로 적습니다. <code>요청</code> 시트의 열은 열다섯 개로 고정합니다.</p>
+<ul><li>A 번호 · B 품목명 · C 규격·모델명 · D 단가 · E 수량 · F 공급가액 · G 부가세 · H 배송비 · I 수수료 · J 합계 · K 견적서 총액 · L 예산항목 · M 상태 · N 검사 · O 대조</li></ul>
+<p><code>상태</code> 값은 <code>요청</code>, <code>견적</code>, <code>승인</code>, <code>발주</code>, <code>수령</code>, <code>취소</code> 여섯 개입니다.</p>
+<h3>단계별 절차</h3>
+<p><strong>1) 예산 항목부터 고정합니다.</strong> <code>예산</code> A열에 항목 이름, B열에 배정액, C~F열에 집행액·잔액·대기액·반영 후 잔액을 둡니다. H2에는 견적서의 수수료율을 적습니다.</p>
+<p><strong>2) 드롭다운을 답니다.</strong> <code>요청</code> L2:L300에는 예산 항목, M2:M300에는 상태 여섯 값을 데이터 유효성 검사(목록)로 겁니다. 손으로 적으면 띄어쓰기 하나에 다른 항목으로 세어집니다.</p>
+<p><strong>3) 규격 누락을 잡습니다.</strong> N2에 <code>=IF(AND($B2&lt;&gt;&quot;&quot;,$C2=&quot;&quot;),&quot;규격 누락&quot;,&quot;&quot;)</code>을 넣고 아래로 채워, 필터에서 이 문구만 골라 채웁니다.</p>
+<p><strong>4) 금액을 계산합니다.</strong> F2는 <code>=D2*E2</code>, G2는 <code>=ROUND(F2*0.1,0)</code>, J2는 <code>=SUM(F2:I2)</code>입니다. 부가세 포함 견적이면 D열에 공급가액(총액÷1.1)을, G열에 차액을 넣습니다. 배송비는 주문당 한 번이라 한 행에만, 수수료는 I2에 <code>=ROUND(F2*예산!$H$2,0)</code>을 넣습니다. 조달수수료율은 구매 경로·계약마다 다르니 계약서에 적힌 값만 씁니다.</p>
+<p><strong>5) 견적서 총액과 대조합니다.</strong> K열에 견적서 총액을 적고 O2에 <code>=IF($K2=&quot;&quot;,&quot;&quot;,IF($J2=$K2,&quot;일치&quot;,&quot;차이 &quot;&amp;TEXT($J2-$K2,&quot;#,##0&quot;)))</code>를 넣습니다. 차이가 나면 반올림보다 부가세·수수료 식을 먼저 봅니다.</p>
+<p><strong>6) 예산에 반영합니다.</strong> <code>예산</code> C2에 <code>=SUMIFS(요청!$J:$J,요청!$L:$L,$A2,요청!$M:$M,&quot;승인&quot;)</code>, E2에는 조건만 <code>&quot;요청&quot;</code>으로 바꿔 넣습니다. D2는 <code>=$B2-$C2</code>, F2는 <code>=$B2-$C2-$E2</code>입니다. F열 조건부 서식 <code>=$F2&lt;0</code>은 승인 전에 초과할 항목을 먼저 보여 줍니다.</p>
+<p><strong>7) 수령하면 대장으로.</strong> 상태를 <code>수령</code>으로 바꾸고 물품대장에 취득일·품명·규격·수량·금액·보관 장소를 옮겨 적습니다. 학기 말에 대장과 수량을 대조하세요.</p>
+<h3>실수하기 쉬운 지점</h3>
+<ul><li><strong>규격·모델명 누락</strong>: &quot;무선 센서&quot;처럼 품명만 적으면 견적이 반씩 달라집니다. 모델명·규격·단위까지 적습니다.</li><li><strong>공급가액만 비교</strong>: 부가세·배송비·수수료를 뺀 금액으로 재면 발주 때 초과합니다. J열 합계로 비교하고 견적 유효기간도 봅니다.</li><li><strong>폐기·교체</strong>: 오래된 품목을 빼고 새로 산다면 폐기 절차도 봅니다. 폐시약처럼 별도 수거가 필요한 물품은 구매 전에 처리 방법을 확인하세요.</li><li><strong>근거 파일</strong>: 견적서·비교견적·사업자등록증은 학교 계정 클라우드에 모아 둡니다.</li></ul>
+<p>요청과 예산을 한 화면에서 보면 다음에 무엇을 살지가 숫자로 정리됩니다. 다음 글은 고입 전형 실무의 서류 접수·확인 체크리스트입니다. 엑셀 서식은 <a href="/downloads/">자료실</a>에 있습니다.</p>
+<ul class="tags"><li>#과학실</li><li>#기자재</li><li>#구매요청서</li><li>#예산</li><li>#엑셀</li><li>#SUMIFS</li></ul>
+    </div>
+    <aside class="post-cta">
+      <p class="cta-title">이 글이 도움이 됐다면</p>
+      <p class="cta-desc">글에 쓴 엑셀 서식과 체크리스트를 자료실에 모아 두고 있습니다.</p>
+      <a class="btn" href="/downloads/">자료실에서 받기</a>
+    </aside>
+<nav class="post-nav"><a class="pn prev" href="/posts/neis-saenggibu-checker/"><span>이전 글</span>생기부 문장, 붙여 넣으면 바로 검수되는 도구를 만들었습니다 (2026 기재요령)</a></nav>
+  </article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="바닥글">
+      <a href="/tools/activity-report/">활동보고서</a>
+      <a href="/tools/neis-checker/">생기부 교정기</a>
+      <a href="/about/">소개</a>
+      <a href="/downloads/">자료실</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="foot-note">현직 교사가 익명으로 운영합니다. 학교명·실명·개별 학생 정보는 싣지 않습니다.</p>
+    <p class="foot-copy">© 2026 교사 자동화 연구소</p>
+  </div>
+</footer>
+</body>
+</html>
