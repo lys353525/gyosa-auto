@@ -271,7 +271,7 @@
   function renderStatus() {
     var box = $('statusBox');
     if (!state.arranged || !state.result) {
-      box.className = 'status is-idle';
+      box.className = 'status no-print is-idle';
       box.innerHTML = '<p>' + esc(state.idleMsg || '명단을 넣고 [자리 배치하기]를 누르면 여기에 결과가 나옵니다.') + '</p>';
       return;
     }
@@ -322,7 +322,7 @@
     if (st.placed) {
       html += '<p class="st-sub">마음에 안 들면 자리 두 곳을 차례로 눌러 맞바꾸세요. 맞바꾼 뒤 조건이 깨지면 여기에 바로 표시됩니다.</p>';
     }
-    box.className = 'status ' + (v.length ? 'is-warn' : 'is-ok');
+    box.className = 'status no-print ' + (v.length ? 'is-warn' : 'is-ok');
     box.innerHTML = html;
   }
 
