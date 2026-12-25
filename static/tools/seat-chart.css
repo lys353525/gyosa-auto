@@ -422,6 +422,9 @@ body.page-tool main.wrap { max-width: 1240px; }
   gap: 6px;
   align-items: stretch;
 }
+/* 2인 짝꿍: 짝 사이 간격을 넓혀 책상 경계를 보여 준다 */
+.seat-cell.pair-start { margin-left: calc(var(--pair-gap) / 2); }
+.seat-cell.pair-end { margin-right: calc(var(--pair-gap) / 2); }
 .seat-cell {
   appearance: none;
   position: relative;
@@ -643,8 +646,7 @@ body.seat-present { overflow: hidden; }
   html, body {
     background: #ffffff !important;
     color: #1d2321 !important;
-  }
-  .site-header, .site-footer, .skip, .tool-head, .tool-notice, .tool-noscript,
+  }  .site-header, .site-footer, .skip, .tool-head, .tool-notice, .tool-noscript,
   .no-print, .seat-form, .seat-help, .toast {
     display: none !important;
   }

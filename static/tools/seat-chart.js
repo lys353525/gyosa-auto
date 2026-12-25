@@ -212,12 +212,7 @@
     var rows = state.rows, cols = state.cols, view = state.view;
     area.style.setProperty('--cols', String(cols));
 
-    var tracks = [];
-    for (var d = 0; d < cols; d++) {
-      tracks.push('minmax(0, 1fr)');
-      if (Core.pairBoundaryAfter(cols, state.deskType, view, d)) tracks.push('var(--pair-gap)');
-    }
-    grid.style.gridTemplateColumns = tracks.join(' ');
+    grid.style.gridTemplateColumns = 'repeat(' + cols + ', minmax(0, 1fr))';
 
     var bk = byKey();
     var pinSeats = {};
@@ -231,6 +226,8 @@
         var key = state.placement[sid];
         var st = key ? bk[key] : null;
         var cls = ['seat-cell'];
+        if (Core.pairBoundaryAfter(cols, state.deskType, view, dc - 1)) cls.push('pair-start');
+        if (Core.pairBoundaryAfter(cols, state.deskType, view, dc)) cls.push('pair-end');
         var label = (pos.row + 1) + '행 ' + (pos.col + 1) + '열';
         var inner = '';
         var title = '';
