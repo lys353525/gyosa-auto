@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상장·확인서 일괄 출력, 엑셀 명단으로 한 번에 뽑기 · 교사 자동화 연구소</title>
+<meta name="description" content="상장과 확인서를 엑셀 명단으로 한 번에 출력하는 방법입니다. 명단·상장 시트 설계, 유효성 검사로 번호 고르기, XLOOKUP·INDEX/MATCH로 이름과 날짜 불러오기, TEXT 날짜 서식, 매크로 없이 블록을 쌓아 한 번에 인쇄하는 설정을 정리합니다.">
+<meta name="author" content="교사 자동화 연구소">
+<link rel="canonical" href="https://gyosalab.kr/posts/certificate-batch-print/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="7C0MgbH_cVhMlOo1iZmqfOOvE4cN2hqTyoHaV2kJU3c">
+<meta name="naver-site-verification" content="0ae27d883dcc2f8f797599c77f827257716bbdc8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="교사 자동화 연구소">
+<meta property="og:title" content="상장·확인서 일괄 출력, 엑셀 명단으로 한 번에 뽑기 · 교사 자동화 연구소">
+<meta property="og:description" content="상장과 확인서를 엑셀 명단으로 한 번에 출력하는 방법입니다. 명단·상장 시트 설계, 유효성 검사로 번호 고르기, XLOOKUP·INDEX/MATCH로 이름과 날짜 불러오기, TEXT 날짜 서식, 매크로 없이 블록을 쌓아 한 번에 인쇄하는 설정을 정리합니다.">
+<meta property="og:url" content="https://gyosalab.kr/posts/certificate-batch-print/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="상장·확인서 일괄 출력, 엑셀 명단으로 한 번에 뽑기 · 교사 자동화 연구소">
+<meta name="twitter:description" content="상장과 확인서를 엑셀 명단으로 한 번에 출력하는 방법입니다. 명단·상장 시트 설계, 유효성 검사로 번호 고르기, XLOOKUP·INDEX/MATCH로 이름과 날짜 불러오기, TEXT 날짜 서식, 매크로 없이 블록을 쌓아 한 번에 인쇄하는 설정을 정리합니다.">
+<link rel="alternate" type="application/rss+xml" title="교사 자동화 연구소 RSS" href="/rss.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/static/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "상장·확인서 일괄 출력, 엑셀 명단으로 한 번에 뽑기", "description": "상장과 확인서를 엑셀 명단으로 한 번에 출력하는 방법입니다. 명단·상장 시트 설계, 유효성 검사로 번호 고르기, XLOOKUP·INDEX/MATCH로 이름과 날짜 불러오기, TEXT 날짜 서식, 매크로 없이 블록을 쌓아 한 번에 인쇄하는 설정을 정리합니다.", "datePublished": "2026-12-25T00:00:00+09:00", "dateModified": "2026-12-25T09:00:00+09:00", "inLanguage": "ko", "articleSection": "엑셀·도구", "author": {"@type": "Organization", "name": "교사 자동화 연구소"}, "publisher": {"@type": "Organization", "name": "교사 자동화 연구소"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gyosalab.kr/posts/certificate-batch-print/"}, "url": "https://gyosalab.kr/posts/certificate-batch-print/", "keywords": "상장, 확인서, 일괄출력, 메일머지, 엑셀, INDEX, MATCH, XLOOKUP"}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="/">교사 자동화 연구소</a></p>
+    <p class="tagline">학교의 반복 업무를 엑셀과 스크립트로 줄이는 기록</p>
+    <nav class="chips" aria-label="메뉴">
+      <a class="chip chip-tool" href="/tools/">무료 도구</a>
+      <a class="chip" href="/tools/seat-chart/">자리 배치기</a>
+<a class="chip" href="/category/exam/">수능·평가</a>
+<a class="chip" href="/category/print/">인쇄·발주</a>
+<a class="chip" href="/category/class/">학급 운영</a>
+<a class="chip is-active" href="/category/tools/">엑셀·도구</a>
+<a class="chip" href="/category/news/">연구소 소식</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <article class="post">
+    <header class="post-header">
+      <div class="post-meta">
+        <a class="post-cat" href="/category/tools/">엑셀·도구</a>
+        <time datetime="2026-12-25">2026년 12월 25일</time>
+        <span class="dot">·</span><span>약 3분</span>
+      </div>
+      <h1 class="post-h1">상장·확인서 일괄 출력, 엑셀 명단으로 한 번에 뽑기</h1>
+    </header>
+    <div class="post-body">
+<p>상장 50장을 한글 메일머지로 뽑으려면 명단 표를 한글에 불러오고, 양식 칸마다 필드를 하나씩 끼워 넣고, 양식이 바뀔 때마다 다시 연결해야 합니다. 엑셀 한 파일에 <code>명단</code>·<code>상장</code>·<code>출력</code> 세 시트만 두면 필드 연결 없이 수식으로 이름을 불러와 한 번에 인쇄할 수 있습니다.</p>
+<h3>준비물: 시트 세 장</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>시트</th>
+<th>하는 일</th>
+</tr></thead>
+<tbody>
+<tr><td><code>명단</code></td><td>학생 1명 1행, 번호·성명·소속·상장명·상장일</td></tr>
+<tr><td><code>상장</code></td><td>상장 양식 한 장, 바뀌는 칸만 수식</td></tr>
+<tr><td><code>출력</code></td><td>상장 양식을 인원 수만큼 쌓아 한 번에 인쇄</td></tr>
+</tbody>
+</table></div>
+<p><code>명단</code>은 여섯 열로 고정합니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>열</th>
+<th>항목</th>
+<th>적는 내용</th>
+</tr></thead>
+<tbody>
+<tr><td>A</td><td>번호</td><td><code>=ROW()-1</code>로 자동 증가</td></tr>
+<tr><td>B</td><td>성명</td><td>학생 이름</td></tr>
+<tr><td>C</td><td>소속</td><td><code>2학년 3반</code>처럼 통일</td></tr>
+<tr><td>D</td><td>상장명</td><td>표창 종류</td></tr>
+<tr><td>E</td><td>상장일</td><td>날짜 서식으로 입력</td></tr>
+<tr><td>F</td><td>비고</td><td></td></tr>
+</tbody>
+</table></div>
+<h3>단계별 절차</h3>
+<p><strong>1) 번호 자동 채우기.</strong> <code>명단</code> A2에 <code>=ROW()-1</code>을 넣고 아래로 채우면 1, 2, 3…이 붙고, 중간에 행을 지워도 저절로 정리됩니다.</p>
+<p><strong>2) 양식에 번호 고르기.</strong> <code>상장</code> B2에 데이터 → 데이터 유효성 검사 → 목록을 걸고 원본에 <code>=명단!$A$2:$A$200</code>을 넣습니다. 이름 대신 번호로 고르면 동명이인이 있어도 섞이지 않습니다.</p>
+<p><strong>3) 이름 불러오기.</strong> 성명 칸에 <code>=IFERROR(INDEX(명단!$B:$B,MATCH($B$2,명단!$A:$A,0)),&quot;&quot;)</code>를 넣습니다. 엑셀 365·2021 이상이면 <code>=XLOOKUP($B$2,명단!$A:$A,명단!$B:$B,&quot;&quot;)</code> 한 줄이면 됩니다. 예전 버전은 <code>=VLOOKUP($B$2,명단!$A:$F,2,FALSE)</code>도 같은 결과를 냅니다. 소속·상장명은 INDEX 범위의 <code>$B:$B</code>만 <code>$C:$C</code>·<code>$D:$D</code>로 바꿔 복사합니다.</p>
+<p><strong>4) 날짜 서식 고정.</strong> 상장일 칸은 <code>=TEXT(INDEX(명단!$E:$E,MATCH($B$2,명단!$A:$A,0)),&quot;yyyy년 m월 d일&quot;)</code>로 씁니다. 명단에 날짜가 진짜 날짜 값으로 들어 있을 때만 TEXT가 먹고, <code>2026.12.25</code>처럼 글자로 적혀 있으면 그대로 나오거나 오류가 납니다.</p>
+<p><strong>5) 매크로 없이 한 번에 인쇄.</strong> <code>출력</code> 시트에 상장 양식 한 장을 20행 높이로 만듭니다. 성명 칸이 각 블록의 4행째(4·24·44…)라면 <code>=IFERROR(INDEX(명단!$B:$B,INT((ROW()-4)/20)+2),&quot;&quot;)</code>처럼 블록 위치로 학생을 계산하게 해 두고, 20행을 통째로 복사해 명단 인원수만큼 아래로 붙여넣습니다. 페이지 나누기 미리보기에서 블록 경계에 파란 선이 걸리는지 보고, 어긋나면 끌어 맞춥니다. 인쇄 영역을 마지막 학생 블록까지 잡고 Ctrl+P → 전체 통합 문서 인쇄를 누르면 50장이 한 번에 나갑니다. <code>For Each ~ PrintOut</code> 매크로를 쓰는 방법도 있지만, 학교 PC에서는 매크로 보안 경고에 막히기 쉬워 수식만으로 넘기는 편이 안전합니다.</p>
+<h3>실수하기 쉬운 지점</h3>
+<ul><li><strong>블록보다 인원이 적으면 빈 상장이 찍힙니다.</strong> 인쇄 영역을 실제 인원 블록까지만 잡습니다.</li><li><strong>날짜를 글자로 적지 마세요.</strong> <code>2026.12.25</code>·<code>12/25</code>처럼 적으면 TEXT가 날짜로 읽지 못합니다. 셀 서식은 날짜로, 값은 실제 날짜로 둡니다.</li><li><strong>셀 병합과 숨긴 행.</strong> 숨긴 행은 인쇄에서 빠지니 양식 안에서 숨기지 말고, 블록 사이 간격은 빈 행이 아니라 행 높이로 맞춥니다.</li><li><strong>성명이 들어 있는 파일입니다.</strong> 양식을 나눠 줄 때는 <code>명단</code> 시트를 지운 사본을 쓰고, 출력 뒤 임시 파일은 따로 정리합니다.</li></ul>
+<p>양식을 한 번만 만들어 두면 상장 외에 수료증·확인서도 같은 방식으로 뽑습니다. 양식은 <a href="/downloads/">자료실</a>에 정리해 두었고, 다음 글은 과학실 물품 재고 대장을 학기말 실사 한 시트로 끝내는 방법입니다.</p>
+<ul class="tags"><li>#상장</li><li>#확인서</li><li>#일괄출력</li><li>#메일머지</li><li>#엑셀</li><li>#INDEX</li><li>#MATCH</li><li>#XLOOKUP</li></ul>
+    </div>
+    <aside class="post-cta">
+      <p class="cta-title">이 글이 도움이 됐다면</p>
+      <p class="cta-desc">글에 쓴 엑셀 서식과 체크리스트를 자료실에 모아 두고 있습니다.</p>
+      <a class="btn" href="/downloads/">자료실에서 받기</a>
+    </aside>
+<nav class="post-nav"><a class="pn prev" href="/posts/career-calculator-tool/"><span>이전 글</span>교사 근무경력·정년·학교 만기일, 날짜만 넣고 3초 계산</a><a class="pn next" href="/posts/seat-chart-tool/"><span>다음 글</span>학급 자리 배치 프로그램, 조건 넣어 1분 만에 바꾸기</a></nav>
+  </article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="바닥글">
+      <a href="/tools/">무료 도구</a>
+      <a href="/tools/activity-report/">활동보고서</a>
+      <a href="/tools/neis-checker/">생기부 교정기</a>
+      <a href="/tools/seat-chart/">자리 배치기</a>
+      <a href="/tools/career-calculator/">경력·정년 계산기</a>
+      <a href="/about/">소개</a>
+      <a href="/downloads/">자료실</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="foot-note">현직 교사가 익명으로 운영합니다. 학교명·실명·개별 학생 정보는 싣지 않습니다.</p>
+    <p class="foot-copy">© 2026 교사 자동화 연구소</p>
+  </div>
+</footer>
+</body>
+</html>

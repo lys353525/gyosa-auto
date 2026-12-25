@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모의고사 성적 엑셀, 반별 응시율·교과 평균 한 시트에 · 교사 자동화 연구소</title>
+<meta name="description" content="모의고사 성적을 반별 응시율과 교과 평균으로 한 시트에 정리하는 방법입니다. 원자료에서 COUNTIFS로 재적·응시·결시 인원과 응시율을 계산하고, AVERAGEIFS로 반별·교과별 평균을 내며, 결시 공란과 선택과목 주의점을 정리합니다.">
+<meta name="author" content="교사 자동화 연구소">
+<link rel="canonical" href="https://gyosalab.kr/posts/mock-exam-response-rate-average/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="7C0MgbH_cVhMlOo1iZmqfOOvE4cN2hqTyoHaV2kJU3c">
+<meta name="naver-site-verification" content="0ae27d883dcc2f8f797599c77f827257716bbdc8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="교사 자동화 연구소">
+<meta property="og:title" content="모의고사 성적 엑셀, 반별 응시율·교과 평균 한 시트에 · 교사 자동화 연구소">
+<meta property="og:description" content="모의고사 성적을 반별 응시율과 교과 평균으로 한 시트에 정리하는 방법입니다. 원자료에서 COUNTIFS로 재적·응시·결시 인원과 응시율을 계산하고, AVERAGEIFS로 반별·교과별 평균을 내며, 결시 공란과 선택과목 주의점을 정리합니다.">
+<meta property="og:url" content="https://gyosalab.kr/posts/mock-exam-response-rate-average/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="모의고사 성적 엑셀, 반별 응시율·교과 평균 한 시트에 · 교사 자동화 연구소">
+<meta name="twitter:description" content="모의고사 성적을 반별 응시율과 교과 평균으로 한 시트에 정리하는 방법입니다. 원자료에서 COUNTIFS로 재적·응시·결시 인원과 응시율을 계산하고, AVERAGEIFS로 반별·교과별 평균을 내며, 결시 공란과 선택과목 주의점을 정리합니다.">
+<link rel="alternate" type="application/rss+xml" title="교사 자동화 연구소 RSS" href="/rss.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/static/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "모의고사 성적 엑셀, 반별 응시율·교과 평균 한 시트에", "description": "모의고사 성적을 반별 응시율과 교과 평균으로 한 시트에 정리하는 방법입니다. 원자료에서 COUNTIFS로 재적·응시·결시 인원과 응시율을 계산하고, AVERAGEIFS로 반별·교과별 평균을 내며, 결시 공란과 선택과목 주의점을 정리합니다.", "datePublished": "2026-12-23T00:00:00+09:00", "dateModified": "2026-12-23T09:00:00+09:00", "inLanguage": "ko", "articleSection": "수능·평가", "author": {"@type": "Organization", "name": "교사 자동화 연구소"}, "publisher": {"@type": "Organization", "name": "교사 자동화 연구소"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gyosalab.kr/posts/mock-exam-response-rate-average/"}, "url": "https://gyosalab.kr/posts/mock-exam-response-rate-average/", "keywords": "모의고사, 성적, 응시율, 평균, 엑셀, COUNTIFS, AVERAGEIFS"}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="/">교사 자동화 연구소</a></p>
+    <p class="tagline">학교의 반복 업무를 엑셀과 스크립트로 줄이는 기록</p>
+    <nav class="chips" aria-label="메뉴">
+      <a class="chip chip-tool" href="/tools/">무료 도구</a>
+      <a class="chip" href="/tools/seat-chart/">자리 배치기</a>
+<a class="chip is-active" href="/category/exam/">수능·평가</a>
+<a class="chip" href="/category/print/">인쇄·발주</a>
+<a class="chip" href="/category/class/">학급 운영</a>
+<a class="chip" href="/category/tools/">엑셀·도구</a>
+<a class="chip" href="/category/news/">연구소 소식</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <article class="post">
+    <header class="post-header">
+      <div class="post-meta">
+        <a class="post-cat" href="/category/exam/">수능·평가</a>
+        <time datetime="2026-12-23">2026년 12월 23일</time>
+        <span class="dot">·</span><span>약 3분</span>
+      </div>
+      <h1 class="post-h1">모의고사 성적 엑셀, 반별 응시율·교과 평균 한 시트에</h1>
+    </header>
+    <div class="post-body">
+<p>모의고사가 끝나면 반마다 점수 표가 따로 놀아서, 반별 응시율과 교과 평균을 내려면 시트를 옮겨 다니며 계산해야 합니다. 결시생을 0점으로 넣어 평균이 엉뚱하게 나오기도 하고요. <code>원자료</code> 한 장에 1인 1행으로 모으면 응시율과 평균이 수식으로 바로 뽑힙니다.</p>
+<h3>준비물: 시트 두 장</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>시트</th>
+<th>하는 일</th>
+</tr></thead>
+<tbody>
+<tr><td><code>원자료</code></td><td>학생 1명 1행, 점수는 숫자만</td></tr>
+<tr><td><code>요약</code></td><td>반별 재적·응시·결시 인원, 응시율, 교과 평균</td></tr>
+</tbody>
+</table></div>
+<p><code>원자료</code>는 여덟 열로 고정합니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>열</th>
+<th>항목</th>
+<th>적는 내용</th>
+</tr></thead>
+<tbody>
+<tr><td>A</td><td>반</td><td><code>1반</code>처럼 통일</td></tr>
+<tr><td>B</td><td>번호</td><td>숫자</td></tr>
+<tr><td>C</td><td>응시 여부</td><td>응시·결시</td></tr>
+<tr><td>D</td><td>국어 선택과목</td><td>화법과작문 등</td></tr>
+<tr><td>E</td><td>국어</td><td>원점수</td></tr>
+<tr><td>F</td><td>수학</td><td>원점수</td></tr>
+<tr><td>G</td><td>영어</td><td>원점수</td></tr>
+<tr><td>H</td><td>탐구</td><td>원점수</td></tr>
+</tbody>
+</table></div>
+<h3>단계별 절차</h3>
+<p><strong>1) 반 목록.</strong> <code>요약</code> A2부터 반 이름을 적습니다. <code>1반</code>, <code>2반</code>처럼 <code>원자료</code> A열과 똑같이 적어야 수식이 맞습니다.</p>
+<p><strong>2) 인원 세기.</strong> <code>요약</code> B2에 <code>=COUNTIF(원자료!$A:$A,$A2)</code>(재적), C2에 <code>=COUNTIFS(원자료!$A:$A,$A2,원자료!$C:$C,&quot;응시&quot;)</code>(응시), D2에 <code>=COUNTIFS(원자료!$A:$A,$A2,원자료!$C:$C,&quot;결시&quot;)</code>(결시)를 넣고 B2:D2를 아래로 채웁니다. 재적생 모두가 한 행씩 있으니 재적은 COUNTIF로 셉니다.</p>
+<p><strong>3) 응시율.</strong> E2에 <code>=IFERROR($C2/$B2,&quot;&quot;)</code>를 넣고 백분율 서식(소수점 한 자리)을 입힙니다. 분모가 0일 때 오류가 뜨지 않도록 IFERROR를 씌웠습니다. 90% 미만인 행은 조건부 서식 <code>=$E2&lt;0.9</code>로 칠해 두면 결시가 몰린 반이 바로 보입니다.</p>
+<p><strong>4) 교과 평균.</strong> F2(국어)에 <code>=IFERROR(ROUND(AVERAGEIFS(원자료!$E:$E,원자료!$A:$A,$A2),1),&quot;&quot;)</code>를 넣습니다. G2·H2·I2는 범위의 <code>$E:$E</code>만 <code>$F:$F</code>·<code>$G:$G</code>·<code>$H:$H</code>로 바꾸면 됩니다. AVERAGEIFS는 빈칸과 글자를 무시하므로 결시생의 점수칸을 비워 두면 그 학생만 빠지고 평균이 계산됩니다.</p>
+<p><strong>5) 전체 행.</strong> 표 아래 한 줄에 <code>전체</code>를 두고 응시율은 <code>=IFERROR(SUM(C2:C9)/SUM(B2:B9),&quot;&quot;)</code>, 평균은 반 조건 대신 <code>응시</code> 조건만 남긴 <code>=IFERROR(ROUND(AVERAGEIFS(원자료!$E:$E,원자료!$C:$C,&quot;응시&quot;),1),&quot;&quot;)</code>처럼 만듭니다.</p>
+<p><strong>6) 검산.</strong> E열 옆 빈 열에 <code>=$C2+$D2&lt;&gt;$B2</code> 조건부 서식을 걸어 칠해지는 행이 있으면 C열에 빈칸이나 다른 글자가 들어간 것입니다.</p>
+<h3>실수하기 쉬운 지점</h3>
+<ul><li><strong>결시를 0점으로 넣지 마세요.</strong> 0을 채우면 응시율은 맞아도 평균이 내려갑니다. 점수칸은 비우고 C열에 <code>결시</code>를 적습니다.</li><li><strong>점수칸에는 숫자만.</strong> <code>-</code>, <code>X</code>, <code>미응시</code> 같은 글자는 숫자 조건에서 빠져 집계가 어긋납니다.</li><li><strong>선택과목이 섞인 원점수 평균은 비교용으로 약합니다.</strong> 국어·수학 선택과목이 다르면 원점수 평균을 나란히 보기 어렵습니다. 같은 과목끼리 보거나 표준점수·백분위로 따로 계산하고, D열 필터로 좁혀 확인합니다.</li><li><strong>반 이름 표기.</strong> <code>1반</code>과 <code>1 반</code>, 텍스트 <code>1반</code>과 숫자 <code>1</code>은 COUNTIFS에서 다른 값입니다. 유효성 검사 목록으로 고르게 합니다.</li><li><strong>영어처럼 절대평가 과목은</strong> 원점수 평균보다 등급 분포가 유용할 수 있습니다. 등급 열을 하나 두고 <code>COUNTIFS</code>로 1등급 인원을 세 보세요.</li></ul>
+<p>반별 표가 한 장이면 성적 검토 자료로 그대로 씁니다. 서식은 <a href="/downloads/">자료실</a>에 모아 두고, 다음 글은 상장·확인서를 엑셀 명단으로 일괄 출력하는 방법입니다.</p>
+<ul class="tags"><li>#모의고사</li><li>#성적</li><li>#응시율</li><li>#평균</li><li>#엑셀</li><li>#COUNTIFS</li><li>#AVERAGEIFS</li></ul>
+    </div>
+    <aside class="post-cta">
+      <p class="cta-title">이 글이 도움이 됐다면</p>
+      <p class="cta-desc">글에 쓴 엑셀 서식과 체크리스트를 자료실에 모아 두고 있습니다.</p>
+      <a class="btn" href="/downloads/">자료실에서 받기</a>
+    </aside>
+<nav class="post-nav"><a class="pn prev" href="/posts/supervision-print-sheet/"><span>이전 글</span>감독관 배정 명렬표·확인서, 인쇄용으로 뽑기</a><a class="pn next" href="/posts/career-calculator-tool/"><span>다음 글</span>교사 근무경력·정년·학교 만기일, 날짜만 넣고 3초 계산</a></nav>
+  </article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="바닥글">
+      <a href="/tools/">무료 도구</a>
+      <a href="/tools/activity-report/">활동보고서</a>
+      <a href="/tools/neis-checker/">생기부 교정기</a>
+      <a href="/tools/seat-chart/">자리 배치기</a>
+      <a href="/tools/career-calculator/">경력·정년 계산기</a>
+      <a href="/about/">소개</a>
+      <a href="/downloads/">자료실</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="foot-note">현직 교사가 익명으로 운영합니다. 학교명·실명·개별 학생 정보는 싣지 않습니다.</p>
+    <p class="foot-copy">© 2026 교사 자동화 연구소</p>
+  </div>
+</footer>
+</body>
+</html>

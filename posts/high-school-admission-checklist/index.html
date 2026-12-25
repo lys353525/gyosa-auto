@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고입 전형 서류 접수, 엑셀 체크리스트로 누락 잡기 · 교사 자동화 연구소</title>
+<meta name="description" content="고입 전형 서류 접수를 엑셀 한 시트로 관리하는 방법입니다. 전형별 필수 서류와 제출 내역을 COUNTIF·IF로 대조해 누락을 표시하고, COUNTIFS로 전형별 현황을 세며, 접수번호 중복과 보완 요청 상태까지 필터로 걸러 냅니다.">
+<meta name="author" content="교사 자동화 연구소">
+<link rel="canonical" href="https://gyosalab.kr/posts/high-school-admission-checklist/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="7C0MgbH_cVhMlOo1iZmqfOOvE4cN2hqTyoHaV2kJU3c">
+<meta name="naver-site-verification" content="0ae27d883dcc2f8f797599c77f827257716bbdc8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="교사 자동화 연구소">
+<meta property="og:title" content="고입 전형 서류 접수, 엑셀 체크리스트로 누락 잡기 · 교사 자동화 연구소">
+<meta property="og:description" content="고입 전형 서류 접수를 엑셀 한 시트로 관리하는 방법입니다. 전형별 필수 서류와 제출 내역을 COUNTIF·IF로 대조해 누락을 표시하고, COUNTIFS로 전형별 현황을 세며, 접수번호 중복과 보완 요청 상태까지 필터로 걸러 냅니다.">
+<meta property="og:url" content="https://gyosalab.kr/posts/high-school-admission-checklist/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="고입 전형 서류 접수, 엑셀 체크리스트로 누락 잡기 · 교사 자동화 연구소">
+<meta name="twitter:description" content="고입 전형 서류 접수를 엑셀 한 시트로 관리하는 방법입니다. 전형별 필수 서류와 제출 내역을 COUNTIF·IF로 대조해 누락을 표시하고, COUNTIFS로 전형별 현황을 세며, 접수번호 중복과 보완 요청 상태까지 필터로 걸러 냅니다.">
+<link rel="alternate" type="application/rss+xml" title="교사 자동화 연구소 RSS" href="/rss.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/static/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "고입 전형 서류 접수, 엑셀 체크리스트로 누락 잡기", "description": "고입 전형 서류 접수를 엑셀 한 시트로 관리하는 방법입니다. 전형별 필수 서류와 제출 내역을 COUNTIF·IF로 대조해 누락을 표시하고, COUNTIFS로 전형별 현황을 세며, 접수번호 중복과 보완 요청 상태까지 필터로 걸러 냅니다.", "datePublished": "2026-12-20T00:00:00+09:00", "dateModified": "2026-12-20T09:00:00+09:00", "inLanguage": "ko", "articleSection": "수능·평가", "author": {"@type": "Organization", "name": "교사 자동화 연구소"}, "publisher": {"@type": "Organization", "name": "교사 자동화 연구소"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gyosalab.kr/posts/high-school-admission-checklist/"}, "url": "https://gyosalab.kr/posts/high-school-admission-checklist/", "keywords": "고입, 입학전형, 서류접수, 체크리스트, 엑셀, COUNTIF"}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="/">교사 자동화 연구소</a></p>
+    <p class="tagline">학교의 반복 업무를 엑셀과 스크립트로 줄이는 기록</p>
+    <nav class="chips" aria-label="메뉴">
+      <a class="chip chip-tool" href="/tools/">무료 도구</a>
+      <a class="chip" href="/tools/seat-chart/">자리 배치기</a>
+<a class="chip is-active" href="/category/exam/">수능·평가</a>
+<a class="chip" href="/category/print/">인쇄·발주</a>
+<a class="chip" href="/category/class/">학급 운영</a>
+<a class="chip" href="/category/tools/">엑셀·도구</a>
+<a class="chip" href="/category/news/">연구소 소식</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <article class="post">
+    <header class="post-header">
+      <div class="post-meta">
+        <a class="post-cat" href="/category/exam/">수능·평가</a>
+        <time datetime="2026-12-20">2026년 12월 20일</time>
+        <span class="dot">·</span><span>약 3분</span>
+      </div>
+      <h1 class="post-h1">고입 전형 서류 접수, 엑셀 체크리스트로 누락 잡기</h1>
+    </header>
+    <div class="post-body">
+<p>고입 전형 시기에는 서류가 전형별로 나뉘어 들어옵니다. 일반전형과 특별전형마다 낼 서류가 다르고, 우편·방문 접수는 대장과 봉투가 어긋나기 쉽습니다. 마감 전날 다시 찾지 않으려면 접수할 때 한 줄씩 남겨야 합니다. 기준은 지역·학교마다 다르니 해당 모집요강을 보고 채웁니다.</p>
+<h3>준비물: 시트 세 장</h3>
+<p><code>접수</code>(지원자 1행), <code>제출</code>(서류 1건), <code>서류기준</code>(전형별 필수 서류) 세 장입니다. <code>접수</code>는 열 개로 고정합니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>열</th>
+<th>항목</th>
+<th>적는 내용</th>
+</tr></thead>
+<tbody>
+<tr><td>A</td><td>접수번호</td><td><code>2027-001</code>처럼 새로 매김</td></tr>
+<tr><td>B</td><td>지원자 코드</td><td>이름 대신 번호</td></tr>
+<tr><td>C</td><td>전형</td><td>모집요강의 명칭</td></tr>
+<tr><td>D</td><td>접수일</td><td>날짜 서식</td></tr>
+<tr><td>E</td><td>필수 서류 수</td><td>기준에서 자동 계산</td></tr>
+<tr><td>F</td><td>제출 건수</td><td>자동 계산</td></tr>
+<tr><td>G</td><td>누락 점검</td><td>미제출 여부 표시</td></tr>
+<tr><td>H</td><td>보완 요청일</td><td>연락한 날짜</td></tr>
+<tr><td>I</td><td>상태</td><td>접수·보완요청·완료·취소</td></tr>
+<tr><td>J</td><td>비고</td><td>빠진 서류 메모</td></tr>
+</tbody>
+</table></div>
+<p><code>제출</code> 시트는 A 접수번호 · B 서류명 · C 접수일 · D 확인 · E 중복 점검입니다.</p>
+<h3>단계별 절차</h3>
+<p><strong>1) 서류기준.</strong> <code>서류기준</code> A열 전형, B열 서류명, C열 <code>필수</code>/<code>선택</code>. 예: <code>일반전형</code>·<code>주민등록등본</code>·<code>필수</code>. 이름이 다르면 수식이 빈칸으로 셉니다.</p>
+<p><strong>2) 수 세기.</strong> <code>접수</code> E2에 <code>=COUNTIFS(서류기준!$A:$A,$C2,서류기준!$C:$C,&quot;필수&quot;)</code>, F2에 <code>=COUNTIF(제출!$A:$A,$A2)</code>. 아래로 채웁니다.</p>
+<p><strong>3) 미제출 감지.</strong> G2에 <code>=IF($A2=&quot;&quot;,&quot;&quot;,IF($F2&lt;$E2,&quot;미제출 &quot;&amp;$E2-$F2&amp;&quot;건&quot;,&quot;완료&quot;))</code>. G열 필터에서 <code>완료</code> 아닌 행이 마감 전 연락할 명단입니다.</p>
+<p><strong>4) 전형별 현황.</strong> <code>현황</code> 시트 A열에 전형 이름을 두고 B2에 <code>=COUNTIFS(접수!$C:$C,$A2,접수!$I:$I,&quot;접수&quot;)</code>. C2·D2는 상태 조건만 <code>&quot;완료&quot;</code>, <code>&quot;보완요청&quot;</code>으로 바꾸고 취소는 <code>&quot;취소&quot;</code>로 한 열 더 둡니다.</p>
+<p><strong>5) 중복 검사.</strong> <code>접수</code> A2:A500 조건부 서식 <code>=COUNTIF($A$2:$A$500,$A2)&gt;1</code>은 접수번호 중복을 칠합니다. B열 <code>=COUNTIF($B$2:$B$500,$B2)&gt;1</code>은 같은 지원자 코드를 잡고, <code>제출</code> E2의 <code>=IF(COUNTIFS($A:$A,$A2,$B:$B,$B2)&gt;1,&quot;서류 중복&quot;,&quot;&quot;)</code>는 같은 번호·서류의 중복을 봅니다. 접수일은 날짜 서식으로 두고 <code>=IF(OR($D2=&quot;&quot;,$D2&gt;TODAY()),&quot;날짜 확인&quot;,&quot;&quot;)</code>로 거릅니다.</p>
+<p><strong>6) 보완 요청.</strong> I2:I500에 <code>접수</code>·<code>보완요청</code>·<code>완료</code>·<code>취소</code>를 유효성 검사(목록)로 답니다. 보완 연락한 날은 H열에, 연락 대상은 I열 필터 <code>보완요청</code>으로 모읍니다. 서류가 오면 <code>제출</code>에 행을 추가하고 상태를 <code>완료</code>로 바꿉니다.</p>
+<h3>실수하기 쉬운 지점</h3>
+<ul><li><strong>지역·학교마다 기준이 다릅니다.</strong> 전형 이름이 같아도 필수 서류와 제출 방법이 다르니, <code>서류기준</code>과 상태 값은 모집요강·기안 문서를 보고 맞춥니다.</li><li><strong>개인정보는 따로.</strong> 접수 시트에는 지원자 코드만 두고 이름·연락처·생년월일은 잠근 별도 파일에 최소한으로 둡니다. 학교 계정 클라우드에 저장하며 링크 공유는 하지 않습니다.</li><li><strong>띄어쓰기:</strong> <code>일반전형</code>과 <code>일반 전형</code>은 COUNTIFS에서 다른 값입니다. 드롭다운으로 고릅니다.</li><li><strong>제출 건수만 믿지 않기:</strong> 서류명이 기준과 다르면 건수는 맞아도 빠진 서류가 생깁니다. <code>제출</code> B열에도 기준 서류명을 그대로 적습니다.</li><li><strong>취소는 상태로:</strong> 접수번호는 바꾸지 않고, 취소는 행을 지우지 말고 상태만 <code>취소</code>로 바꿉니다.</li></ul>
+<p>접수와 확인을 한 시트에 모으면 마감 전 연락 대상이 필터 한 번으로 보입니다. 서식은 <a href="/downloads/">자료실</a>에 모아 두고, 다음 글은 감독관 배정 결과를 명렬표와 개인별 확인서로 뽑는 방법입니다.</p>
+<ul class="tags"><li>#고입</li><li>#입학전형</li><li>#서류접수</li><li>#체크리스트</li><li>#엑셀</li><li>#COUNTIF</li></ul>
+    </div>
+    <aside class="post-cta">
+      <p class="cta-title">이 글이 도움이 됐다면</p>
+      <p class="cta-desc">글에 쓴 엑셀 서식과 체크리스트를 자료실에 모아 두고 있습니다.</p>
+      <a class="btn" href="/downloads/">자료실에서 받기</a>
+    </aside>
+<nav class="post-nav"><a class="pn prev" href="/posts/science-lab-purchase-budget/"><span>이전 글</span>과학실 기자재 구매 요청서, 엑셀로 예산까지</a><a class="pn next" href="/posts/supervision-print-sheet/"><span>다음 글</span>감독관 배정 명렬표·확인서, 인쇄용으로 뽑기</a></nav>
+  </article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="바닥글">
+      <a href="/tools/">무료 도구</a>
+      <a href="/tools/activity-report/">활동보고서</a>
+      <a href="/tools/neis-checker/">생기부 교정기</a>
+      <a href="/tools/seat-chart/">자리 배치기</a>
+      <a href="/tools/career-calculator/">경력·정년 계산기</a>
+      <a href="/about/">소개</a>
+      <a href="/downloads/">자료실</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="foot-note">현직 교사가 익명으로 운영합니다. 학교명·실명·개별 학생 정보는 싣지 않습니다.</p>
+    <p class="foot-copy">© 2026 교사 자동화 연구소</p>
+  </div>
+</footer>
+</body>
+</html>

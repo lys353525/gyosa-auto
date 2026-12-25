@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수행평가 파일 정리, 엑셀로 미제출자 3분 대조 · 교사 자동화 연구소</title>
+<meta name="description" content="수행평가 제출 파일의 이름을 학번_이름_과제명으로 통일하고, 파일 목록을 엑셀로 불러 COUNTIF 한 줄로 제출자와 미제출자를 대조하는 방법을 정리합니다.">
+<meta name="author" content="교사 자동화 연구소">
+<link rel="canonical" href="https://gyosalab.kr/posts/performance-file-check/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="7C0MgbH_cVhMlOo1iZmqfOOvE4cN2hqTyoHaV2kJU3c">
+<meta name="naver-site-verification" content="0ae27d883dcc2f8f797599c77f827257716bbdc8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="교사 자동화 연구소">
+<meta property="og:title" content="수행평가 파일 정리, 엑셀로 미제출자 3분 대조 · 교사 자동화 연구소">
+<meta property="og:description" content="수행평가 제출 파일의 이름을 학번_이름_과제명으로 통일하고, 파일 목록을 엑셀로 불러 COUNTIF 한 줄로 제출자와 미제출자를 대조하는 방법을 정리합니다.">
+<meta property="og:url" content="https://gyosalab.kr/posts/performance-file-check/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="수행평가 파일 정리, 엑셀로 미제출자 3분 대조 · 교사 자동화 연구소">
+<meta name="twitter:description" content="수행평가 제출 파일의 이름을 학번_이름_과제명으로 통일하고, 파일 목록을 엑셀로 불러 COUNTIF 한 줄로 제출자와 미제출자를 대조하는 방법을 정리합니다.">
+<link rel="alternate" type="application/rss+xml" title="교사 자동화 연구소 RSS" href="/rss.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/static/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "수행평가 파일 정리, 엑셀로 미제출자 3분 대조", "description": "수행평가 제출 파일의 이름을 학번_이름_과제명으로 통일하고, 파일 목록을 엑셀로 불러 COUNTIF 한 줄로 제출자와 미제출자를 대조하는 방법을 정리합니다.", "datePublished": "2026-12-13T00:00:00+09:00", "dateModified": "2026-12-13T09:00:00+09:00", "inLanguage": "ko", "articleSection": "수능·평가", "author": {"@type": "Organization", "name": "교사 자동화 연구소"}, "publisher": {"@type": "Organization", "name": "교사 자동화 연구소"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gyosalab.kr/posts/performance-file-check/"}, "url": "https://gyosalab.kr/posts/performance-file-check/", "keywords": "수행평가, 파일정리, 엑셀, 미제출"}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="/">교사 자동화 연구소</a></p>
+    <p class="tagline">학교의 반복 업무를 엑셀과 스크립트로 줄이는 기록</p>
+    <nav class="chips" aria-label="메뉴">
+      <a class="chip chip-tool" href="/tools/">무료 도구</a>
+      <a class="chip" href="/tools/seat-chart/">자리 배치기</a>
+<a class="chip is-active" href="/category/exam/">수능·평가</a>
+<a class="chip" href="/category/print/">인쇄·발주</a>
+<a class="chip" href="/category/class/">학급 운영</a>
+<a class="chip" href="/category/tools/">엑셀·도구</a>
+<a class="chip" href="/category/news/">연구소 소식</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <article class="post">
+    <header class="post-header">
+      <div class="post-meta">
+        <a class="post-cat" href="/category/exam/">수능·평가</a>
+        <time datetime="2026-12-13">2026년 12월 13일</time>
+        <span class="dot">·</span><span>약 3분</span>
+      </div>
+      <h1 class="post-h1">수행평가 파일 정리, 엑셀로 미제출자 3분 대조</h1>
+    </header>
+    <div class="post-body">
+<p>수행평가를 마치면 파일이 쏟아집니다. 클래스룸, 메일, 카톡, USB까지 오는 길도 제각각이고 파일명도 <code>탐구보고서_20301.hwp</code>, <code>20301 홍길동.hwp</code>, <code>최종최종.pdf</code>처럼 뒤섞입니다. 명단을 옆에 두고 하나씩 열어 보다 보면 30분이 지나가고, 그래도 누가 빠졌는지 확신이 서지 않습니다.</p>
+<p>파일명 규칙 하나와 수식 세 줄이면 이 대조가 3분으로 줄어듭니다.</p>
+<h3>파일명은 학번부터</h3>
+<p>제출받을 때부터 규칙을 공지합니다.</p>
+<p><code>학번_이름_과제명.hwp</code> 예: <code>20301_홍길동_탐구보고서.hwp</code></p>
+<p>학번을 맨 앞에 두는 것이 핵심입니다. 이름으로 대조하면 동명이인에서 반드시 틀리고, 학번은 반과 번호까지 담겨 있어 명단과 그대로 맞습니다.</p>
+<h3>파일 목록 뽑기</h3>
+<p>반별 폴더에 제출 파일을 모두 모은 뒤 목록을 뽑습니다.</p>
+<ul><li><strong>명령 프롬프트</strong>: 폴더 주소창에 <code>cmd</code>를 입력하고 <code>dir /b /a-d &gt; 목록.txt</code></li><li><strong>PowerShell</strong>: <code>Get-ChildItem -File | Select-Object -ExpandProperty Name | Set-Clipboard</code></li></ul>
+<p><code>/a-d</code>는 하위 폴더를 빼고 파일만 뽑습니다. PowerShell 쪽은 결과가 바로 클립보드에 담겨 엑셀에 붙여넣기만 하면 됩니다. 확장자로 거르지는 마세요. hwp와 pdf를 같이 낸 학생이 있어 <code>*.hwp</code>로 뽑으면 미제출로 잡힙니다.</p>
+<h3>엑셀에서 대조</h3>
+<p><code>명단</code> 시트에 학번(A)·이름(B)을, <code>파일목록</code> 시트 A열에 붙여넣은 파일명을 둡니다.</p>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>셀</th>
+<th>수식</th>
+<th>하는 일</th>
+</tr></thead>
+<tbody>
+<tr><td><code>파일목록!B2</code></td><td><code>=IFERROR(VALUE(LEFT(A2,5)),&quot;확인&quot;)</code></td><td>앞 5자리 학번, 규칙 위반은 &quot;확인&quot;</td></tr>
+<tr><td><code>파일목록!C2</code></td><td><code>=INDEX(TEXTSPLIT(A2,&quot;_&quot;),2)</code></td><td>두 번째 조각인 이름</td></tr>
+<tr><td><code>명단!C2</code></td><td><code>=IF(COUNTIF(파일목록!$B$2:$B$300,$A2)&gt;0,&quot;제출&quot;,&quot;미제출&quot;)</code></td><td>학번이 목록에 있는지</td></tr>
+</tbody>
+</table></div>
+<p>세 식을 아래로 채우면 끝입니다. 학번이 다섯 자리가 아니면 <code>LEFT</code>의 5만 바꿔 주세요. <code>명단</code> D2에 <code>=COUNTIF(C2:C40,&quot;미제출&quot;)</code>을 두면 빠진 인원이 숫자로 나옵니다. 미제출 칸은 조건부 서식 <code>=$C2=&quot;미제출&quot;</code>로 붉게 칠해 두면 바로 보입니다.</p>
+<p>TEXTSPLIT이 없는 엑셀(2016·2019)이라면 이름은 <code>=MID(A2,7,FIND(&quot;_&quot;,A2,7)-7)</code>, 과제명은 <code>=REPLACE(A2,1,FIND(&quot;_&quot;,A2,7),&quot;&quot;)</code>로 대신합니다.</p>
+<h3>걸리기 쉬운 지점</h3>
+<ul><li><strong>동명이인</strong>: 이름이 아니라 학번으로 맞춥니다.</li><li><strong>파일명 오타</strong>: <code>_</code> 대신 <code>-</code>나 공백, 전각 문자를 쓴 경우. B열의 &quot;확인&quot;이 잡아 줍니다.</li><li><strong>같은 사람 여러 개</strong>: <code>(1)</code>, <code>최종</code>이 붙은 파일. 학번이 같으니 제출로 세지고, 최종본은 따로 확인해야 합니다.</li><li><strong>학번 서식</strong>: <code>명단</code>의 학번 열이 숫자면 <code>20301</code>로 저장됩니다. COUNTIF는 문자와 숫자를 함께 맞춰 주지만, 앞자리 0이 필요한 학교라면 열 서식을 텍스트로 두세요.</li><li><strong>하위 폴더</strong>: 학생이 폴더째 올린 경우 <code>dir /b</code>에 보이지 않습니다. <code>dir /b /s</code>로 확인하세요.</li></ul>
+<p>끝나면 미제출자 명단만 복사해 공지하면 됩니다. 다음 글에서는 출결·상담·학부모 연락을 한 시트에 모으는 학급 운영 서식을 정리하겠습니다. 활동보고서 양식이 급하면 <a href="/tools/activity-report/">활동보고서 생성기</a>에서 바로 뽑을 수 있습니다.</p>
+<ul class="tags"><li>#수행평가</li><li>#파일정리</li><li>#엑셀</li><li>#미제출</li></ul>
+    </div>
+    <aside class="post-cta">
+      <p class="cta-title">이 글이 도움이 됐다면</p>
+      <p class="cta-desc">글에 쓴 엑셀 서식과 체크리스트를 자료실에 모아 두고 있습니다.</p>
+      <a class="btn" href="/downloads/">자료실에서 받기</a>
+    </aside>
+<nav class="post-nav"><a class="pn prev" href="/posts/print-proof-checklist/"><span>이전 글</span>인쇄물 시안 검수, 발주 전 꼭 볼 체크리스트</a><a class="pn next" href="/posts/class-record-sheet/"><span>다음 글</span>학급 출결·상담·연락, 엑셀 한 시트로 정리하기</a></nav>
+  </article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="바닥글">
+      <a href="/tools/">무료 도구</a>
+      <a href="/tools/activity-report/">활동보고서</a>
+      <a href="/tools/neis-checker/">생기부 교정기</a>
+      <a href="/tools/seat-chart/">자리 배치기</a>
+      <a href="/tools/career-calculator/">경력·정년 계산기</a>
+      <a href="/about/">소개</a>
+      <a href="/downloads/">자료실</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="foot-note">현직 교사가 익명으로 운영합니다. 학교명·실명·개별 학생 정보는 싣지 않습니다.</p>
+    <p class="foot-copy">© 2026 교사 자동화 연구소</p>
+  </div>
+</footer>
+</body>
+</html>

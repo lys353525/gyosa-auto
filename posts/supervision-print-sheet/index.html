@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>감독관 배정 명렬표·확인서, 인쇄용으로 뽑기 · 교사 자동화 연구소</title>
+<meta name="description" content="시험 감독관 배정 결과를 고사실별 인쇄용 명렬표와 개인별 확인서로 뽑는 방법입니다. FILTER·INDEX+SMALL 수식과 인쇄 영역, 반복 행, 페이지 나누기 미리보기, 머리글·바닥글 설정을 정리합니다.">
+<meta name="author" content="교사 자동화 연구소">
+<link rel="canonical" href="https://gyosalab.kr/posts/supervision-print-sheet/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="7C0MgbH_cVhMlOo1iZmqfOOvE4cN2hqTyoHaV2kJU3c">
+<meta name="naver-site-verification" content="0ae27d883dcc2f8f797599c77f827257716bbdc8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="교사 자동화 연구소">
+<meta property="og:title" content="감독관 배정 명렬표·확인서, 인쇄용으로 뽑기 · 교사 자동화 연구소">
+<meta property="og:description" content="시험 감독관 배정 결과를 고사실별 인쇄용 명렬표와 개인별 확인서로 뽑는 방법입니다. FILTER·INDEX+SMALL 수식과 인쇄 영역, 반복 행, 페이지 나누기 미리보기, 머리글·바닥글 설정을 정리합니다.">
+<meta property="og:url" content="https://gyosalab.kr/posts/supervision-print-sheet/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="감독관 배정 명렬표·확인서, 인쇄용으로 뽑기 · 교사 자동화 연구소">
+<meta name="twitter:description" content="시험 감독관 배정 결과를 고사실별 인쇄용 명렬표와 개인별 확인서로 뽑는 방법입니다. FILTER·INDEX+SMALL 수식과 인쇄 영역, 반복 행, 페이지 나누기 미리보기, 머리글·바닥글 설정을 정리합니다.">
+<link rel="alternate" type="application/rss+xml" title="교사 자동화 연구소 RSS" href="/rss.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/static/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "감독관 배정 명렬표·확인서, 인쇄용으로 뽑기", "description": "시험 감독관 배정 결과를 고사실별 인쇄용 명렬표와 개인별 확인서로 뽑는 방법입니다. FILTER·INDEX+SMALL 수식과 인쇄 영역, 반복 행, 페이지 나누기 미리보기, 머리글·바닥글 설정을 정리합니다.", "datePublished": "2026-12-21T00:00:00+09:00", "dateModified": "2026-12-21T09:00:00+09:00", "inLanguage": "ko", "articleSection": "수능·평가", "author": {"@type": "Organization", "name": "교사 자동화 연구소"}, "publisher": {"@type": "Organization", "name": "교사 자동화 연구소"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gyosalab.kr/posts/supervision-print-sheet/"}, "url": "https://gyosalab.kr/posts/supervision-print-sheet/", "keywords": "감독관, 명렬표, 확인서, 인쇄, 엑셀, FILTER"}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="/">교사 자동화 연구소</a></p>
+    <p class="tagline">학교의 반복 업무를 엑셀과 스크립트로 줄이는 기록</p>
+    <nav class="chips" aria-label="메뉴">
+      <a class="chip chip-tool" href="/tools/">무료 도구</a>
+      <a class="chip" href="/tools/seat-chart/">자리 배치기</a>
+<a class="chip is-active" href="/category/exam/">수능·평가</a>
+<a class="chip" href="/category/print/">인쇄·발주</a>
+<a class="chip" href="/category/class/">학급 운영</a>
+<a class="chip" href="/category/tools/">엑셀·도구</a>
+<a class="chip" href="/category/news/">연구소 소식</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <article class="post">
+    <header class="post-header">
+      <div class="post-meta">
+        <a class="post-cat" href="/category/exam/">수능·평가</a>
+        <time datetime="2026-12-21">2026년 12월 21일</time>
+        <span class="dot">·</span><span>약 3분</span>
+      </div>
+      <h1 class="post-h1">감독관 배정 명렬표·확인서, 인쇄용으로 뽑기</h1>
+    </header>
+    <div class="post-body">
+<p>배정표를 그대로 인쇄하면 칸이 잘리고 둘째 장부터 제목 행이 사라집니다. 개인별 확인서는 사람 수만큼 양식을 반복해야 하고요. 지난 글의 <code>배정</code> 시트에 인쇄용 시트 두 장만 더해 봅니다.</p>
+<h3>준비물: 시트 세 장</h3>
+<div class="table-wrap"><table>
+<thead><tr>
+<th>시트</th>
+<th>하는 일</th>
+</tr></thead>
+<tbody>
+<tr><td><code>배정</code></td><td>교시·고사실·제1감독·제2감독 표</td></tr>
+<tr><td><code>명렬표</code></td><td>고사실별 인쇄용 명단</td></tr>
+<tr><td><code>확인서</code></td><td>감독관 1인 1장 양식</td></tr>
+</tbody>
+</table></div>
+<p><code>명렬표</code> B1에는 고사실 번호, <code>확인서</code> B2에는 성명 자리를 두고 유효성 검사 목록으로 고릅니다.</p>
+<h3>1단계 — 고사실별 명렬표</h3>
+<p><code>명렬표</code> B3에 아래 한 줄을 넣으면 고른 고사실의 배정만 걸러 나옵니다. 엑셀 365·2021 이상에서 됩니다.</p>
+<p><code>=FILTER(배정!$A$2:$D$200,배정!$B$2:$B$200=$B$1,&quot;배정 없음&quot;)</code></p>
+<p>이전 버전이면 <code>배정</code>에 자동 필터를 걸어 고사실을 고르고 보이는 셀만 복사해 값으로 붙여넣습니다.</p>
+<h3>2단계 — 개인별 확인서</h3>
+<p>사람마다 배정이 서너 줄이라 <code>배정펼침</code> 시트를 만듭니다. <code>배정</code>의 교시·고사실·제1감독을 A~C열에, 이어서 교시·고사실·제2감독을 아래에 붙이고 D열에 역할을 적습니다. 감독 이름은 C열 한 곳에 모입니다.</p>
+<p><code>확인서</code> B2에 성명을 고르면 B4에 배정이 나옵니다.</p>
+<p><code>=FILTER(배정펼침!$A$2:$D$300,배정펼침!$C$2:$C$300=$B$2,&quot;배정 없음&quot;)</code></p>
+<p>드롭다운 원본은 <code>=배정펼침!$C$2:$C$300</code>으로 둡니다. 같은 이름이 둘이면 번호를 붙여 고르고, <code>FILTER</code>가 없으면 B4에 아래 배열 수식을 Ctrl+Shift+Enter로 확정해 아래로 네 줄·오른쪽으로 네 칸 복사합니다. 옆 열은 <code>$A$2:$A$300</code> 부분만 <code>$B$2:$B$300</code>처럼 바꿉니다.</p>
+<p><code>=IFERROR(INDEX(배정펼침!$A$2:$A$300,SMALL(IF(배정펼침!$C$2:$C$300=$B$2,ROW($A$2:$A$300)-1),ROW(A1))),&quot;&quot;)</code></p>
+<h3>3단계 — 인쇄 설정</h3>
+<ol><li><strong>인쇄 영역</strong> — 표와 서명 칸까지 드래그해 페이지 레이아웃 → 인쇄 영역 → 인쇄 영역 설정. 수식만 걸린 빈 줄까지 잡으면 빈 장이 나옵니다.</li><li><strong>반복 행</strong> — <code>명렬표</code>는 페이지 레이아웃 → 인쇄 제목 → 행 반복에 <code>$1:$2</code>를 넣어 둘째 장부터도 제목과 머리 행이 붙게 합니다.</li><li><strong>페이지 나누기 미리보기</strong> — 보기 → 페이지 나누기 미리보기에서 파란 선을 끌어 사람 중간에서 장이 넘어가지 않게 합니다. 한 장에 두세 명씩 들어가면 종이가 덜 듭니다.</li><li><strong>머리글·바닥글</strong> — 페이지 설정 → 머리글/바닥글 → 사용자 지정에서 왼쪽에 시험명, 오른쪽에 <code>&amp;P / &amp;N</code>을 넣으면 페이지 번호가 붙습니다. 확인서 제목은 머리글에 넣어야 한 장씩 뽑아도 반복됩니다.</li><li><strong>방향과 크기</strong> — <code>명렬표</code>는 세로, 확인서는 가로로 돌리면 서명 칸이 넓어집니다. 페이지 맞춤은 <code>용지 너비 1페이지</code>, <code>높이 자동</code>으로 두고 너비가 아슬아슬하면 열 너비를 줄입니다.</li></ol>
+<h3>실수하기 쉬운 지점</h3>
+<ul><li><strong>설정은 파일에 남습니다.</strong> 다음 시험 때 열면 인쇄 영역과 반복 행이 그대로 있고, 시트를 복사해도 따라옵니다.</li><li><strong>빈 줄이 페이지를 늘립니다.</strong> 수식을 여러 줄 걸어 두면 빈칸이 장을 차지하니 인쇄 영역을 실제 범위로 줄이거나 빈 행을 숨깁니다.</li><li><strong>머리글에 개인정보는 넣지 않습니다.</strong> 시험명과 날짜만 넣고 성명·연락처는 본문에만 둡니다. 끝에 회수 서명 줄을 두면 좋습니다.</li><li><strong>필터를 켠 채 저장하지 않습니다.</strong> 자동 필터로 숨긴 행은 인쇄에서도 빠지니 필터를 끄고 저장합니다.</li></ul>
+<p>시트를 세 장으로 나눠 두면 시험이 바뀌어도 <code>배정</code>만 새로 채우면 됩니다. 서식은 <a href="/downloads/">자료실</a>에 있고, 배정은 <a href="/posts/exam-supervision-assignment/">감독관 배정표 글</a>에서 이어집니다. 다음 글은 모의고사 성적 엑셀로 반별 응시율과 교과 평균 내는 방법입니다.</p>
+<ul class="tags"><li>#감독관</li><li>#명렬표</li><li>#확인서</li><li>#인쇄</li><li>#엑셀</li><li>#FILTER</li></ul>
+    </div>
+    <aside class="post-cta">
+      <p class="cta-title">이 글이 도움이 됐다면</p>
+      <p class="cta-desc">글에 쓴 엑셀 서식과 체크리스트를 자료실에 모아 두고 있습니다.</p>
+      <a class="btn" href="/downloads/">자료실에서 받기</a>
+    </aside>
+<nav class="post-nav"><a class="pn prev" href="/posts/high-school-admission-checklist/"><span>이전 글</span>고입 전형 서류 접수, 엑셀 체크리스트로 누락 잡기</a><a class="pn next" href="/posts/mock-exam-response-rate-average/"><span>다음 글</span>모의고사 성적 엑셀, 반별 응시율·교과 평균 한 시트에</a></nav>
+  </article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="바닥글">
+      <a href="/tools/">무료 도구</a>
+      <a href="/tools/activity-report/">활동보고서</a>
+      <a href="/tools/neis-checker/">생기부 교정기</a>
+      <a href="/tools/seat-chart/">자리 배치기</a>
+      <a href="/tools/career-calculator/">경력·정년 계산기</a>
+      <a href="/about/">소개</a>
+      <a href="/downloads/">자료실</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="foot-note">현직 교사가 익명으로 운영합니다. 학교명·실명·개별 학생 정보는 싣지 않습니다.</p>
+    <p class="foot-copy">© 2026 교사 자동화 연구소</p>
+  </div>
+</footer>
+</body>
+</html>

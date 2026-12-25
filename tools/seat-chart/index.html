@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학급 자리 배치기 — 조건부 자리 바꾸기·고정석·인쇄·이미지 저장 | 교사 자동화 연구소</title>
+<meta name="description" content="설치·로그인 없이 주소만 열면 바로 쓰는 학급 자리 배치기입니다. 학생 명단을 붙여 넣고 고정석·앞자리 우선·떨어뜨리기 조건으로 자리를 바꿔 주며, 두 자리 맞바꾸기, 교탁·학생 시점 전환, 크게 보기, A4 인쇄와 PNG 저장까지 브라우저 안에서 처리합니다.">
+<meta name="author" content="교사 자동화 연구소">
+<link rel="canonical" href="https://gyosalab.kr/tools/seat-chart/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="7C0MgbH_cVhMlOo1iZmqfOOvE4cN2hqTyoHaV2kJU3c">
+<meta name="naver-site-verification" content="0ae27d883dcc2f8f797599c77f827257716bbdc8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="교사 자동화 연구소">
+<meta property="og:title" content="학급 자리 배치기 — 조건부 자리 바꾸기·고정석·인쇄·이미지 저장 | 교사 자동화 연구소">
+<meta property="og:description" content="설치·로그인 없이 주소만 열면 바로 쓰는 학급 자리 배치기입니다. 학생 명단을 붙여 넣고 고정석·앞자리 우선·떨어뜨리기 조건으로 자리를 바꿔 주며, 두 자리 맞바꾸기, 교탁·학생 시점 전환, 크게 보기, A4 인쇄와 PNG 저장까지 브라우저 안에서 처리합니다.">
+<meta property="og:url" content="https://gyosalab.kr/tools/seat-chart/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="학급 자리 배치기 — 조건부 자리 바꾸기·고정석·인쇄·이미지 저장 | 교사 자동화 연구소">
+<meta name="twitter:description" content="설치·로그인 없이 주소만 열면 바로 쓰는 학급 자리 배치기입니다. 학생 명단을 붙여 넣고 고정석·앞자리 우선·떨어뜨리기 조건으로 자리를 바꿔 주며, 두 자리 맞바꾸기, 교탁·학생 시점 전환, 크게 보기, A4 인쇄와 PNG 저장까지 브라우저 안에서 처리합니다.">
+<link rel="alternate" type="application/rss+xml" title="교사 자동화 연구소 RSS" href="/rss.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/tools/seat-chart.css?v=40c9f80b">
+<script defer src="/static/tools/seat-core.js?v=2c93d18e"></script>
+<script defer src="/static/tools/seat-chart.js?v=bc36a602"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "학급 자리 배치기", "url": "https://gyosalab.kr/tools/seat-chart/", "description": "설치·로그인 없이 주소만 열면 바로 쓰는 학급 자리 배치기입니다. 학생 명단을 붙여 넣고 고정석·앞자리 우선·떨어뜨리기 조건으로 자리를 바꿔 주며, 두 자리 맞바꾸기, 교탁·학생 시점 전환, 크게 보기, A4 인쇄와 PNG 저장까지 브라우저 안에서 처리합니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "교사 자동화 연구소"}}</script>
+</head>
+<body class="page-tool">
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="/">교사 자동화 연구소</a></p>
+    <p class="tagline">학교의 반복 업무를 엑셀과 스크립트로 줄이는 기록</p>
+    <nav class="chips" aria-label="메뉴">
+      <a class="chip chip-tool" href="/tools/">무료 도구</a>
+      <a class="chip" href="/tools/seat-chart/">자리 배치기</a>
+<a class="chip" href="/category/exam/">수능·평가</a>
+<a class="chip" href="/category/print/">인쇄·발주</a>
+<a class="chip" href="/category/class/">학급 운영</a>
+<a class="chip" href="/category/tools/">엑셀·도구</a>
+<a class="chip" href="/category/news/">연구소 소식</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="tool-head">
+  <p class="kicker">무료 도구</p>
+  <h1>학급 자리 배치기</h1>
+  <p class="tool-lead"><strong>주소만 열면 바로 씁니다.</strong> 다운로드·설치·로그인 없이 브라우저에서 명단을 붙여 넣고 <strong>고정석·앞자리 우선·떨어뜨리기</strong> 조건으로 자리를 바꿔 줍니다. 마음에 안 들면 두 자리를 눌러 맞바꾸고, <strong>크게 보기</strong>로 교실 TV에 띄우거나 <strong>A4로 바로 인쇄</strong>하세요.</p>
+</div>
+
+<p class="tool-notice privacy"><span class="lock-ico" aria-hidden="true">🔒</span> 주소 접속 즉시 사용 — 설치·로그인·회원가입이 없습니다. 입력한 학생 명단은 외부 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다. [브라우저에 저장]을 누를 때만 이 기기에 남습니다.</p>
+
+<noscript>
+  <p class="tool-noscript">이 도구는 브라우저 안에서 바로 동작합니다. 자바스크립트를 켜면 사용할 수 있습니다.</p>
+</noscript>
+
+<div class="seat" id="seat">
+  <div class="seat-body">
+
+    <!-- 왼쪽: 설정 -->
+    <div class="seat-form no-print">
+
+      <section class="card" aria-labelledby="hStruct">
+        <h2 class="card-title" id="hStruct"><span class="num">1</span>자리 구조</h2>
+        <div class="struct-row">
+          <label class="num-field" for="cols">가로(열)
+            <input id="cols" type="number" min="1" max="12" step="1" value="6" inputmode="numeric">
+          </label>
+          <label class="num-field" for="rows">세로(행)
+            <input id="rows" type="number" min="1" max="12" step="1" value="4" inputmode="numeric">
+          </label>
+        </div>
+        <div class="field-row">
+          <span class="field-label">책상 형태</span>
+          <div class="seg" id="deskSeg" role="group" aria-label="책상 형태">
+            <button type="button" class="seg-btn is-on" data-desk="pair" aria-pressed="true">2인 짝꿍</button>
+            <button type="button" class="seg-btn" data-desk="single" aria-pressed="false">1인 개별</button>
+          </div>
+        </div>
+        <p class="hint" id="structHint"></p>
+      </section>
+
+      <section class="card" aria-labelledby="hStudents">
+        <h2 class="card-title" id="hStudents"><span class="num">2</span>학생 명단</h2>
+        <p class="hint">엑셀·나이스에서 복사한 명단을 그대로 붙여 넣으세요. 줄바꿈·탭·쉼표로 구분합니다. 한 줄에 한 명 — <code>1 김민준 남</code> · <code>1 김민준</code> · <code>김민준</code> · <code>12</code></p>
+        <label class="sr-only" for="studentsInput">학생 명단</label>
+        <textarea id="studentsInput" rows="9" spellcheck="false" autocomplete="off" placeholder="1 김민준 남&#10;2 이서연 여&#10;3 박도윤 남"></textarea>
+        <div class="row-actions">
+          <button type="button" class="btn small" id="sampleBtn">샘플 24명 불러오기</button>
+          <label class="check-field" for="crossChk">
+            <input id="crossChk" type="checkbox"> 남녀 교차 배치 (성별 태그가 있을 때)
+          </label>
+        </div>
+        <p class="parsed" id="parsedSummary" aria-live="polite"></p>
+      </section>
+
+      <section class="card" aria-labelledby="hCond">
+        <h2 class="card-title" id="hCond"><span class="num">3</span>조건 설정 <span class="opt">선택</span></h2>
+
+        <div class="cond" aria-labelledby="hPin">
+          <h3 class="cond-title" id="hPin">고정석</h3>
+          <p class="hint">특정 학생을 정해진 자리에 고정합니다. 고정석은 맞바꾸기로 옮겨지지 않습니다.</p>
+          <div class="cond-add">
+            <label class="sr-only" for="pinStudent">고정할 학생</label>
+            <select id="pinStudent"></select>
+            <label class="sr-only" for="pinSeat">고정할 자리</label>
+            <select id="pinSeat"></select>
+            <button type="button" class="btn small" id="pinAdd">고정 추가</button>
+          </div>
+          <ul class="cond-list" id="pinList"></ul>
+        </div>
+
+        <div class="cond" aria-labelledby="hFront">
+          <h3 class="cond-title" id="hFront">앞자리 우선</h3>
+          <p class="hint">시력 등으로 앞에 앉아야 하는 학생을 앞에서 몇 줄 안에 우선 배치합니다.</p>
+          <div class="cond-add">
+            <label class="sr-only" for="frontStudent">앞자리 우선 학생</label>
+            <select id="frontStudent"></select>
+            <label class="inline-field" for="frontRows">앞
+              <input id="frontRows" type="number" min="1" max="12" step="1" value="2" inputmode="numeric"> 줄까지</label>
+            <button type="button" class="btn small" id="frontAdd">추가</button>
+          </div>
+          <ul class="cond-list" id="frontList"></ul>
+        </div>
+
+        <div class="cond" aria-labelledby="hSep">
+          <h3 class="cond-title" id="hSep">떨어뜨리기 (분리)</h3>
+          <p class="hint">두 학생이 같은 짝이 되거나 바로 옆·앞뒤로 붙지 않게 합니다.</p>
+          <div class="cond-add two">
+            <label class="sr-only" for="sepA">학생 A</label>
+            <select id="sepA"></select>
+            <span class="sep-arrow" aria-hidden="true">↔</span>
+            <label class="sr-only" for="sepB">학생 B</label>
+            <select id="sepB"></select>
+            <button type="button" class="btn small" id="sepAdd">추가</button>
+          </div>
+          <ul class="cond-list" id="sepList"></ul>
+        </div>
+      </section>
+
+      <section class="card save-card" aria-labelledby="hSave">
+        <h2 class="card-title" id="hSave"><span class="num">4</span>저장·초기화</h2>
+        <div class="row-actions">
+          <button type="button" class="btn small" id="saveBtn">브라우저에 저장</button>
+          <button type="button" class="btn small ghost" id="loadBtn">불러오기</button>
+          <button type="button" class="btn small ghost" id="clearSavedBtn">저장 삭제</button>
+          <button type="button" class="btn small ghost" id="resetBtn">전체 초기화</button>
+        </div>
+        <p class="hint">[브라우저에 저장]은 이 브라우저(localStorage)에만 남습니다. 서버로 보내지 않으며 다른 기기에서는 보이지 않습니다.</p>
+      </section>
+    </div>
+
+    <!-- 오른쪽: 자리표 -->
+    <section class="chart-panel" id="chartPanel" aria-labelledby="hChart">
+      <div class="chart-top no-print">
+        <h2 class="card-title" id="hChart"><span class="num">5</span>자리표</h2>
+        <div class="main-actions">
+          <button type="button" class="btn primary" id="arrangeBtn">자리 배치하기</button>
+          <button type="button" class="btn" id="presentBtn" aria-pressed="false">크게 보기</button>
+          <button type="button" class="btn" id="printBtn">A4 인쇄</button>
+          <button type="button" class="btn ghost" id="pngBtn">PNG 저장</button>
+        </div>
+      </div>
+
+      <div class="chart-tools no-print">
+        <div class="seg" id="viewSeg" role="group" aria-label="보는 시점">
+          <button type="button" class="seg-btn is-on" data-view="teacher" aria-pressed="true">교탁 시점</button>
+          <button type="button" class="seg-btn" data-view="student" aria-pressed="false">학생 시점 180°</button>
+        </div>
+        <div class="seg" id="modeSeg" role="group" aria-label="자리 클릭 동작">
+          <button type="button" class="seg-btn is-on" data-mode="swap" aria-pressed="true">두 자리 맞바꾸기</button>
+          <button type="button" class="seg-btn" data-mode="disable" aria-pressed="false">빈 자리 지정</button>
+        </div>
+        <label class="inline-field" for="className">학급명
+          <input id="className" type="text" maxlength="24" placeholder="예: 2학년 3반" autocomplete="off">
+        </label>
+        <label class="inline-field" for="chartDate">날짜
+          <input id="chartDate" type="date">
+        </label>
+      </div>
+      <p class="chart-tip no-print" id="chartTip">자리를 두 번 눌러 맞바꾸고, <b>빈 자리 지정</b>을 켜고 누르면 그 책상을 사용 안 함으로 바꿉니다.</p>
+
+      <div class="status no-print" id="statusBox" aria-live="polite"></div>
+
+      <div class="print-area" id="printArea">
+        <div class="print-head">
+          <h3 id="printTitle">우리 반 자리 배치</h3>
+          <p id="printDate"></p>
+        </div>
+        <div class="desk-bar" id="deskBar"><span>교탁</span></div>
+        <div class="seat-grid" id="seatGrid" role="group" aria-label="자리표"></div>
+        <p class="print-foot" id="printFoot">교사 자동화 연구소 · gyosalab.kr</p>
+      </div>
+
+      <div class="chart-legend no-print">
+        <span class="lg"><i class="lg-sw lg-fixed"></i>고정석</span>
+        <span class="lg"><i class="lg-sw lg-male"></i>남</span>
+        <span class="lg"><i class="lg-sw lg-female"></i>여</span>
+        <span class="lg"><i class="lg-sw lg-off"></i>사용 안 함</span>
+      </div>
+    </section>
+  </div>
+
+  <section class="seat-help no-print">
+    <h2>이렇게 동작합니다</h2>
+    <ul class="help-list">
+      <li><b>주소만 열면 바로</b> — 설치·로그인·회원가입이 없고, 명단은 서버로 보내지 않습니다.</li>
+      <li><b>자리 구조</b> — 가로(열)·세로(행)로 자리 수를 정하고, 2인 짝꿍과 1인 개별 중 책상 형태를 고릅니다.</li>
+      <li><b>조건</b> — 고정석·앞자리 우선·떨어뜨리기를 모두 만족하는 배치를 먼저 찾고, 불가능하면 가능한 최선의 배치를 만든 뒤 <b>충족하지 못한 조건을 알려 줍니다</b>.</li>
+      <li><b>맞바꾸기</b> — 자리표에서 두 자리를 차례로 눌러 맞바꿉니다. 맞바꾼 뒤 조건이 깨지면 바로 표시됩니다.</li>
+      <li><b>시점</b> — 교탁 시점과 학생 시점(180° 회전)을 오가며 보고, 그대로 인쇄·이미지에 반영됩니다.</li>
+      <li><b>크게 보기</b> — 교실 TV·프로젝터에 띄울 때 화면 가득 크게 보여 줍니다. <kbd>Esc</kbd>로 나옵니다.</li>
+    </ul>
+    <p class="help-foot">자리 배치는 무작위 섞기와 조건 탐색으로 만들어지므로 같은 조건에서도 <b>누를 때마다 결과가 달라집니다.</b> 최종 배치는 교사가 확인하세요.</p>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" role="status" id="live"></p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="바닥글">
+      <a href="/tools/">무료 도구</a>
+      <a href="/tools/activity-report/">활동보고서</a>
+      <a href="/tools/neis-checker/">생기부 교정기</a>
+      <a href="/tools/seat-chart/">자리 배치기</a>
+      <a href="/tools/career-calculator/">경력·정년 계산기</a>
+      <a href="/about/">소개</a>
+      <a href="/downloads/">자료실</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="foot-note">현직 교사가 익명으로 운영합니다. 학교명·실명·개별 학생 정보는 싣지 않습니다.</p>
+    <p class="foot-copy">© 2026 교사 자동화 연구소</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교사 근무경력·정년·학교 만기일, 날짜만 넣고 3초 계산 · 교사 자동화 연구소</title>
+<meta name="description" content="시작일·종료일로 근무경력(복수 구간 합산·휴직 빼기), 생년월일로 정년퇴직일, 전입일과 만기 연수로 학교·지역 전보 만기일을 바로 계산하는 무료 웹 도구입니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고 입력한 날짜는 서버로 보내지 않습니다.">
+<meta name="author" content="교사 자동화 연구소">
+<link rel="canonical" href="https://gyosalab.kr/posts/career-calculator-tool/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="7C0MgbH_cVhMlOo1iZmqfOOvE4cN2hqTyoHaV2kJU3c">
+<meta name="naver-site-verification" content="0ae27d883dcc2f8f797599c77f827257716bbdc8">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="교사 자동화 연구소">
+<meta property="og:title" content="교사 근무경력·정년·학교 만기일, 날짜만 넣고 3초 계산 · 교사 자동화 연구소">
+<meta property="og:description" content="시작일·종료일로 근무경력(복수 구간 합산·휴직 빼기), 생년월일로 정년퇴직일, 전입일과 만기 연수로 학교·지역 전보 만기일을 바로 계산하는 무료 웹 도구입니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고 입력한 날짜는 서버로 보내지 않습니다.">
+<meta property="og:url" content="https://gyosalab.kr/posts/career-calculator-tool/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="교사 근무경력·정년·학교 만기일, 날짜만 넣고 3초 계산 · 교사 자동화 연구소">
+<meta name="twitter:description" content="시작일·종료일로 근무경력(복수 구간 합산·휴직 빼기), 생년월일로 정년퇴직일, 전입일과 만기 연수로 학교·지역 전보 만기일을 바로 계산하는 무료 웹 도구입니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고 입력한 날짜는 서버로 보내지 않습니다.">
+<link rel="alternate" type="application/rss+xml" title="교사 자동화 연구소 RSS" href="/rss.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/static/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "교사 근무경력·정년·학교 만기일, 날짜만 넣고 3초 계산", "description": "시작일·종료일로 근무경력(복수 구간 합산·휴직 빼기), 생년월일로 정년퇴직일, 전입일과 만기 연수로 학교·지역 전보 만기일을 바로 계산하는 무료 웹 도구입니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고 입력한 날짜는 서버로 보내지 않습니다.", "datePublished": "2026-12-25T00:00:00+09:00", "dateModified": "2026-12-25T09:00:00+09:00", "inLanguage": "ko", "articleSection": "엑셀·도구", "author": {"@type": "Organization", "name": "교사 자동화 연구소"}, "publisher": {"@type": "Organization", "name": "교사 자동화 연구소"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://gyosalab.kr/posts/career-calculator-tool/"}, "url": "https://gyosalab.kr/posts/career-calculator-tool/", "keywords": "근무경력, 정년퇴직, 전보만기, 웹툴, 교육공무원법"}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="/">교사 자동화 연구소</a></p>
+    <p class="tagline">학교의 반복 업무를 엑셀과 스크립트로 줄이는 기록</p>
+    <nav class="chips" aria-label="메뉴">
+      <a class="chip chip-tool" href="/tools/">무료 도구</a>
+      <a class="chip" href="/tools/seat-chart/">자리 배치기</a>
+<a class="chip" href="/category/exam/">수능·평가</a>
+<a class="chip" href="/category/print/">인쇄·발주</a>
+<a class="chip" href="/category/class/">학급 운영</a>
+<a class="chip is-active" href="/category/tools/">엑셀·도구</a>
+<a class="chip" href="/category/news/">연구소 소식</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <article class="post">
+    <header class="post-header">
+      <div class="post-meta">
+        <a class="post-cat" href="/category/tools/">엑셀·도구</a>
+        <time datetime="2026-12-25">2026년 12월 25일</time>
+        <span class="dot">·</span><span>약 2분</span>
+      </div>
+      <h1 class="post-h1">교사 근무경력·정년·학교 만기일, 날짜만 넣고 3초 계산</h1>
+    </header>
+    <div class="post-body">
+<p>인사기록을 펼치고 달력을 세다 잠깐 멈추는 순간이 있습니다. 3월 1일에 온 선생님의 만기일, 2월 29일생 선생님의 정년이 궁금할 때입니다. 시작일·종료일, 생년월일, 전입일만 넣으면 <strong>근무경력·정년퇴직일·전보 만기일</strong>을 바로 계산하는 도구를 만들었습니다. <strong>다운로드·설치·로그인 없이 주소 접속 즉시 사용</strong>하고, 입력한 날짜는 <strong>서버로 보내지 않습니다(서버 전송 0)</strong>.</p>
+<p><a href="https://gyosalab.kr/tools/career-calculator/">교원 근무경력·정년·만기일 계산기 바로 열기</a></p>
+<h3>근무경력 — 구간을 더하고, 휴직은 빼고</h3>
+<p>첫째 탭은 기간 계산기입니다. 시작일과 종료일을 넣으면 <strong>N년 N개월 N일</strong>과 총 일수를 보여 줍니다. [경력 구간 추가]로 다른 학교 경력이나 전근 전 기간을 여러 줄 넣어 합산하고, 휴직·정직처럼 빼야 하는 기간은 [제외 기간 추가]로 넣어 뺍니다.</p>
+<p>각 구간은 실제 월 길이와 윤년을 따르는 달력 기준으로 계산합니다. 합산은 구간별 연·월·일을 더한 뒤 30일=1개월, 12개월=1년으로 환산하는 인사 실무 통상 방식입니다. 시작일과 종료일을 모두 포함해 세는 방식이 기본이고, 체크를 끄면 종료일을 빼고 세어 하루 차이를 비교할 수 있습니다. [결과 복사] 버튼으로 복사합니다.</p>
+<h3>정년퇴직일 — 8월 31일인지, 다음 해 2월 말일인지</h3>
+<p>둘째 탭은 <strong>교육공무원법 제47조</strong> 기준입니다. 정년은 만 62세, 대학 교원은 만 65세입니다.</p>
+<ul><li>정년에 이른 날(만 나이 생일)이 <strong>3월~8월</strong> → 그 해 <strong>8월 31일</strong> 당연퇴직</li><li>정년에 이른 날이 <strong>9월~다음 해 2월</strong> → <strong>다음 해 2월 말일</strong>(윤년은 29일) 당연퇴직</li><li><strong>2월 29일 출생</strong>이 윤년이 아닌 해에 정년을 맞으면 → 그 해 <strong>2월 28일</strong> 당연퇴직 (법제처 법령해석 24-0944)</li></ul>
+<p>생년월일을 넣으면 정년퇴직일·정년 도달일·남은 기간과 D-day가 함께 나옵니다. 명예퇴직·수당 같은 실제 인사 처리는 소속 교육청·학교 인사 담당의 확인이 필요합니다.</p>
+<h3>전보 만기일 — 전입 학년도에 만기 연수를 더하기</h3>
+<p>셋째 탭에 전입일과 만기 연수(1~10년, 3·4·5년은 원클릭)를 넣으면 전입 학년도에 만기 연수를 더한 해의 <strong>2월 말일</strong>을 보여 줍니다. 예: 2024년 3월 1일 전입 + 4년 만기 → 2028년 2월 29일. 근무 예정 총 기간과 남은 기간, 전보 내신을 보통 준비하는 직전 연도 11월~1월 시기도 함께 표시합니다.</p>
+<p>9월 1일처럼 학기 중 전입하면 지침에 따라 학년도 기준이 다를 수 있어, [전입 학년도 3월 기준]과 [다음 학년도 3월 기준]을 눌러 비교할 수 있습니다.</p>
+<h3>주소만 열면 예시 값이 이미 계산돼 있습니다</h3>
+<p>열자마자 예시 날짜로 계산된 결과가 보이고, 날짜만 바꾸면 실시간으로 갱신됩니다. 인쇄 버튼으로 한 장에 출력합니다.</p>
+<p><a href="https://gyosalab.kr/tools/career-calculator/">교원 근무경력·정년·만기일 계산기 열기</a></p>
+<ul class="tags"><li>#근무경력</li><li>#정년퇴직</li><li>#전보만기</li><li>#웹툴</li><li>#교육공무원법</li></ul>
+    </div>
+    <aside class="post-cta">
+      <p class="cta-title">이 글이 도움이 됐다면</p>
+      <p class="cta-desc">글에 쓴 엑셀 서식과 체크리스트를 자료실에 모아 두고 있습니다.</p>
+      <a class="btn" href="/downloads/">자료실에서 받기</a>
+    </aside>
+<nav class="post-nav"><a class="pn prev" href="/posts/mock-exam-response-rate-average/"><span>이전 글</span>모의고사 성적 엑셀, 반별 응시율·교과 평균 한 시트에</a><a class="pn next" href="/posts/certificate-batch-print/"><span>다음 글</span>상장·확인서 일괄 출력, 엑셀 명단으로 한 번에 뽑기</a></nav>
+  </article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="바닥글">
+      <a href="/tools/">무료 도구</a>
+      <a href="/tools/activity-report/">활동보고서</a>
+      <a href="/tools/neis-checker/">생기부 교정기</a>
+      <a href="/tools/seat-chart/">자리 배치기</a>
+      <a href="/tools/career-calculator/">경력·정년 계산기</a>
+      <a href="/about/">소개</a>
+      <a href="/downloads/">자료실</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="foot-note">현직 교사가 익명으로 운영합니다. 학교명·실명·개별 학생 정보는 싣지 않습니다.</p>
+    <p class="foot-copy">© 2026 교사 자동화 연구소</p>
+  </div>
+</footer>
+</body>
+</html>
