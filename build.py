@@ -385,13 +385,13 @@ def post_card(post: dict) -> str:
 def page_shell(title: str, description: str, canonical: str, body: str,
                og_type: str = "website", head_extra: str = "",
                active_cat: str = "", is_home: bool = False,
-               body_class: str = "") -> str:
+               body_class: str = "", full_title: str = "") -> str:
     brand = (
         f'<h1 class="brand"><a href="{rel("/")}">{esc(SITE_NAME)}</a></h1>'
         if is_home
         else f'<p class="brand"><a href="{rel("/")}">{esc(SITE_NAME)}</a></p>'
     )
-    og_title = title if title == SITE_NAME else f"{title} · {SITE_NAME}"
+    og_title = full_title or (title if title == SITE_NAME else f"{title} · {SITE_NAME}")
     body_attr = f' class="{esc(body_class)}"' if body_class else ""
     return f"""<!DOCTYPE html>
 <html lang="{esc(CFG.get('lang', 'ko'))}">
@@ -425,7 +425,8 @@ def page_shell(title: str, description: str, canonical: str, body: str,
     {brand}
     <p class="tagline">{esc(CFG.get('tagline', ''))}</p>
     <nav class="chips" aria-label="메뉴">
-      <a class="chip chip-tool" href="{rel('/tools/activity-report/')}">무료 도구</a>
+      <a class="chip chip-tool" href="{rel('/tools/')}">무료 도구</a>
+      <a class="chip" href="{rel('/tools/seat-chart/')}">자리 배치기</a>
 {category_chips(active_cat)}
     </nav>
   </div>
@@ -436,8 +437,10 @@ def page_shell(title: str, description: str, canonical: str, body: str,
 <footer class="site-footer">
   <div class="wrap">
     <nav class="foot-links" aria-label="바닥글">
+      <a href="{rel('/tools/')}">무료 도구</a>
       <a href="{rel('/tools/activity-report/')}">활동보고서</a>
       <a href="{rel('/tools/neis-checker/')}">생기부 교정기</a>
+      <a href="{rel('/tools/seat-chart/')}">자리 배치기</a>
       <a href="{rel('/about/')}">소개</a>
       <a href="{rel('/downloads/')}">자료실</a>
       <a href="{rel('/rss.xml')}">RSS</a>
@@ -493,6 +496,9 @@ def build_home(posts: list[dict]) -> str:
     <h2 class="home-tool-2">2026 생기부 자동 교정기</h2>
     <p>나이스에 붙여 넣을 문장을 검사해 바이트와 기재 금지 표현, 문체, 맞춤법을 짚어 줍니다. 진로 500자·행특 300자 축소까지 반영했습니다.</p>
     <a class="btn" href="{rel('/tools/neis-checker/')}">도구 열기</a>
+    <h2 class="home-tool-2">학급 자리 배치기</h2>
+    <p>주소만 열면 바로 쓰는 자리 바꾸기 도구입니다. 명단을 붙여 넣고 고정석·앞자리 우선·떨어뜨리기 조건을 넣으면 자리를 바꿔 주고, 두 자리를 눌러 맞바꾸거나 크게 보기·A4 인쇄·PNG 저장까지 할 수 있습니다.</p>
+    <a class="btn" href="{rel('/tools/seat-chart/')}">도구 열기</a>
   </section>
 
   <section class="topics" aria-label="다루는 주제">
@@ -708,6 +714,36 @@ def build_tool(spec: dict) -> str:
         body,
         head_extra=head,
         body_class="page-tool",
+        full_title=spec.get("seo_title", ""),
+    )
+
+
+def build_tools_index() -> str:
+    """무료 도구 목록 — 상단 '무료 도구' 칩이 가리키는 페이지."""
+    cards = []
+    for spec in TOOLS:
+        url = rel(f"/tools/{spec['slug']}/")
+        cards.append(
+            f'      <li class="tool-card">\n'
+            f'        <p class="tool-card-name"><a href="{url}">{esc(spec["name"])}</a></p>\n'
+            f'        <p class="tool-card-desc">{esc(spec["desc"])}</p>\n'
+            f'        <a class="mini-btn" href="{url}">도구 열기</a>\n'
+            f'      </li>'
+        )
+    body = f"""  <header class="page-header">
+    <p class="kicker">무료 도구</p>
+    <h1>설치 없이 브라우저에서 바로 쓰는 학교 업무 도구</h1>
+    <p class="lead">주소만 열면 바로 씁니다. 다운로드·설치·로그인·회원가입이 없고, 입력한 내용은 서버로 보내지 않고 브라우저 안에서만 처리합니다.</p>
+  </header>
+  <ul class="tool-cards">
+{chr(10).join(cards)}
+  </ul>
+"""
+    return page_shell(
+        "무료 도구",
+        "설치·로그인 없이 브라우저에서 바로 쓰는 교사 업무 도구 모음입니다: 학급 자리 배치기, 2026 생기부 자동 교정기, 학생 활동보고서 양식 생성기.",
+        abs_url("/tools/"),
+        body,
     )
 
 
@@ -733,6 +769,19 @@ TOOLS = [
             "나이스에 붙여 넣을 문장을 넣으면 2026학년도 기재요령 기준으로 나이스 바이트와 "
             "기재 금지 표현, 문체, 맞춤법을 한 번에 검사합니다. 브라우저 안에서만 동작하고 "
             "입력한 문장을 서버로 보내지 않습니다."
+        ),
+    },
+    {
+        "slug": "seat-chart",
+        "template": "seat-chart.html",
+        "css": "seat-chart.css",
+        "js": ["seat-core.js", "seat-chart.js"],
+        "name": "학급 자리 배치기",
+        "seo_title": "학급 자리 배치기 — 조건부 자리 바꾸기·고정석·인쇄·이미지 저장 | 교사 자동화 연구소",
+        "desc": (
+            "설치·로그인 없이 주소만 열면 바로 쓰는 학급 자리 배치기입니다. 학생 명단을 붙여 넣고 "
+            "고정석·앞자리 우선·떨어뜨리기 조건으로 자리를 바꿔 주며, 두 자리 맞바꾸기, "
+            "교탁·학생 시점 전환, 크게 보기, A4 인쇄와 PNG 저장까지 브라우저 안에서 처리합니다."
         ),
     },
 ]
@@ -786,6 +835,7 @@ def build_rss(posts: list[dict]) -> str:
 
 def build_sitemap(posts: list[dict]) -> str:
     urls = [("/", None)]
+    urls += [("/tools/", None)]
     urls += [(f"/tools/{spec['slug']}/", None) for spec in TOOLS]
     urls += [("/about/", None), ("/downloads/", None)]
     filled = {p["category"] for p in posts}
@@ -869,8 +919,8 @@ def main() -> int:
     downloads = load_page("downloads")
     write("downloads/index.html", build_downloads(downloads))
 
-    write("tools/activity-report/index.html", build_tool(TOOLS[0]))
-    for spec in TOOLS[1:]:
+    write("tools/index.html", build_tools_index())
+    for spec in TOOLS:
         write(f"tools/{spec['slug']}/index.html", build_tool(spec))
 
     write("404.html", build_404())

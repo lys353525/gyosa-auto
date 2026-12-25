@@ -565,6 +565,29 @@ main { padding: 30px 0 60px; }
   font-weight: 500;
 }
 
+/* ---------- 무료 도구 목록 ---------- */
+.tool-cards {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) { .tool-cards { grid-template-columns: 1fr 1fr; } }
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+.tool-card-name { margin: 0 0 6px; font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; }
+.tool-card-name a { color: var(--fg); }
+.tool-card-name a:hover { color: var(--accent); text-decoration: none; }
+.tool-card-desc { flex: 1 1 auto; margin: 0 0 14px; color: var(--fg-soft); font-size: 0.92rem; line-height: 1.7; }
+
 /* ---------- 404 ---------- */
 .notfound { padding: 30px 0 20px; }
 .notfound h1 {
