@@ -1,0 +1,193 @@
+<div class="tool-head">
+  <p class="kicker">무료 도구</p>
+  <h1>교원 근무경력·정년·만기일 계산기</h1>
+  <p class="tool-lead"><strong>다운로드·설치·로그인 없이 주소 접속 즉시 사용.</strong> 시작일·종료일을 넣으면 <strong>근무경력(복수 구간 합산·휴직 빼기)</strong>, 생년월일을 넣으면 <strong>정년퇴직일</strong>, 전입일과 만기 연수를 넣으면 <strong>학교·지역 전보 만기일</strong>을 바로 계산합니다. 날짜를 바꾸면 결과가 실시간으로 바뀝니다.</p>
+</div>
+
+<p class="tool-notice privacy"><span class="lock-ico" aria-hidden="true">🔒</span> <strong>서버 전송 0</strong> — 주소 접속 즉시 사용, 설치·로그인·회원가입이 없습니다. 입력한 날짜와 생년월일은 외부 서버로 전송되지 않고 이 브라우저 안에서만 계산됩니다. 저장하지도 않습니다.</p>
+
+<noscript>
+  <p class="tool-noscript">이 도구는 브라우저 안에서 바로 계산합니다. 자바스크립트를 켜면 사용할 수 있습니다.</p>
+</noscript>
+
+<div class="cc" id="cc">
+  <p class="cc-tip">열자마자 <b>예시 날짜</b>로 계산된 결과가 보입니다. 날짜만 바꾸면 결과가 바로 바뀝니다.</p>
+
+  <div class="cc-tabs no-print" role="tablist" aria-label="계산기 종류">
+    <button type="button" class="cc-tab is-on" role="tab" id="tab-career" aria-controls="panel-career" aria-selected="true" data-tab="career"><span class="tab-num">1</span>근무경력 계산기</button>
+    <button type="button" class="cc-tab" role="tab" id="tab-retire" aria-controls="panel-retire" aria-selected="false" tabindex="-1" data-tab="retire"><span class="tab-num">2</span>정년퇴직일 계산기</button>
+    <button type="button" class="cc-tab" role="tab" id="tab-term" aria-controls="panel-term" aria-selected="false" tabindex="-1" data-tab="term"><span class="tab-num">3</span>학교·지역 만기일</button>
+  </div>
+
+  <!-- ===================== 탭 1: 근무경력 계산기 ===================== -->
+  <section class="cc-panel" id="panel-career" role="tabpanel" aria-labelledby="tab-career">
+    <div class="print-only-print print-head">
+      <h2>근무경력 계산 결과</h2>
+      <p id="printDate1"></p>
+    </div>
+    <div class="cc-grid">
+      <div class="cc-form">
+        <section class="card" aria-labelledby="hPeriods">
+          <h2 class="card-title" id="hPeriods"><span class="num">1</span>근무 기간</h2>
+          <p class="hint">시작일과 종료일을 넣으면 <b>N년 N개월 N일</b>로 계산합니다. 여러 학교·전근 경력은 구간을 추가하고, 휴직·정직 같은 기간은 <b>제외(−)</b>로 넣어 빼세요.</p>
+          <div class="cc-rows" id="careerRows"></div>
+          <div class="row-actions">
+            <button type="button" class="btn small primary" id="addPosBtn">+ 경력 구간 추가</button>
+            <button type="button" class="btn small" id="addNegBtn">+ 제외 기간 추가 (휴직 등)</button>
+            <button type="button" class="btn small ghost" id="careerSampleBtn">예시 값</button>
+          </div>
+          <label class="cc-check" for="inclusiveChk">
+            <input type="checkbox" id="inclusiveChk" checked> 시작일·종료일 모두 포함
+          </label>
+          <p class="hint" id="inclusiveHint">기본은 시작일과 종료일을 모두 근무한 날로 세어 하루를 더 셉니다(2024.3.1~2025.2.28 = 1년). 끄면 종료일을 빼고 셉니다(재직일수 방식은 하루 차이).</p>
+        </section>
+        <section class="card">
+          <h2 class="card-title"><span class="num">2</span>계산 기준</h2>
+          <ul class="rule-list">
+            <li>각 구간은 <b>달력 기준</b>(실제 월 길이·윤년)으로 계산합니다.</li>
+            <li>합산은 구간별 연·월·일을 더한 뒤 <b>30일 = 1개월, 12개월 = 1년</b>으로 올려 환산합니다(인사·호봉 실무 통상 방식).</li>
+            <li>정확한 날수는 <b>총 일수</b>로 함께 확인하세요.</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="cc-result">
+        <div class="result-card" aria-live="polite">
+          <p class="result-kicker">총 합산 경력</p>
+          <p class="result-big" id="careerTotal">4년 6개월 0일</p>
+          <p class="result-sub" id="careerSub">총 일수 1,645일</p>
+          <ul class="seg-list" id="careerSegList"></ul>
+          <p class="cc-warn" id="careerWarn" hidden></p>
+          <div class="row-actions no-print">
+            <button type="button" class="btn small" id="careerCopyBtn">결과 복사</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 탭 2: 정년퇴직일 계산기 ===================== -->
+  <section class="cc-panel" id="panel-retire" role="tabpanel" aria-labelledby="tab-retire" hidden>
+    <div class="print-only-print print-head">
+      <h2>정년퇴직일 계산 결과</h2>
+      <p id="printDate2"></p>
+    </div>
+    <div class="cc-grid">
+      <div class="cc-form">
+        <section class="card" aria-labelledby="hBirth">
+          <h2 class="card-title" id="hBirth"><span class="num">1</span>생년월일·교원 구분</h2>
+          <label class="cc-field" for="birthInput">생년월일
+            <input id="birthInput" type="date" value="1980-05-15" min="1940-01-01" max="2015-12-31">
+          </label>
+          <div class="field-row">
+            <span class="field-label">교원 구분</span>
+            <div class="seg" id="ageSeg" role="group" aria-label="교원 구분">
+              <button type="button" class="seg-btn is-on" data-age="62" aria-pressed="true">유·초·중·고 만 62세</button>
+              <button type="button" class="seg-btn" data-age="65" aria-pressed="false">대학 교원 만 65세</button>
+            </div>
+          </div>
+          <p class="hint">「교육공무원법」 제47조 — 교육공무원의 정년은 만 62세, 「고등교육법」 제14조에 따른 대학 교원은 만 65세입니다.</p>
+        </section>
+        <section class="card" aria-labelledby="hRule">
+          <h2 class="card-title" id="hRule"><span class="num">2</span>정년퇴직일 규칙</h2>
+          <ul class="rule-list">
+            <li>정년에 이른 날(만 나이 생일)이 <b>3월~8월</b> → 그 해 <b>8월 31일</b> 당연퇴직</li>
+            <li>정년에 이른 날이 <b>9월~다음 해 2월</b> → <b>다음 해 2월 말일</b>(윤년 2월 29일) 당연퇴직</li>
+            <li><b>2월 29일 출생</b>이 윤년이 아닌 해에 정년을 맞으면 → 그 해 <b>2월 28일</b> (법제처 법령해석 24-0944)</li>
+          </ul>
+          <p class="hint">근거: 「교육공무원법」 제47조(시행 2026. 11. 20., 법률 제21656호) · 법제처 법령해석 24-0944(2025. 2. 7.)</p>
+        </section>
+      </div>
+
+      <div class="cc-result">
+        <div class="result-card" aria-live="polite">
+          <p class="result-kicker">정년퇴직일 (당연퇴직일)</p>
+          <p class="result-big" id="retireDate">2042년 8월 31일</p>
+          <p class="result-sub" id="retireSub"></p>
+          <dl class="kv">
+            <div><dt>정년 도달일</dt><dd id="retireReach"></dd></div>
+            <div><dt>남은 기간</dt><dd id="retireRemain"></dd></div>
+            <div><dt>D-day</dt><dd id="retireDday"></dd></div>
+          </dl>
+          <p class="basis" id="retireBasis"></p>
+          <p class="cc-note" id="retireNote" hidden></p>
+          <div class="row-actions no-print">
+            <button type="button" class="btn small" id="retireCopyBtn">결과 복사</button>
+          </div>
+        </div>
+        <p class="cc-caution">명예퇴직·수당 산정·승진 제한 등 실제 인사 처리는 소속 교육청·학교 인사 담당의 확인이 필요합니다. 이 계산기는 법령 조문과 법제처 해석을 바탕으로 한 참고용입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 탭 3: 학교·지역 만기일 ===================== -->
+  <section class="cc-panel" id="panel-term" role="tabpanel" aria-labelledby="tab-term" hidden>
+    <div class="print-only-print print-head">
+      <h2>전보 만기일 계산 결과</h2>
+      <p id="printDate3"></p>
+    </div>
+    <div class="cc-grid">
+      <div class="cc-form">
+        <section class="card" aria-labelledby="hTerm">
+          <h2 class="card-title" id="hTerm"><span class="num">1</span>전입일·만기 연수</h2>
+          <label class="cc-field" for="termStart">전입일(근무 시작일)
+            <input id="termStart" type="date" value="2024-03-01">
+          </label>
+          <div class="field-row">
+            <span class="field-label">만기 연수 (자주 쓰는 값)</span>
+            <div class="term-chips" id="termChips" role="group" aria-label="만기 연수 빠른 선택">
+              <button type="button" class="term-chip" data-years="3">3년</button>
+              <button type="button" class="term-chip is-on" data-years="4">4년</button>
+              <button type="button" class="term-chip" data-years="5">5년</button>
+            </div>
+          </div>
+          <label class="cc-field cc-inline" for="termYears">만기 연수 직접 입력 (1~10년)
+            <input id="termYears" type="number" min="1" max="10" step="1" value="4" inputmode="numeric">
+          </label>
+        </section>
+        <section class="card" aria-labelledby="hTermOpt">
+          <h2 class="card-title" id="hTermOpt"><span class="num">2</span>학년도 기준</h2>
+          <div class="seg" id="termSeg" role="group" aria-label="학년도 기준">
+            <button type="button" class="seg-btn is-on" data-opt="same" aria-pressed="true">전입 학년도 3월 기준</button>
+            <button type="button" class="seg-btn" data-opt="next" aria-pressed="false">다음 학년도 3월 기준</button>
+          </div>
+          <p class="hint" id="termHint">만기일은 기준 학년도에 만기 연수를 더한 해의 2월 말일(평년 2.28, 윤년 2.29)입니다.</p>
+          <p class="warn-inline" id="termWarn" hidden>9월~2월 전입은 학년도 기준이 교육청 지침에 따라 다를 수 있습니다. 위 기준을 바꿔 두 날짜를 비교하고, 소속 교육청 지침을 확인하세요.</p>
+        </section>
+      </div>
+
+      <div class="cc-result">
+        <div class="result-card" aria-live="polite">
+          <p class="result-kicker">만기 종료일</p>
+          <p class="result-big" id="termEnd">2028년 2월 29일</p>
+          <p class="result-sub" id="termSub"></p>
+          <dl class="kv">
+            <div><dt>근무 예정 총 기간</dt><dd id="termTotal"></dd></div>
+            <div><dt>남은 기간</dt><dd id="termRemain"></dd></div>
+            <div><dt>D-day</dt><dd id="termDday"></dd></div>
+            <div><dt>전보 내신 준비 시기</dt><dd id="termPrep"></dd></div>
+          </dl>
+          <p class="cc-note">전보 내신은 보통 <b>만기 직전 연도 11월~다음 해 1월</b> 무렵에 준비합니다. 실제 일정은 교육청·학교 안내를 확인하세요.</p>
+          <div class="row-actions no-print">
+            <button type="button" class="btn small" id="termCopyBtn">결과 복사</button>
+            <button type="button" class="btn small ghost" id="printBtn">인쇄</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cc-help no-print">
+    <h2>이렇게 동작합니다</h2>
+    <ul class="help-list">
+      <li><b>주소 접속 즉시 사용</b> — 다운로드·설치·로그인이 없고, 입력한 날짜는 서버로 보내지 않습니다(서버 전송 0).</li>
+      <li><b>근무경력</b> — 구간을 여러 개 넣어 합산하고, 휴직 같은 기간은 제외(−)로 빼세요. 구간별 결과와 총 합산·총 일수를 함께 보여 줍니다.</li>
+      <li><b>정년퇴직일</b> — 「교육공무원법」 제47조의 8월 31일 / 2월 말일 규칙과 2월 29일 출생자 해석(법제처 24-0944)을 반영했습니다.</li>
+      <li><b>전보 만기일</b> — 전입일이 속한 학년도(3월 시작)에 만기 연수를 더한 해의 2월 말일로 계산합니다. 9월 1일 전입 등은 기준을 바꿔 비교할 수 있습니다.</li>
+    </ul>
+    <p class="help-foot">계산 결과는 참고용입니다. 실제 인사기록·호봉·전보 처리는 소속 교육청과 학교 인사 담당의 확인을 받으세요.</p>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" role="status" id="live"></p>

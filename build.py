@@ -442,6 +442,7 @@ def page_shell(title: str, description: str, canonical: str, body: str,
       <a href="{rel('/tools/activity-report/')}">활동보고서</a>
       <a href="{rel('/tools/neis-checker/')}">생기부 교정기</a>
       <a href="{rel('/tools/seat-chart/')}">자리 배치기</a>
+      <a href="{rel('/tools/career-calculator/')}">경력·정년 계산기</a>
       <a href="{rel('/about/')}">소개</a>
       <a href="{rel('/downloads/')}">자료실</a>
       <a href="{rel('/rss.xml')}">RSS</a>
@@ -500,6 +501,9 @@ def build_home(posts: list[dict]) -> str:
     <h2 class="home-tool-2">학급 자리 배치기</h2>
     <p>주소만 열면 바로 쓰는 자리 바꾸기 도구입니다. 명단을 붙여 넣고 고정석·앞자리 우선·떨어뜨리기 조건을 넣으면 자리를 바꿔 주고, 두 자리를 눌러 맞바꾸거나 크게 보기·A4 인쇄·PNG 저장까지 할 수 있습니다.</p>
     <a class="btn" href="{rel('/tools/seat-chart/')}">도구 열기</a>
+    <h2 class="home-tool-2">교원 근무경력·정년·만기일 계산기</h2>
+    <p>날짜만 넣으면 근무경력(복수 구간 합산·휴직 빼기), 정년퇴직일(교육공무원법 제47조), 학교·지역 전보 만기일을 바로 계산합니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고, 입력한 날짜는 서버로 보내지 않습니다.</p>
+    <a class="btn" href="{rel('/tools/career-calculator/')}">도구 열기</a>
   </section>
 
   <section class="topics" aria-label="다루는 주제">
@@ -748,7 +752,7 @@ def build_tools_index() -> str:
 """
     return page_shell(
         "무료 도구",
-        "설치·로그인 없이 브라우저에서 바로 쓰는 교사 업무 도구 모음입니다: 학급 자리 배치기, 2026 생기부 자동 교정기, 학생 활동보고서 양식 생성기.",
+        "설치·로그인 없이 브라우저에서 바로 쓰는 교사 업무 도구 모음입니다: 교원 근무경력·정년·만기일 계산기, 학급 자리 배치기, 2026 생기부 자동 교정기, 학생 활동보고서 양식 생성기.",
         abs_url("/tools/"),
         body,
     )
@@ -789,6 +793,19 @@ TOOLS = [
             "설치·로그인 없이 주소만 열면 바로 쓰는 학급 자리 배치기입니다. 학생 명단을 붙여 넣고 "
             "고정석·앞자리 우선·떨어뜨리기 조건으로 자리를 바꿔 주며, 두 자리 맞바꾸기, "
             "교탁·학생 시점 전환, 크게 보기, A4 인쇄와 PNG 저장까지 브라우저 안에서 처리합니다."
+        ),
+    },
+    {
+        "slug": "career-calculator",
+        "template": "career-calculator.html",
+        "css": "career-calculator.css",
+        "js": ["career-core.js", "career-calculator.js"],
+        "name": "교원 근무경력·정년·만기일 계산기",
+        "seo_title": "교원 근무경력·정년·만기일 계산기 — 날짜 즉시 계산 | 교사 자동화 연구소",
+        "desc": (
+            "시작일·종료일을 넣으면 근무경력(복수 구간 합산·휴직 빼기), 생년월일을 넣으면 정년퇴직일"
+            "(교육공무원법 제47조), 전입일과 만기 연수를 넣으면 학교·지역 전보 만기일을 바로 계산합니다. "
+            "다운로드·설치·로그인 없이 주소 접속 즉시 사용하고, 입력한 날짜는 서버로 보내지 않습니다."
         ),
     },
 ]
