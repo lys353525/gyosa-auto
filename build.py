@@ -11,6 +11,7 @@ content/posts/*.md 를 읽어 dist/ 에 HTML·RSS·sitemap 을 생성합니다.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -684,6 +685,12 @@ def build_simple_page(page: dict, path: str, kicker: str = "") -> str:
     return page_shell(page["title"], page["description"], abs_url(path), body)
 
 
+def asset_ver(name: str) -> str:
+    """도구 자산의 내용 해시 꼬리표 — 파일을 고치면 브라우저 캐시를 바로 넘긴다."""
+    p = STATIC / "tools" / name
+    return hashlib.md5(p.read_bytes()).hexdigest()[:8]
+
+
 def build_tool(spec: dict) -> str:
     """도구 페이지 — 정적 HTML + 사이트 공통 껍데기."""
     body = (ROOT / "templates" / spec["template"]).read_text(encoding="utf-8")
@@ -703,9 +710,9 @@ def build_tool(spec: dict) -> str:
         "publisher": {"@type": "Organization", "name": SITE_NAME},
     }
     head = ""
-    head += f'<link rel="stylesheet" href="{rel("/static/tools/" + spec["css"])}">\n'
+    head += f'<link rel="stylesheet" href="{rel("/static/tools/" + spec["css"])}?v={asset_ver(spec["css"])}">\n'
     for js in spec["js"]:
-        head += f'<script defer src="{rel("/static/tools/" + js)}"></script>\n'
+        head += f'<script defer src="{rel("/static/tools/" + js)}?v={asset_ver(js)}"></script>\n'
     head += f'<script type="application/ld+json">{json.dumps(app_ld, ensure_ascii=False)}</script>\n'
     return page_shell(
         spec["name"],
