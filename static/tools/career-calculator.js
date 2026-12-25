@@ -226,7 +226,7 @@
       date.textContent = (i + 1) + '. ' + CC.formatISO(seg.start) + ' ~ ' + CC.formatISO(seg.end);
       var val = document.createElement('span');
       val.className = 'sl-val';
-      val.textContent = (seg.sign === -1 ? '−' : '') + CC.formatPeriod(seg) + ' (' + fmtNum(seg.totalDays) + '일)';
+      val.textContent = CC.formatPeriod(seg) + ' (' + fmtNum(seg.totalDays) + '일)';
       li.appendChild(sign);
       li.appendChild(date);
       li.appendChild(val);
@@ -414,7 +414,7 @@
       return;
     }
     $('termEnd').textContent = CC.formatDate(res.end);
-    $('termSub').textContent = CC.formatISO(res.start) + ' 전입 · 만기 ' + res.years + '년 · '
+    $('termSub').textContent = CC.formatDate(res.start) + ' 전입 · 만기 ' + res.years + '년 · '
       + res.baseYear + '학년도 기준';
     $('termTotal').textContent = CC.formatPeriod(res.total) + ' (' + fmtNum(res.total.totalDays) + '일)';
     $('termRemain').textContent = remainText(res.remaining);
