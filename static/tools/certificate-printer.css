@@ -1,4 +1,5 @@
-/* 교사 자동화 연구소 — 상장·확인서 바로 인쇄기
+/* 교사 자동화 연구소 — 나이스에 없는 상장·증서 만들기
+   (장학증서·감사장·공로상·학생자치회 임명장·학급 자체 상장·동아리·봉사 확인서)
    site style.css 뒤에 로드됩니다. 색·글꼴 변수는 style.css 를 그대로 씁니다. */
 
 body.page-tool main.wrap { max-width: 1240px; }
@@ -26,6 +27,20 @@ body.page-tool main.wrap { max-width: 1240px; }
   line-height: 1.7;
 }
 .tool-lead strong { color: var(--fg); font-weight: 700; }
+
+/* 머리말 바로 아래 한 줄 — 나이스와의 차이를 솔직하게 */
+.hero-note {
+  margin: 10px 0 12px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--bg);
+  color: var(--fg-soft);
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+.hero-note b { color: var(--fg); font-weight: 700; }
 
 .tool-notice {
   margin: 0 0 6px;
@@ -192,17 +207,42 @@ body.page-tool main.wrap { max-width: 1240px; }
 }
 
 /* ---------- 양식 입력 ---------- */
-.preset-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.preset-bar {
+  margin: 0 0 12px;
+  padding: 12px 14px 13px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.preset-bar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 9px;
+}
+.pb-kicker {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.pb-title { font-size: 0.94rem; font-weight: 800; letter-spacing: -0.02em; }
+.pb-sub { color: var(--fg-faint); font-size: 0.76rem; }
+.preset-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .preset-chip {
   appearance: none;
-  min-height: 36px;
-  padding: 6px 13px;
+  min-height: 38px;
+  padding: 7px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--bg);
   color: var(--fg);
   font: inherit;
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -315,6 +355,8 @@ body.page-tool main.wrap { max-width: 1240px; }
 .seg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .seal-box { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.badge-box { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.badge-box .cp-field { margin-top: 8px; }
 .cp-check {
   display: flex;
   align-items: flex-start;
@@ -423,6 +465,8 @@ body.page-tool main.wrap { max-width: 1240px; }
 /* ---------- 상장 종이 (A4 비율 · 컨테이너 단위로 미리보기/인쇄 동일 비례) ---------- */
 .cert-paper {
   --frame: #b89335;
+  --frame-soft: #d9c07a;
+  --frame-ink: #8a6a1e;
   --fs: 1;
   --lh: 1.9;
   position: relative;
@@ -430,7 +474,7 @@ body.page-tool main.wrap { max-width: 1240px; }
   width: 100%;
   aspect-ratio: 210 / 297;
   box-sizing: border-box;
-  background: #ffffff;
+  background: var(--paper-tint, #ffffff);
   color: #1a1a1a;
   overflow: hidden;
   container-type: inline-size;
@@ -438,10 +482,12 @@ body.page-tool main.wrap { max-width: 1240px; }
   text-align: center;
 }
 .cert-paper.is-landscape { aspect-ratio: 297 / 210; }
-.cert-paper.frame-gold { --frame: #b89335; }
-.cert-paper.frame-navy { --frame: #1f3a5f; }
-.cert-paper.frame-mono { --frame: #3F6B52; }
-.cert-paper.frame-none { --frame: transparent; }
+.cert-paper.frame-gold { --frame: #b89335; --frame-soft: #d9c07a; --frame-ink: #8a6a1e; }
+.cert-paper.frame-navy { --frame: #1f3a5f; --frame-soft: #8ea4c0; --frame-ink: #1f3a5f; }
+.cert-paper.frame-coral { --frame: #d97762; --frame-soft: #f0b4a5; --frame-ink: #b4533d; --paper-tint: #fffaf7; }
+.cert-paper.frame-mint { --frame: #3f8f7a; --frame-soft: #9ccdbf; --frame-ink: #2c6f5d; --paper-tint: #f7fcfa; }
+.cert-paper.frame-mono { --frame: #3F6B52; --frame-soft: #3F6B52; }
+.cert-paper.frame-none { --frame: transparent; --frame-soft: transparent; }
 
 .cert-frame {
   position: absolute;
@@ -457,13 +503,29 @@ body.page-tool main.wrap { max-width: 1240px; }
   content: "";
   position: absolute;
   inset: 0.62cqw;
-  border: 0.1cqw solid var(--frame);
+  border: 0.1cqw solid var(--frame-soft, var(--frame));
   pointer-events: none;
 }
 .cert-paper.frame-mono .cert-frame { border-width: 0.22cqw; }
 .cert-paper.frame-mono .cert-frame::before { display: none; }
 .cert-paper.frame-none .cert-frame { border: 0; padding: 6cqw 7cqw; }
 .cert-paper.frame-none .cert-frame::before { display: none; }
+
+/* 따뜻한 코랄(파스텔)·민트 포인트 — 둥근 이중선과 은은한 바탕색 */
+.cert-paper.frame-coral .cert-frame,
+.cert-paper.frame-mint .cert-frame {
+  border-width: 0.34cqw;
+  border-radius: 2.6cqw;
+}
+.cert-paper.frame-coral .cert-frame::before,
+.cert-paper.frame-mint .cert-frame::before {
+  border-radius: 1.8cqw;
+  border-color: var(--frame-soft);
+}
+.cert-paper.frame-coral .cert-title::after,
+.cert-paper.frame-mint .cert-title::after { background: var(--frame); }
+.cert-paper.frame-coral .rec-name { border-bottom-color: var(--frame-soft); }
+.cert-paper.frame-mint .rec-name { border-bottom-color: var(--frame-soft); }
 
 .cert-serial {
   align-self: flex-start;
@@ -474,6 +536,29 @@ body.page-tool main.wrap { max-width: 1240px; }
   letter-spacing: 0.03em;
   line-height: 1.2;
 }
+
+/* 상단 배지 — 제목 위에 수상명·칭호를 얹는 둥근 띠 (선택) */
+.cert-badge {
+  margin: 0.2cqw 0 0;
+  line-height: 1;
+}
+.cert-badge span {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.78cqw 2.9cqw 0.68cqw;
+  border: 0.15cqw solid var(--frame-ink, var(--frame));
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--frame-ink, var(--frame));
+  font-size: calc(1.82cqw * var(--fs));
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+.cert-paper.frame-none .cert-badge span { border-color: #b5b5b5; color: #555555; }
 .cert-title {
   margin: 2cqw 0 0;
   color: #111111;
@@ -565,6 +650,10 @@ body.page-tool main.wrap { max-width: 1240px; }
   text-align: center;
   opacity: 0.86;
   transform: translateY(-50%) rotate(-7deg);
+}
+.cert-seal.is-long {
+  font-size: 1.0cqw;
+  line-height: 1.18;
 }
 .cert-seal-img {
   position: absolute;

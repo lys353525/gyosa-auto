@@ -1,4 +1,5 @@
-/* 교사 자동화 연구소 — 상장·확인서 바로 인쇄기 : 핵심 로직
+/* 교사 자동화 연구소 — 나이스에 없는 상장·증서 만들기 : 핵심 로직
+   (장학증서·감사장·공로상·학생자치회 임명장·학급 자체 상장·동아리·봉사 확인서)
    화면(DOM)과 분리되어 있어 Node/QuickJS 로 단위 테스트할 수 있습니다.
 
    명단 붙여넣기(탭·쉼표) → 열 해석 → 변수 치환 → 일련번호 자동 증가까지 담당합니다.
@@ -7,41 +8,116 @@
   'use strict';
 
   /* ======================================================================
-     양식 프리셋 — 제목·수상명(활동명)·본문 기본값
+     양식 프리셋 — 나이스에서 출력되지 않는 양식 6종
+     제목·수상명(칭호·활동명)·본문·발급인·추천 테두리·상단 배지·예시 명단 기본값
      ====================================================================== */
   var PRESETS = [
     {
-      id: 'award',
-      label: '상장(표창장)',
-      title: '표 창 장',
-      award: '학업우수상',
-      body: '위 학생은 평소 타의 모범이 되며 {{수상명}} 부문에서 우수한 성과를 거두었기에 이에 표창합니다.',
-      issuer: '한빛고등학교장'
+      id: 'scholarship',
+      label: '장학증서',
+      title: '장 학 증 서',
+      award: '성적우수 장학금',
+      body: '위 학생은 평소 성실하고 모범적인 태도로 {{수상명}} 대상자로 선정되었기에 이에 장학증서를 드립니다.',
+      issuer: '한빛고 장학회장',
+      frame: 'gold',
+      badge: '{{수상명}}',
+      sample: [
+        '수상명, 학년반, 이름, 본문',
+        '성적우수 장학금, 2학년 1반, 김민수,',
+        '모범 장학금, 2학년 1반, 이서연, 위 학생은 맡은 일에 책임을 다하고 친구들을 먼저 챙기는 모범적인 태도로 모범 장학생으로 선정되었기에 이에 장학증서를 드립니다.',
+        '성장 장학금, 2학년 2반, 박도윤,'
+      ].join('\n')
     },
     {
-      id: 'confirm',
-      label: '활동 확인서',
-      title: '활 동 확 인 서',
-      award: '교내 과학탐구 활동',
-      body: '위 학생은 {{학년반}} 소속으로 {{수상명}}에 성실히 참여하여 소정의 활동을 마쳤기에 이에 확인합니다.',
-      issuer: '한빛고등학교장'
+      id: 'thanks',
+      label: '감사장',
+      title: '감 사 장',
+      award: '학부모 재능기부',
+      body: '위 분은 {{수상명}} 활동에 참여하여 학생들의 배움과 학교 생활에 따뜻한 나눔을 실천해 주셨기에 깊은 감사의 마음을 담아 이 감사장을 드립니다.',
+      issuer: '한빛고등학교장',
+      frame: 'navy',
+      badge: '{{수상명}}',
+      sample: [
+        '수상명, 학년반, 이름, 본문',
+        '학부모 재능기부, 학부모, 정다은, 진로의 날 직업 특강에서 생생한 현장 경험을 나누어 주셨습니다.',
+        '진로 멘토링, 한빛고 진로멘토단, 오현우, 한 학기 동안 진로 멘토링에 함께해 주셨습니다.',
+        '등굣길 안전 캠페인, 학부모, 한지민, 아침마다 등굣길 교통안전 캠페인에 함께해 주셨습니다.'
+      ].join('\n')
     },
     {
-      id: 'appoint',
-      label: '임명장',
+      id: 'merit',
+      label: '공로상',
+      title: '공 로 상',
+      award: '학생자치회 활동',
+      body: '위 학생은 {{수상명}} 등 학교 생활 전반에서 뛰어난 책임감과 봉사 정신으로 학교 발전에 공로가 크기에 이에 공로상을 드립니다.',
+      issuer: '한빛고등학교장',
+      frame: 'gold',
+      badge: '{{수상명}}',
+      sample: [
+        '수상명, 학년반, 이름, 본문',
+        '학생자치회 활동, 2학년 3반, 김민수, 한 해 동안 학생자치회를 이끌며 축제와 학급 활동을 기획하고 이끌었습니다.',
+        '교내 동아리 연합 발표회, 2학년 1반, 이서연, 동아리 연합 발표회를 준비하며 모두가 함께 즐기는 무대를 만들어 주었습니다.',
+        '교내 환경 캠페인, 1학년 4반, 박도윤, 분리수거 캠페인과 교내 화단 정비에 앞장서 쾌적한 학교를 만드는 데 힘썼습니다.'
+      ].join('\n')
+    },
+    {
+      id: 'council',
+      label: '학생자치회 임명장',
       title: '임 명 장',
-      award: '2026학년도 학생회 부회장',
-      body: '위 학생을 {{수상명}}으로 임명합니다.',
-      issuer: '한빛고등학교장'
+      award: '2026학년도 학생자치회 회장',
+      body: '위 학생을 {{수상명}}에 임명합니다. 책임감과 열정으로 학생자치회를 이끌어 주기를 기대합니다.',
+      issuer: '한빛고등학교장',
+      frame: 'mint',
+      badge: '{{수상명}}',
+      sample: [
+        '수상명, 학년반, 이름, 본문',
+        '2026학년도 학생자치회 회장, 2학년 3반, 김민수,',
+        '2026학년도 학생자치회 부회장, 2학년 1반, 이서연,',
+        '2026학년도 학생자치회 환경부서장, 1학년 4반, 박도윤,'
+      ].join('\n')
     },
     {
-      id: 'complete',
-      label: '수료증',
-      title: '수 료 증',
-      award: '2026학년도 진로탐구 프로그램',
-      body: '위 학생은 {{수상명}} 과정을 성실히 이수하였기에 이에 수료증을 드립니다.',
-      issuer: '한빛고등학교장'
+      id: 'class-award',
+      label: '학급 자체 상장',
+      title: '학 급 상 장',
+      award: '아침등교왕',
+      body: "위 학생은 '{{수상명}}' 칭호가 아깝지 않을 만큼 한 학기 동안 학급에 밝은 기운과 모범을 보여 주었기에 이에 학급 상장을 드립니다.",
+      issuer: '2학년 1반 담임교사',
+      frame: 'coral',
+      badge: '{{수상명}}',
+      sample: [
+        '수상명, 학년반, 이름, 본문',
+        '아침등교왕, 2학년 1반, 김민수, 한 학기 동안 하루도 빠짐없이 일찍 등교해 교실 문을 열고 친구들을 반갑게 맞이해 주었습니다.',
+        '질문왕, 2학년 1반, 이서연, 수업 시간마다 깊이 있는 질문으로 친구들의 생각을 한 뼘 넓혀 주었습니다.',
+        '분위기메이커상, 2학년 2반, 박도윤, 밝은 웃음과 센스 있는 한마디로 어색한 순간마다 교실의 분위기를 살려 주었습니다.'
+      ].join('\n')
+    },
+    {
+      id: 'club-confirm',
+      label: '동아리·봉사 확인서',
+      title: '활 동 확 인 서',
+      award: "2026학년도 자율동아리 '별빛 과학봉사단'",
+      body: '위 학생은 {{학년반}} 소속으로 {{수상명}} 활동에 성실히 참여하여 소정의 활동을 마쳤기에 이에 확인합니다.',
+      issuer: '한빛고등학교장',
+      frame: 'mint',
+      badge: '',
+      sample: [
+        '수상명, 학년반, 이름, 본문',
+        "2026학년도 자율동아리 '별빛 과학봉사단', 2학년 1반, 김민수, 매주 금요일 방과 후 지역 초등학생 대상 과학실험 봉사활동에 참여했습니다.",
+        '또래 학습 멘토링, 2학년 1반, 이서연, 한 학기 동안 또래 학습 멘토링에 멘토로 참여했습니다.',
+        '2026학년도 여름 과학캠프, 2학년 2반, 박도윤, 여름방학 과학체험 캠프에서 보조 진행자로 활동했습니다.'
+      ].join('\n')
     }
+  ];
+
+  /* 테두리 6종 — 기존 4종 + 학급 자체 상장용 코랄, 학생자치회·동아리용 민트 */
+  var FRAMES = [
+    { id: 'gold', label: '클래식 금색' },
+    { id: 'navy', label: '네이비' },
+    { id: 'coral', label: '따뜻한 코랄' },
+    { id: 'mint', label: '민트 포인트' },
+    { id: 'mono', label: '미니멀' },
+    { id: 'none', label: '테두리 없음' }
   ];
 
   function getPreset(id) {
@@ -51,15 +127,22 @@
     return PRESETS[0];
   }
 
+  function getFrame(id) {
+    for (var i = 0; i < FRAMES.length; i++) {
+      if (FRAMES[i].id === id) return FRAMES[i];
+    }
+    return FRAMES[0];
+  }
+
   /* ======================================================================
      열 해석 방식
      ====================================================================== */
   var LAYOUTS = [
     { id: 'auto', label: '자동 감지 (머리글 우선, 없으면 열 수로 판단)' },
     { id: 'name', label: '1열: 이름만' },
-    { id: 'group-name', label: '2열: 학년반, 이름' },
-    { id: 'group-name-award', label: '3열: 학년반, 이름, 수상명' },
-    { id: 'award-group-name', label: '3열: 수상명, 학년반, 이름' },
+    { id: 'group-name', label: '2열: 학년반(소속), 이름' },
+    { id: 'group-name-award', label: '3열: 학년반(소속), 이름, 수상명' },
+    { id: 'award-group-name', label: '3열: 수상명, 학년반(소속), 이름' },
     { id: 'award-group-name-body', label: '4열: 수상명, 학년반, 이름, 본문' }
   ];
 
@@ -80,8 +163,8 @@
     ['group', ['학년반', '학년/반', '학급', '학급명', '소속', '반명', '교실', '학년반명']],
     ['grade', ['학년']],
     ['klass', ['반', '분반']],
-    ['award', ['수상명', '상장명', '표창명', '훈격', '활동명', '임명명', '과정명', '상명', '표창', '상장']],
-    ['body', ['본문', '내용', '문구', '상장문', '표창문', '확인문', '수료문', '임명문']]
+    ['award', ['수상명', '상장명', '표창명', '훈격', '활동명', '임명명', '과정명', '상명', '표창', '상장', '칭호', '칭호명', '장학명', '장학금명']],
+    ['body', ['본문', '내용', '문구', '상장문', '표창문', '확인문', '수료문', '임명문', '사유', '이유', '칭찬이유']]
   ];
 
   function normalizeHeader(cell) {
@@ -423,6 +506,8 @@
       '표창명': award,
       '활동명': award,
       '과정명': award,
+      '칭호': award,
+      '장학명': award,
       '일련번호': serialText,
       '번호': String(number),
       '연도': year ? String(year) : '',
@@ -445,10 +530,12 @@
 
     var dateText = formatKoreanDate(s.date || '');
     var showSerial = s.showSerial !== false;
+    var showBadge = s.showBadge !== false;
     var sharedAward = s.award == null ? '' : String(s.award).trim();
     var sharedBody = s.body == null ? '' : String(s.body);
     var issuerRaw = s.issuer == null ? '' : String(s.issuer);
     var titleRaw = s.title == null ? '' : String(s.title);
+    var badgeRaw = showBadge && s.badge != null ? String(s.badge).trim() : '';
 
     for (var i = 0; i < records.length; i++) {
       var rec = records[i];
@@ -474,6 +561,8 @@
         recipientNameHtml: escapeHtml(rec.name || ''),
         bodyHtml: renderRich(bodyTpl, vars),
         bodyPlain: substitute(bodyTpl, vars),
+        badgeHtml: renderRich(badgeRaw, vars),
+        badgePlain: substitute(badgeRaw, vars),
         dateText: dateText,
         issuerHtml: renderRich(issuerRaw, vars),
         issuerPlain: substitute(issuerRaw, vars)
@@ -484,26 +573,24 @@
 
   /* ======================================================================
      예시 자료 (실제 학교명·실명 아님 — 가상의 한빛고등학교)
+     기본값은 첫 프리셋(장학증서)의 예시 명단이고, 프리셋별 예시를 따로 가진다.
      ====================================================================== */
-  var SAMPLE_ROSTER = [
-    '수상명, 학년반, 이름, 본문',
-    '학업우수상, 2학년 1반, 김민수,',
-    '과학탐구상, 2학년 1반, 이서연, 위 학생은 교내 과학탐구대회에서 최우수한 성적을 거두었기에 이에 표창합니다.',
-    '성실상, 2학년 2반, 박도윤,'
-  ].join('\n');
+  function sampleRoster(presetId) {
+    return getPreset(presetId).sample || PRESETS[0].sample;
+  }
 
-  function sampleRoster() { return SAMPLE_ROSTER; }
-
-  function sampleCsv() { return SAMPLE_ROSTER + '\n'; }
+  function sampleCsv(presetId) { return sampleRoster(presetId) + '\n'; }
 
   /* ======================================================================
      내보내기
      ====================================================================== */
   var CertCore = {
     PRESETS: PRESETS,
+    FRAMES: FRAMES,
     LAYOUTS: LAYOUTS,
     FIELD_LABEL: FIELD_LABEL,
     getPreset: getPreset,
+    getFrame: getFrame,
     normalizeHeader: normalizeHeader,
     fieldOfHeader: fieldOfHeader,
     detectHeader: detectHeader,

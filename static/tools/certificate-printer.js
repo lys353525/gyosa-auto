@@ -1,4 +1,5 @@
-/* 교사 자동화 연구소 — 상장·확인서 바로 인쇄기 : 화면(DOM)
+/* 교사 자동화 연구소 — 나이스에 없는 상장·증서 만들기 : 화면(DOM)
+   (장학증서·감사장·공로상·학생자치회 임명장·학급 자체 상장·동아리·봉사 확인서)
    명단 파싱·변수 치환·일련번호는 certificate-core.js 가 맡고,
    이 파일은 입력·미리보기·크게 보기·인쇄만 다룹니다.
    이름·명단·직인 이미지는 브라우저 메모리에만 있고 어디로도 전송하지 않습니다. */
@@ -15,9 +16,11 @@
   var DEFAULT_SEAL_HINT = '글자 직인은 발급인 이름 뒤에 ‘인’을 붙여 붉은 원형 도장으로 그립니다. 이미지 직인은 이 브라우저 메모리에만 머물고 서버로 올라가지 않습니다.';
 
   var state = {
+    preset: 'scholarship',
     layout: 'auto',
     orientation: 'portrait',
     frame: 'gold',
+    showBadge: true,
     seal: true,
     sealMode: 'text',
     sealImage: '',
@@ -93,6 +96,8 @@
       title: $('titleInput').value,
       body: $('bodyInput').value,
       award: $('awardInput').value,
+      badge: $('badgeInput').value,
+      showBadge: $('badgeChk').checked,
       issuer: $('issuerInput').value,
       date: $('dateInput').value,
       year: $('yearInput').value,
@@ -101,14 +106,30 @@
     };
   }
 
-  function sealTextHtml(issuerPlain) {
-    var t = String(issuerPlain || '').replace(/\s+/g, '') + '인';
+  /* 글자 직인 — 발급인 이름에 ‘인’을 붙여 두 줄로 나눈다.
+     ‘2학년 1반 담임교사’처럼 띄어쓰기가 있는 긴 이름은 띄어쓰기 자리에서 나눈다. */
+  function sealTextParts(issuerPlain) {
+    var raw = String(issuerPlain || '').trim();
+    var t = raw.replace(/\s+/g, '') + '인';
     if (t === '인') t = '직인';
+    if (/\s/.test(raw)) {
+      var sp = raw.lastIndexOf(' ');
+      var a = raw.slice(0, sp).replace(/\s+/g, '');
+      var b = raw.slice(sp + 1).replace(/\s+/g, '') + '인';
+      if (a && b && a.length <= 5 && b.length <= 5) return [a, b];
+    }
     if (t.length >= 4) {
       var mid = Math.ceil(t.length / 2);
-      return CC.escapeHtml(t.slice(0, mid)) + '<br>' + CC.escapeHtml(t.slice(mid));
+      return [t.slice(0, mid), t.slice(mid)];
     }
-    return CC.escapeHtml(t);
+    return [t];
+  }
+
+  function sealTextHtml(issuerPlain) {
+    var parts = sealTextParts(issuerPlain);
+    var out = [];
+    for (var i = 0; i < parts.length; i++) out.push(CC.escapeHtml(parts[i]));
+    return out.join('<br>');
   }
 
   function paperHtml(cert) {
@@ -118,6 +139,10 @@
     var serial = cert.serialText
       ? '<p class="cert-serial">' + CC.escapeHtml(cert.serialText) + '</p>'
       : '<p class="cert-serial" aria-hidden="true"></p>';
+    var badge = '';
+    if (state.showBadge && cert.badgeHtml) {
+      badge = '<p class="cert-badge"><span>' + cert.badgeHtml + '</span></p>';
+    }
     var recipient = '<p class="cert-recipient">' +
       (cert.recipientGroupHtml ? '<span class="rec-group">' + cert.recipientGroupHtml + '</span> ' : '') +
       '<span class="rec-name">' + cert.recipientNameHtml + '</span></p>';
@@ -126,12 +151,19 @@
       if (state.sealMode === 'image' && state.sealImage) {
         seal = '<img class="cert-seal-img" src="' + CC.escapeHtml(state.sealImage) + '" alt="직인">';
       } else {
-        seal = '<span class="cert-seal" aria-hidden="true">' + sealTextHtml(cert.issuerPlain) + '</span>';
+        var sealParts = sealTextParts(cert.issuerPlain);
+        var sealMax = 0;
+        for (var sp = 0; sp < sealParts.length; sp++) {
+          if (sealParts[sp].length > sealMax) sealMax = sealParts[sp].length;
+        }
+        seal = '<span class="cert-seal' + (sealMax > 4 ? ' is-long' : '') + '" aria-hidden="true">' +
+          sealTextHtml(cert.issuerPlain) + '</span>';
       }
     }
     return '<article class="' + cls + '" style="--fs:' + fs + ';--lh:' + lh + '">' +
       '<div class="cert-frame">' +
         serial +
+        badge +
         '<h2 class="cert-title">' + cert.titleHtml + '</h2>' +
         recipient +
         '<p class="cert-body">' + cert.bodyHtml + '</p>' +
@@ -274,11 +306,38 @@
   /* ---------------------------------------------------------------------
      프리셋 · 명단 도우미
      --------------------------------------------------------------------- */
+  function isSampleIssuer(text) {
+    for (var i = 0; i < CC.PRESETS.length; i++) {
+      if (CC.PRESETS[i].issuer === text) return true;
+    }
+    return false;
+  }
+
   function applyPreset(id) {
+    var prev = CC.getPreset(state.preset);
     var p = CC.getPreset(id);
     $('titleInput').value = p.title;
     $('awardInput').value = p.award;
     $('bodyInput').value = p.body;
+    $('badgeInput').value = p.badge || '';
+    $('badgeChk').checked = !!p.badge;
+    state.showBadge = !!p.badge;
+
+    /* 발급인은 학교마다 다르므로, 예시 발급인이 그대로일 때만 새 프리셋 값으로 바꾼다 */
+    var curIssuer = $('issuerInput').value;
+    if (!curIssuer.trim() || isSampleIssuer(curIssuer)) $('issuerInput').value = p.issuer;
+
+    /* 추천 테두리(코랄·민트 등)로 바꾼다 */
+    state.frame = CC.getFrame(p.frame).id;
+    setSeg('frameSeg', 'data-frame', state.frame);
+
+    /* 명단이 아직 예시 그대로면 새 프리셋의 예시 명단으로 바꾼다. 직접 붙여넣은 명단은 건드리지 않는다 */
+    var roster = $('rosterInput').value;
+    if (prev.id === p.id || roster === prev.sample) {
+      $('rosterInput').value = p.sample;
+    }
+
+    state.preset = p.id;
     setSeg('presetChips', 'data-preset', p.id);
     render();
     toast(p.label + ' 양식으로 바꿨습니다. 제목·본문은 자유롭게 고칠 수 있습니다.');
@@ -300,6 +359,18 @@
       if (!btn) return;
       applyPreset(btn.getAttribute('data-preset'));
     });
+  }
+
+  function buildFrameButtons() {
+    var box = $('frameSeg');
+    if (!box) return;
+    var html = '';
+    for (var i = 0; i < CC.FRAMES.length; i++) {
+      var f = CC.FRAMES[i];
+      html += '<button type="button" class="seg-btn" data-frame="' + CC.escapeHtml(f.id) +
+        '" aria-pressed="false">' + CC.escapeHtml(f.label) + '</button>';
+    }
+    box.innerHTML = html;
   }
 
   function buildLayoutOptions() {
@@ -385,20 +456,29 @@
      --------------------------------------------------------------------- */
   function init() {
     buildPresetChips();
+    buildFrameButtons();
     buildLayoutOptions();
 
     var now = new Date();
     $('dateInput').value = todayISO();
     $('yearInput').value = String(now.getFullYear());
 
-    var p = CC.getPreset('award');
+    /* 첫 화면은 장학증서 — 나이스 표창장과 다르다는 것을 바로 보여 준다 */
+    var p = CC.getPreset(CC.PRESETS[0].id);
+    state.preset = p.id;
+    state.frame = CC.getFrame(p.frame).id;
+    state.showBadge = !!p.badge;
     $('titleInput').value = p.title;
     $('awardInput').value = p.award;
     $('bodyInput').value = p.body;
+    $('badgeInput').value = p.badge || '';
+    $('badgeChk').checked = state.showBadge;
     $('issuerInput').value = p.issuer;
-    $('rosterInput').value = CC.sampleRoster();
+    $('rosterInput').value = CC.sampleRoster(p.id);
+    setSeg('presetChips', 'data-preset', p.id);
+    setSeg('frameSeg', 'data-frame', state.frame);
 
-    var liveIds = ['titleInput', 'awardInput', 'bodyInput', 'issuerInput', 'dateInput', 'yearInput', 'startInput', 'rosterInput'];
+    var liveIds = ['titleInput', 'awardInput', 'bodyInput', 'badgeInput', 'issuerInput', 'dateInput', 'yearInput', 'startInput', 'rosterInput'];
     for (var i = 0; i < liveIds.length; i++) {
       var el = $(liveIds[i]);
       if (!el) continue;
@@ -406,6 +486,10 @@
       el.addEventListener('change', scheduleRender);
     }
     on($('serialChk'), 'change', function () { render(); });
+    on($('badgeChk'), 'change', function () {
+      state.showBadge = $('badgeChk').checked;
+      render();
+    });
     on($('layoutSel'), 'change', function () {
       state.layout = $('layoutSel').value;
       render();
@@ -478,7 +562,7 @@
     });
 
     on($('sampleBtn'), 'click', function () {
-      applyRosterText(CC.sampleRoster());
+      applyRosterText(CC.sampleRoster(state.preset));
       toast('예시 3명을 불러왔습니다.');
     });
     on($('clearRosterBtn'), 'click', function () {
@@ -510,7 +594,7 @@
       reader.readAsText(file, 'utf-8');
     });
     on($('csvSaveBtn'), 'click', function () {
-      var blob = new Blob(['\uFEFF' + CC.sampleCsv()], { type: 'text/csv;charset=utf-8' });
+      var blob = new Blob(['\uFEFF' + CC.sampleCsv(state.preset)], { type: 'text/csv;charset=utf-8' });
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
@@ -524,7 +608,7 @@
 
     /* 변수 칩 — 마지막으로 커서가 있던 글자 칸(제목·본문·발급인)에 끼워 넣습니다 */
     var lastField = $('bodyInput');
-    var textFieldIds = ['titleInput', 'bodyInput', 'issuerInput'];
+    var textFieldIds = ['titleInput', 'bodyInput', 'issuerInput', 'badgeInput'];
     for (var t = 0; t < textFieldIds.length; t++) {
       (function (id) {
         on($(id), 'focus', function () { lastField = $(id); });

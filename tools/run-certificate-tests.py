@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""상장·확인서 바로 인쇄기 테스트 러너.
+"""나이스에 없는 상장·증서 만들기 테스트 러너.
 
 Node 가 있으면 node 로, 없으면 QuickJS 로 같은 테스트 파일을 실행합니다.
     python3 tools/run-certificate-tests.py

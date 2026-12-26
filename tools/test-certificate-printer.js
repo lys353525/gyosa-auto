@@ -1,4 +1,4 @@
-/* 상장·확인서 바로 인쇄기 — 핵심 로직 단위 테스트
+/* 나이스에 없는 상장·증서 만들기 — 핵심 로직 단위 테스트
    실행:
      node tools/test-certificate-printer.js
    Node 가 없으면 QuickJS 로 같은 파일을 돌립니다 (tools/run-certificate-tests.py).
@@ -65,15 +65,17 @@
   eq(sample.mode, 'header', '예시는 머리글 감지');
   eq(sample.records[0].name, '김민수', '1번 이름');
   eq(sample.records[0].group, '2학년 1반', '1번 학년반');
-  eq(sample.records[0].award, '학업우수상', '1번 수상명');
+  eq(sample.records[0].award, '성적우수 장학금', '1번 수상명(장학금)');
   eq(sample.records[0].body, '', '1번 본문 빈칸 → 공통 본문 사용');
   eq(sample.records[1].name, '이서연', '2번 이름');
-  eq(sample.records[1].award, '과학탐구상', '2번 수상명');
-  contains(sample.records[1].body, '과학탐구대회', '2번 본문');
+  eq(sample.records[1].award, '모범 장학금', '2번 수상명');
+  contains(sample.records[1].body, '모범 장학생', '2번 본문');
   eq(sample.records[2].name, '박도윤', '3번 이름');
+  eq(sample.records[2].award, '성장 장학금', '3번 수상명');
   eq(sample.columns.join(','), '수상명,학년반,이름,본문', '머리글 열 순서');
   eq(CC.sampleRoster().indexOf('서창'), -1, '예시 자료에 실제 학교명 없음');
   eq(CC.sampleCsv(), CC.sampleRoster() + '\n', '샘플 CSV = 예시 명단');
+  eq(CC.sampleRoster(), CC.sampleRoster('scholarship'), '기본 예시 = 장학증서 예시');
 
   /* ======================================================================
      2. 탭(TSV)·줄바꿈·빈 줄·BOM
@@ -118,6 +120,10 @@
   eq(CC.fieldOfHeader(' 학생 이름 '), 'name', '공백 낀 학생 이름 → 이름');
   eq(CC.fieldOfHeader('소속'), 'group', '소속 → 학년반');
   eq(CC.fieldOfHeader('훈격'), 'award', '훈격 → 수상명');
+  eq(CC.fieldOfHeader('칭호'), 'award', '칭호 → 수상명');
+  eq(CC.fieldOfHeader('장학금명'), 'award', '장학금명 → 수상명');
+  eq(CC.fieldOfHeader('사유'), 'body', '사유 → 본문');
+  eq(CC.fieldOfHeader('이유'), 'body', '이유 → 본문');
   eq(CC.fieldOfHeader('내용'), 'body', '내용 → 본문');
   eq(CC.fieldOfHeader('연번'), 'number', '연번 → 번호');
   eq(CC.fieldOfHeader('2학년 1반'), null, '값은 머리글이 아님');
@@ -210,11 +216,13 @@
   var vars = {
     '이름': '김민수', '성명': '김민수', '학년반': '2학년 1반', '소속': '2학년 1반',
     '수상명': '학업우수상', '표창명': '학업우수상', '활동명': '학업우수상', '과정명': '학업우수상',
+    '칭호': '아침등교왕', '장학명': '성적우수 장학금',
     '일련번호': '제 2026-001 호', '번호': '1', '연도': '2026', '날짜': '2026년 12월 26일', '발급인': '한빛고등학교장'
   };
   eq(CC.substitute('{{이름}} ({{학년반}})', vars), '김민수 (2학년 1반)', '기본 치환');
   eq(CC.substitute('{{ 이름 }} / {{수상명}}', vars), '김민수 / 학업우수상', '중괄호 안 공백 허용');
   eq(CC.substitute('{{활동명}} · {{표창명}} · {{과정명}} · {{성명}} · {{소속}}', vars), '학업우수상 · 학업우수상 · 학업우수상 · 김민수 · 2학년 1반', '변수 별칭');
+  eq(CC.substitute('{{칭호}} / {{장학명}}', vars), '아침등교왕 / 성적우수 장학금', '칭호·장학명 별칭');
   eq(CC.substitute('{{없는변수}} 그대로', vars), '{{없는변수}} 그대로', '모르는 변수는 그대로');
   eq(CC.substitute('{{이름}}{{이름}}{{이름}}', vars), '김민수김민수김민수', '여러 번 나온 변수');
   eq(CC.substitute('{{일련번호}}', vars), '제 2026-001 호', '일련번호 치환');
@@ -277,15 +285,16 @@
   eq(built.certs[0].number, 1, '1장째 번호');
   eq(built.certs[0].name, '김민수', '1장째 이름');
   eq(built.certs[0].group, '2학년 1반', '1장째 학년반');
-  eq(built.certs[0].award, '학업우수상', '행 수상명 우선');
-  eq(built.certs[0].bodyPlain, '위 학생은 학업우수상 부문에서 우수한 성과를 거두었기에 이에 표창합니다.', '빈 행 본문 → 공통 본문 + 수상명 치환');
-  eq(built.certs[1].bodyPlain, '위 학생은 교내 과학탐구대회에서 최우수한 성적을 거두었기에 이에 표창합니다.', '행 본문이 있으면 행 본문');
+  eq(built.certs[0].award, '성적우수 장학금', '행 수상명 우선');
+  eq(built.certs[0].bodyPlain, '위 학생은 성적우수 장학금 부문에서 우수한 성과를 거두었기에 이에 표창합니다.', '빈 행 본문 → 공통 본문 + 수상명 치환');
+  eq(built.certs[1].bodyPlain, '위 학생은 맡은 일에 책임을 다하고 친구들을 먼저 챙기는 모범적인 태도로 모범 장학생으로 선정되었기에 이에 장학증서를 드립니다.', '행 본문이 있으면 행 본문');
   eq(built.certs[1].titlePlain, '표 창 장', '제목 치환');
+  eq(built.certs[1].award, '모범 장학금', '2장째 행 수상명');
   eq(built.certs[0].dateText, '2026년 12월 26일', '날짜 문구');
   eq(built.certs[0].issuerPlain, '한빛고등학교장', '발급인');
   eq(built.certs[0].recipientNameHtml, '김민수', '받는 사람 이름');
   eq(built.certs[0].recipientGroupHtml, '2학년 1반', '받는 사람 학년반');
-  contains(built.certs[0].bodyHtml, '학업우수상', 'bodyHtml 에 수상명');
+  contains(built.certs[0].bodyHtml, '성적우수 장학금', 'bodyHtml 에 수상명');
 
   var shared = CC.buildCertificates(CC.parseRoster('2학년 1반,김민수\n2학년 2반,이서연', { layout: 'auto' }), cloneSettings({ award: '성실상', startNumber: 10 }));
   eq(shared.certs[0].award, '성실상', '행에 수상명이 없으면 공통 수상명');
@@ -324,30 +333,138 @@
   eq(CC.buildCertificates(CC.parseRoster('', { layout: 'auto' }), cloneSettings()).count, 0, '명단 없으면 0장');
 
   /* ======================================================================
-     11. 프리셋
+     11. 프리셋 — 나이스에 없는 양식 6종
      ====================================================================== */
-  section('프리셋');
-  eq(CC.PRESETS.length, 4, '프리셋 4종');
+  section('프리셋 — 나이스에 없는 6종');
+  eq(CC.PRESETS.length, 6, '프리셋 6종');
   var ids = CC.PRESETS.map(function (p) { return p.id; }).join(',');
-  eq(ids, 'award,confirm,appoint,complete', '프리셋 순서·아이디');
+  eq(ids, 'scholarship,thanks,merit,council,class-award,club-confirm', '프리셋 순서·아이디');
+  var labels = CC.PRESETS.map(function (p) { return p.label; }).join(',');
+  eq(labels, '장학증서,감사장,공로상,학생자치회 임명장,학급 자체 상장,동아리·봉사 확인서', '프리셋 이름');
+  eq(CC.PRESETS[0].id, 'scholarship', '첫 프리셋은 장학증서');
+  var allLabels = labels + CC.PRESETS.map(function (p) { return p.sample; }).join(' ');
+  ok(allLabels.indexOf('표창장') === -1, '프리셋·예시에 나이스 공식 표창장 이름이 없음');
+
   for (var pi = 0; pi < CC.PRESETS.length; pi++) {
     var pr = CC.PRESETS[pi];
     ok(pr.title.length > 0, pr.id + ' 제목 있음');
     ok(pr.body.indexOf('{{수상명}}') !== -1, pr.id + ' 본문에 {{수상명}} 사용');
     ok(pr.award.length > 0, pr.id + ' 수상명 기본값');
     ok(pr.issuer.length > 0, pr.id + ' 발급인 기본값');
+    eq(CC.getFrame(pr.frame).id, pr.frame, pr.id + ' 추천 테두리가 FRAMES 에 있음');
+    eq(typeof pr.badge, 'string', pr.id + ' 배지 기본값 문자열');
+    ok(pr.sample.indexOf('서창') === -1, pr.id + ' 예시에 실제 학교명 없음');
+    var ps = CC.parseRoster(pr.sample, { layout: 'auto' });
+    eq(ps.mode, 'header', pr.id + ' 예시 명단 머리글 감지');
+    eq(ps.records.length, 3, pr.id + ' 예시 3명');
+    eq(ps.skipped.length, 0, pr.id + ' 예시 건너뜀 0');
+    eq(ps.records[1].name.length > 0, true, pr.id + ' 예시 2번 이름 있음');
+    eq(CC.sampleRoster(pr.id), pr.sample, pr.id + ' sampleRoster(id) 일치');
+    eq(CC.sampleCsv(pr.id), pr.sample + '\n', pr.id + ' sampleCsv(id) 일치');
   }
-  eq(CC.getPreset('complete').title, '수 료 증', '수료증 프리셋 제목');
-  eq(CC.getPreset('appoint').title, '임 명 장', '임명장 프리셋 제목');
-  eq(CC.getPreset('confirm').title, '활 동 확 인 서', '활동 확인서 프리셋 제목');
-  eq(CC.getPreset('없는 아이디').id, 'award', '모르는 프리셋은 상장으로');
+  eq(CC.getPreset('scholarship').title, '장 학 증 서', '장학증서 제목');
+  eq(CC.getPreset('thanks').title, '감 사 장', '감사장 제목');
+  eq(CC.getPreset('merit').title, '공 로 상', '공로상 제목');
+  eq(CC.getPreset('council').title, '임 명 장', '학생자치회 임명장 제목');
+  eq(CC.getPreset('class-award').title, '학 급 상 장', '학급 자체 상장 제목');
+  eq(CC.getPreset('club-confirm').title, '활 동 확 인 서', '동아리·봉사 확인서 제목');
+  eq(CC.getPreset('scholarship').issuer, '한빛고 장학회장', '장학증서 발급인은 장학회장');
+  eq(CC.getPreset('class-award').issuer, '2학년 1반 담임교사', '학급 상장 발급인은 담임교사');
+  eq(CC.getPreset('class-award').frame, 'coral', '학급 상장 추천 테두리 코랄');
+  eq(CC.getPreset('council').frame, 'mint', '학생자치회 임명장 추천 테두리 민트');
+  eq(CC.getPreset('club-confirm').frame, 'mint', '동아리 확인서 추천 테두리 민트');
+  eq(CC.getPreset('class-award').badge, '{{수상명}}', '학급 상장 배지 = 수상명');
+  eq(CC.getPreset('club-confirm').badge, '', '동아리 확인서는 배지 기본 없음');
+  eq(CC.getPreset('없는 아이디').id, 'scholarship', '모르는 프리셋은 장학증서로');
 
-  var presetBuilt = CC.buildCertificates(parsedSample, cloneSettings({
-    title: CC.getPreset('confirm').title, body: CC.getPreset('confirm').body, award: CC.getPreset('confirm').award
+  var classSample = CC.parseRoster(CC.sampleRoster('class-award'), { layout: 'auto' });
+  eq(classSample.records[0].award, '아침등교왕', '학급 상장 1번 칭호');
+  eq(classSample.records[1].award, '질문왕', '학급 상장 2번 칭호');
+  eq(classSample.records[2].award, '분위기메이커상', '학급 상장 3번 칭호');
+  contains(classSample.records[0].body, '등교', '학급 상장 1번 이유');
+  contains(classSample.records[2].body, '분위기', '학급 상장 3번 이유');
+  var thanksSample = CC.parseRoster(CC.sampleRoster('thanks'), { layout: 'auto' });
+  eq(thanksSample.records[0].group, '학부모', '감사장 소속(학부모)');
+  contains(thanksSample.records[0].award, '재능기부', '감사장 수상명');
+  var councilSample = CC.parseRoster(CC.sampleRoster('council'), { layout: 'auto' });
+  contains(councilSample.records[0].award, '학생자치회 회장', '학생자치회 임명장 수상명');
+  var clubSample = CC.parseRoster(CC.sampleRoster('club-confirm'), { layout: 'auto' });
+  contains(clubSample.records[0].award, '별빛 과학봉사단', '동아리 확인서 활동명');
+
+  /* ======================================================================
+     11-2. 테두리 6종
+     ====================================================================== */
+  section('테두리 6종');
+  eq(CC.FRAMES.length, 6, '테두리 6종');
+  var frameIds = CC.FRAMES.map(function (f) { return f.id; }).join(',');
+  eq(frameIds, 'gold,navy,coral,mint,mono,none', '테두리 아이디 순서(코랄·민트 추가)');
+  eq(CC.getFrame('coral').label, '따뜻한 코랄', '코랄 테두리 이름');
+  eq(CC.getFrame('mint').label, '민트 포인트', '민트 테두리 이름');
+  eq(CC.getFrame('gold').label, '클래식 금색', '기존 금색 테두리 유지');
+  eq(CC.getFrame('none').id, 'none', '기존 테두리 없음 유지');
+  eq(CC.getFrame('없는 테두리').id, 'gold', '모르는 테두리는 금색으로');
+
+  /* ======================================================================
+     11-3. 상단 배지
+     ====================================================================== */
+  section('상단 배지');
+  var badgeBuilt = CC.buildCertificates(parsedSample, cloneSettings({ badge: '{{수상명}}', showBadge: true }));
+  eq(badgeBuilt.certs[0].badgePlain, '성적우수 장학금', '배지 {{수상명}} 치환');
+  eq(badgeBuilt.certs[1].badgePlain, '모범 장학금', '행마다 다른 배지');
+  eq(badgeBuilt.certs[0].badgeHtml, '성적우수 장학금', '배지 HTML');
+  var badgeOff = CC.buildCertificates(parsedSample, cloneSettings({ badge: '{{수상명}}', showBadge: false }));
+  eq(badgeOff.certs[0].badgePlain, '', 'showBadge false 면 배지 빈 값');
+  eq(badgeOff.certs[0].badgeHtml, '', 'showBadge false 면 배지 HTML 빈 값');
+  var badgeNone = CC.buildCertificates(parsedSample, cloneSettings({}));
+  eq(badgeNone.certs[0].badgePlain, '', '배지 문구 없으면 빈 값');
+  eq(badgeNone.certs[0].badgeHtml, '', '배지 문구 없으면 HTML 빈 값');
+  var badgeFixed = CC.buildCertificates(parsedSample, cloneSettings({ badge: '학급 칭찬상' }));
+  eq(badgeFixed.certs[1].badgePlain, '학급 칭찬상', '고정 배지 문구');
+  var badgeXss = CC.buildCertificates(CC.parseRoster('수상명,이름\n<b>왕</b>,김민수', { layout: 'auto' }), cloneSettings({ badge: '{{수상명}}' }));
+  eq(badgeXss.certs[0].badgeHtml, '&lt;b&gt;왕&lt;/b&gt;', '배지 XSS 이스케이프');
+
+  /* ======================================================================
+     11-4. 프리셋으로 실제 상장 만들기
+     ====================================================================== */
+  section('프리셋으로 상장 만들기');
+  var schPreset = CC.getPreset('scholarship');
+  var schBuilt = CC.buildCertificates(CC.parseRoster(CC.sampleRoster('scholarship'), { layout: 'auto' }), cloneSettings({
+    title: schPreset.title, body: schPreset.body, award: schPreset.award, badge: schPreset.badge, issuer: schPreset.issuer
   }));
-  contains(presetBuilt.certs[0].titlePlain, '확 인 서', '확인서 제목 치환');
-  contains(presetBuilt.certs[0].bodyHtml, '2학년 1반 소속으로', '확인서 본문 {{학년반}} 치환');
-  contains(presetBuilt.certs[0].bodyHtml, '학업우수상에 성실히', '확인서 본문 {{수상명}} 치환(행 값 우선)');
+  eq(schBuilt.certs[0].titlePlain, '장 학 증 서', '장학증서 제목');
+  eq(schBuilt.certs[0].bodyPlain, '위 학생은 평소 성실하고 모범적인 태도로 성적우수 장학금 대상자로 선정되었기에 이에 장학증서를 드립니다.', '장학증서 공통 본문 + 행 수상명 치환');
+  eq(schBuilt.certs[0].badgePlain, '성적우수 장학금', '장학증서 배지');
+  eq(schBuilt.certs[0].issuerPlain, '한빛고 장학회장', '장학증서 발급인');
+  eq(schBuilt.certs[2].badgePlain, '성장 장학금', '3장째 배지');
+
+  var classPreset = CC.getPreset('class-award');
+  var classBuilt = CC.buildCertificates(CC.parseRoster(CC.sampleRoster('class-award'), { layout: 'auto' }), cloneSettings({
+    title: classPreset.title, body: classPreset.body, award: classPreset.award, badge: classPreset.badge, issuer: classPreset.issuer
+  }));
+  eq(classBuilt.count, 3, '학급 자체 상장 3장');
+  eq(classBuilt.certs[0].badgePlain, '아침등교왕', '학급 상장 1번 배지 = 칭호');
+  eq(classBuilt.certs[2].badgePlain, '분위기메이커상', '학급 상장 3번 배지 = 칭호');
+  contains(classBuilt.certs[0].bodyPlain, '교실 문을 열고', '학급 상장 1번 이유(행 본문)');
+  eq(classBuilt.certs[0].issuerPlain, '2학년 1반 담임교사', '학급 상장 발급인 = 담임교사');
+
+  var councilPreset = CC.getPreset('council');
+  var councilBuilt = CC.buildCertificates(CC.parseRoster(CC.sampleRoster('council'), { layout: 'auto' }), cloneSettings({
+    title: councilPreset.title, body: councilPreset.body, award: councilPreset.award, badge: councilPreset.badge, issuer: councilPreset.issuer
+  }));
+  eq(councilBuilt.certs[0].bodyPlain, '위 학생을 2026학년도 학생자치회 회장에 임명합니다. 책임감과 열정으로 학생자치회를 이끌어 주기를 기대합니다.', '학생자치회 임명장 본문');
+  eq(councilBuilt.certs[1].badgePlain, '2026학년도 학생자치회 부회장', '학생자치회 부회장 배지');
+
+  var clubPreset = CC.getPreset('club-confirm');
+  var clubBuilt = CC.buildCertificates(CC.parseRoster(CC.sampleRoster('club-confirm'), { layout: 'auto' }), cloneSettings({
+    title: clubPreset.title, body: clubPreset.body, award: clubPreset.award, badge: clubPreset.badge, issuer: clubPreset.issuer
+  }));
+  eq(clubBuilt.certs[0].badgePlain, '', '동아리 확인서 배지 없음');
+  contains(clubBuilt.certs[0].bodyPlain, '과학실험 봉사활동', '동아리 확인서 1번 행 본문');
+  var clubShared = CC.buildCertificates(CC.parseRoster('수상명,학년반,이름,본문\n별빛 과학봉사단, 2학년 1반, 이서연,', { layout: 'auto' }), cloneSettings({
+    title: clubPreset.title, body: clubPreset.body, award: clubPreset.award, badge: clubPreset.badge, issuer: clubPreset.issuer
+  }));
+  contains(clubShared.certs[0].bodyPlain, '2학년 1반 소속으로', '동아리 확인서 공통 본문 {{학년반}} 치환');
+  contains(clubShared.certs[0].bodyPlain, '별빛 과학봉사단 활동에', '동아리 확인서 공통 본문 {{수상명}} 치환');
 
   /* ======================================================================
      12. 레이아웃 목록
@@ -367,7 +484,7 @@
   /* ======================================================================
      결과
      ====================================================================== */
-  var summary = '상장·확인서 인쇄기 테스트 — 통과 ' + pass + ' / 실패 ' + fail;
+  var summary = '나이스에 없는 상장·증서 만들기 테스트 — 통과 ' + pass + ' / 실패 ' + fail;
   if (typeof console !== 'undefined' && console.log) {
     if (fail) console.log(logs.join('\n'));
     console.log(summary);
