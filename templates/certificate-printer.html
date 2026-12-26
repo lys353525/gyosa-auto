@@ -1,0 +1,181 @@
+<div class="tool-head">
+  <p class="kicker">무료 도구</p>
+  <h1>상장·확인서 바로 인쇄기</h1>
+  <p class="tool-lead"><strong>다운로드·설치·로그인 없이 주소 접속 즉시 사용.</strong> 엑셀·나이스·구글 시트에서 복사한 명단을 붙여넣으면 <strong>A4 상장·활동 확인서·임명장·수료증</strong>이 한 장씩 바로 만들어집니다. 열자마자 예시 3명의 미리보기가 보이고, 내 명단을 붙여 넣은 뒤 <strong>A4 바로 인쇄</strong>만 누르면 끝입니다. 이름과 명단은 <strong>서버로 보내지 않고</strong> 이 브라우저 안에서만 처리합니다.</p>
+</div>
+
+<p class="tool-notice privacy"><span class="lock-ico" aria-hidden="true">🔒</span> <strong>서버 전송 0</strong> — 주소 접속 즉시 사용, 설치·로그인·회원가입이 없습니다. 붙여넣은 학생 이름·명단과 올린 직인 이미지는 외부 서버로 전송되지 않고 이 브라우저의 메모리 안에서만 처리됩니다. 새로고침하면 모두 사라지고, 어디에도 저장하지 않습니다.</p>
+
+<noscript>
+  <p class="tool-noscript">이 도구는 브라우저 안에서 바로 상장을 만듭니다. 자바스크립트를 켜면 사용할 수 있습니다.</p>
+</noscript>
+
+<div class="cp" id="cp">
+  <p class="cp-tip no-print">열자마자 <b>예시 3명</b>의 상장이 미리보기로 보입니다. 명단 칸에 내 명단을 붙여 넣으면 바로 바뀝니다.</p>
+
+  <div class="cp-grid">
+    <!-- 왼쪽: 설정 -->
+    <div class="cp-form no-print">
+
+      <section class="card" aria-labelledby="hTpl">
+        <h2 class="card-title" id="hTpl"><span class="num">1</span>양식</h2>
+        <div class="preset-chips" id="presetChips" role="group" aria-label="양식 프리셋"></div>
+        <label class="cp-field" for="titleInput">제목
+          <input id="titleInput" type="text" maxlength="30" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="cp-field" for="awardInput">수상명·활동명 <span class="opt">행에 없을 때 공통으로</span>
+          <input id="awardInput" type="text" maxlength="60" autocomplete="off">
+        </label>
+        <label class="cp-field" for="bodyInput">본문 <span class="opt">여러 줄 가능</span>
+          <textarea id="bodyInput" rows="3" spellcheck="false"></textarea>
+        </label>
+        <div class="var-chips no-print" id="varChips" aria-label="본문에 넣을 수 있는 변수">
+          <span class="var-label">변수 넣기</span>
+          <button type="button" class="var-chip" data-var="{{이름}}">{{이름}}</button>
+          <button type="button" class="var-chip" data-var="{{학년반}}">{{학년반}}</button>
+          <button type="button" class="var-chip" data-var="{{수상명}}">{{수상명}}</button>
+          <button type="button" class="var-chip" data-var="{{일련번호}}">{{일련번호}}</button>
+          <button type="button" class="var-chip" data-var="{{날짜}}">{{날짜}}</button>
+          <button type="button" class="var-chip" data-var="{{발급인}}">{{발급인}}</button>
+        </div>
+        <p class="hint">변수는 제목·본문·발급인 어디에나 넣을 수 있고, 명단의 그 행에 값이 있으면 그 값이 우선합니다. 모르는 변수는 글자 그대로 남습니다.</p>
+        <div class="cp-two">
+          <label class="cp-field" for="issuerInput">발급인
+            <input id="issuerInput" type="text" maxlength="40" autocomplete="off">
+          </label>
+          <label class="cp-field" for="dateInput">날짜
+            <input id="dateInput" type="date">
+          </label>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="hRoster">
+        <h2 class="card-title" id="hRoster"><span class="num">2</span>명단 붙여넣기</h2>
+        <p class="hint">엑셀·나이스·구글 시트에서 복사한 범위를 그대로 붙여넣으세요. <b>탭</b>이나 <b>쉼표</b>로 구분한 한 줄이 상장 한 장입니다. 머리글 줄(<code>수상명, 학년반, 이름, 본문</code>)이 있으면 이름으로 열을 찾고, 없으면 아래 <b>열 해석</b>대로 읽습니다.</p>
+        <label class="sr-only" for="rosterInput">명단</label>
+        <textarea id="rosterInput" rows="6" spellcheck="false" autocomplete="off" placeholder="수상명, 학년반, 이름, 본문&#10;학업우수상, 2학년 1반, 김민수,&#10;성실상, 2학년 2반, 박도윤,"></textarea>
+        <div class="roster-tools">
+          <label class="cp-select" for="layoutSel">열 해석
+            <select id="layoutSel"></select>
+          </label>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn small" id="sampleBtn">예시 불러오기</button>
+          <button type="button" class="btn small" id="csvOpenBtn">CSV·TSV 파일 열기</button>
+          <input type="file" id="csvFile" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
+          <button type="button" class="btn small ghost" id="csvSaveBtn">샘플 CSV 받기</button>
+          <button type="button" class="btn small ghost" id="clearRosterBtn">명단 비우기</button>
+        </div>
+        <p class="parsed" id="parsedSummary" aria-live="polite"></p>
+        <ul class="skip-list" id="skipList" hidden></ul>
+      </section>
+
+      <section class="card" aria-labelledby="hDesign">
+        <h2 class="card-title" id="hDesign"><span class="num">3</span>디자인·번호</h2>
+        <div class="field-row">
+          <span class="field-label">용지 방향</span>
+          <div class="seg" id="orientSeg" role="group" aria-label="용지 방향">
+            <button type="button" class="seg-btn is-on" data-orient="portrait" aria-pressed="true">세로 A4</button>
+            <button type="button" class="seg-btn" data-orient="landscape" aria-pressed="false">가로 A4</button>
+          </div>
+        </div>
+        <div class="field-row">
+          <span class="field-label">테두리</span>
+          <div class="seg" id="frameSeg" role="group" aria-label="테두리">
+            <button type="button" class="seg-btn is-on" data-frame="gold" aria-pressed="true">클래식 금색</button>
+            <button type="button" class="seg-btn" data-frame="navy" aria-pressed="false">네이비</button>
+            <button type="button" class="seg-btn" data-frame="mono" aria-pressed="false">미니멀</button>
+            <button type="button" class="seg-btn" data-frame="none" aria-pressed="false">테두리 없음</button>
+          </div>
+        </div>
+
+        <div class="seal-box">
+          <label class="cp-check" for="sealChk"><input type="checkbox" id="sealChk" checked> 직인(도장) 표시</label>
+          <div class="field-row seal-row" id="sealRow">
+            <div class="seg" id="sealSeg" role="group" aria-label="직인 종류">
+              <button type="button" class="seg-btn is-on" data-seal="text" aria-pressed="true">글자 직인</button>
+              <button type="button" class="seg-btn" data-seal="image" aria-pressed="false">이미지 직인</button>
+            </div>
+            <button type="button" class="btn small ghost" id="sealImgBtn">직인 이미지 선택</button>
+            <input type="file" id="sealFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+            <button type="button" class="btn small ghost" id="sealImgClear" hidden>이미지 빼기</button>
+          </div>
+          <p class="hint" id="sealHint">글자 직인은 발급인 이름 뒤에 ‘인’을 붙여 붉은 원형 도장으로 그립니다. 이미지 직인은 이 브라우저 메모리에만 머물고 서버로 올라가지 않습니다.</p>
+        </div>
+
+        <div class="slider-row">
+          <label for="fontScale">글자 크기 <output id="fontScaleOut" for="fontScale">100%</output></label>
+          <input type="range" id="fontScale" min="80" max="130" step="5" value="100">
+        </div>
+        <div class="slider-row">
+          <label for="lineHeight">본문 줄 간격 <output id="lineHeightOut" for="lineHeight">1.9</output></label>
+          <input type="range" id="lineHeight" min="13" max="24" step="1" value="19">
+        </div>
+
+        <div class="cp-two serial-row">
+          <label class="cp-field" for="yearInput">일련번호 연도
+            <input id="yearInput" type="number" min="2000" max="2100" step="1" inputmode="numeric" value="2026">
+          </label>
+          <label class="cp-field" for="startInput">시작 번호
+            <input id="startInput" type="number" min="0" max="9999" step="1" inputmode="numeric" value="1">
+          </label>
+        </div>
+        <label class="cp-check" for="serialChk"><input type="checkbox" id="serialChk" checked> 일련번호 표시 <span class="hint-inline" id="serialPreview">제 2026-001 호</span></label>
+      </section>
+    </div>
+
+    <!-- 오른쪽: 미리보기 -->
+    <section class="cp-output" aria-labelledby="hPreview">
+      <div class="out-bar no-print">
+        <h2 class="card-title" id="hPreview"><span class="num">4</span>A4 미리보기 <span class="count-badge" id="countBadge">0장</span></h2>
+        <div class="main-actions">
+          <button type="button" class="btn primary" id="printBtn">A4 바로 인쇄</button>
+          <button type="button" class="btn" id="presentBtn">크게 보기</button>
+        </div>
+      </div>
+      <p class="out-hint no-print">인쇄 대화상자에서 용지는 <b>A4</b>, 여백은 <b>기본/없음</b>, <b>머리글 및 바닥글</b>은 끄세요. 상장은 한 명씩 A4 한 장으로 페이지가 나뉩니다.</p>
+      <p class="out-warn" id="outWarn" hidden></p>
+      <div class="cert-preview" id="certPreview" aria-live="polite"></div>
+      <p class="out-more" id="outMore" hidden></p>
+    </section>
+  </div>
+
+  <section class="cp-help no-print">
+    <h2>이렇게 사용합니다</h2>
+    <ol class="help-list">
+      <li><b>양식 고르기</b> — 상장(표창장)·활동 확인서·임명장·수료증 중 하나를 누르면 제목과 본문이 채워집니다. 제목·본문·발급인·날짜는 그 자리에서 고칠 수 있습니다.</li>
+      <li><b>명단 붙여넣기</b> — 엑셀·나이스·구글 시트에서 복사한 명단을 명단 칸에 그대로 붙여넣으세요. 한 줄이 상장 한 장입니다. 머리글 줄(<code>수상명, 학년반, 이름, 본문</code>)이 있으면 이름으로 열을 찾고, 없으면 열 해석을 바꿔 읽습니다.</li>
+      <li><b>행마다 다른 내용</b> — 명단의 <code>수상명</code>·<code>본문</code> 칸에 값이 있으면 그 행은 그 값을 쓰고, 비어 있으면 위에서 정한 공통 값을 씁니다.</li>
+      <li><b>디자인·번호</b> — 세로/가로 A4, 테두리 4종, 직인(글자·이미지), 글자 크기·줄 간격, 일련번호(<code>제 2026-001 호</code>) 시작 번호를 정합니다. 번호는 명단 순서대로 자동으로 올라갑니다.</li>
+      <li><b>A4 바로 인쇄</b> — 미리보기 확인 후 누르면 사이트 머리글·버튼 없이 상장만 한 장씩 인쇄됩니다. <b>크게 보기</b>에서는 한 장씩 크게 넘겨 보며 교실 TV·프로젝터에 띄울 수 있습니다.</li>
+    </ol>
+    <p class="help-foot">예시 학교명 ‘한빛고등학교’와 예시 학생 이름은 모두 가상의 샘플입니다. 실제 발급인·학교명으로 바꿔 사용하세요. 상장 문구와 직인 사용은 학교 규정과 발급 절차를 확인하세요.</p>
+
+    <h3 class="faq-title" id="faqTitle">자주 묻는 질문</h3>
+    {{FAQ}}
+
+    <p class="help-links">관련 도구: <a href="{{ROOT}}/tools/seat-chart/">학급 자리 배치기</a> · <a href="{{ROOT}}/tools/neis-checker/">2026 생기부 자동 교정기</a> · <a href="{{ROOT}}/tools/activity-report/">학생 활동보고서 양식 생성기</a> · <a href="{{ROOT}}/tools/career-calculator/">교원 근무경력·정년·만기일 계산기</a><br>엑셀 명단으로 상장을 일괄 출력하는 방법은 <a href="{{ROOT}}/posts/certificate-batch-print/">「상장·확인서 일괄 출력, 엑셀 명단으로 한 번에 뽑기」</a> 글에 정리해 두었습니다.</p>
+  </section>
+</div>
+
+<!-- 인쇄 전용 영역: 화면에서는 숨기고 인쇄할 때만 채워 보여 줍니다 -->
+<div class="cert-print" id="certPrint" aria-hidden="true"></div>
+
+<!-- 크게 보기 (미리보기 캐러셀) -->
+<div class="present" id="present" hidden role="dialog" aria-modal="true" aria-label="상장 크게 보기">
+  <div class="present-top">
+    <p class="present-count" id="presentCount">1 / 3</p>
+    <button type="button" class="present-close" id="presentClose">✕ 닫기</button>
+  </div>
+  <div class="present-stage">
+    <button type="button" class="present-nav prev" id="presentPrev" aria-label="이전 상장">‹</button>
+    <div class="present-paper" id="presentPaper"></div>
+    <button type="button" class="present-nav next" id="presentNext" aria-label="다음 상장">›</button>
+  </div>
+  <p class="present-tip">← → 키로 넘기고 <kbd>Esc</kbd>로 닫습니다. 휴대폰에서는 좌우로 넘기세요.</p>
+</div>
+
+<style id="pageRule">@page { size: A4 portrait; margin: 0; }</style>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" role="status" id="live"></p>

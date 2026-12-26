@@ -443,6 +443,7 @@ def page_shell(title: str, description: str, canonical: str, body: str,
       <a href="{rel('/tools/neis-checker/')}">생기부 교정기</a>
       <a href="{rel('/tools/seat-chart/')}">자리 배치기</a>
       <a href="{rel('/tools/career-calculator/')}">경력·정년 계산기</a>
+      <a href="{rel('/tools/certificate-printer/')}">상장 인쇄기</a>
       <a href="{rel('/about/')}">소개</a>
       <a href="{rel('/downloads/')}">자료실</a>
       <a href="{rel('/rss.xml')}">RSS</a>
@@ -504,6 +505,9 @@ def build_home(posts: list[dict]) -> str:
     <h2 class="home-tool-2">교원 근무경력·정년·만기일 계산기</h2>
     <p>날짜만 넣으면 근무경력(복수 구간 합산·휴직 빼기), 정년퇴직일(교육공무원법 제47조), 학교·지역 전보 만기일을 바로 계산합니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고, 입력한 날짜는 서버로 보내지 않습니다.</p>
     <a class="btn" href="{rel('/tools/career-calculator/')}">도구 열기</a>
+    <h2 class="home-tool-2">상장·확인서 바로 인쇄기</h2>
+    <p>엑셀·나이스 명단을 복사해 붙여넣기만 하면 A4 상장·활동 확인서·임명장·수료증이 한 장씩 바로 만들어집니다. 세로/가로 A4, 테두리, 직인, 일련번호를 고르고 A4 바로 인쇄하세요. 이름과 명단은 서버로 보내지 않습니다.</p>
+    <a class="btn" href="{rel('/tools/certificate-printer/')}">도구 열기</a>
   </section>
 
   <section class="topics" aria-label="다루는 주제">
@@ -567,6 +571,10 @@ def build_post(post: dict, prev: dict | None, nxt: dict | None) -> str:
     if post["tags"]:
         article_ld["keywords"] = ", ".join(post["tags"])
     jsonld = json.dumps(article_ld, ensure_ascii=False)
+    tool_links = "\n".join(
+        f'          <a class="cta-tool-link" href="{rel("/tools/" + t["slug"] + "/")}">{esc(t["short"])}</a>'
+        for t in TOOLS
+    )
     body = f"""  <article class="post">
     <header class="post-header">
       <div class="post-meta">
@@ -584,6 +592,12 @@ def build_post(post: dict, prev: dict | None, nxt: dict | None) -> str:
       <p class="cta-title">이 글이 도움이 됐다면</p>
       <p class="cta-desc">글에 쓴 엑셀 서식과 체크리스트를 자료실에 모아 두고 있습니다.</p>
       <a class="btn" href="{rel('/downloads/')}">자료실에서 받기</a>
+      <div class="cta-tools">
+        <p class="cta-tools-title">설치 없이 주소만 열면 바로 쓰는 무료 도구</p>
+        <nav class="cta-tool-links" aria-label="무료 도구">
+{tool_links}
+        </nav>
+      </div>
     </aside>
 {pn_html}
   </article>
@@ -695,10 +709,23 @@ def asset_ver(name: str) -> str:
     return hashlib.md5(p.read_bytes()).hexdigest()[:8]
 
 
+def render_faq(faq: list) -> str:
+    """FAQ 목록을 <details> 아코디언 HTML 로. 질문·답변 모두 이스케이프한다."""
+    items = []
+    for q, a in faq:
+        items.append(
+            '  <details class="faq-item"><summary>' + esc(q) + '</summary><p>' + esc(a) + '</p></details>'
+        )
+    return '<div class="tool-faq">\n' + "\n".join(items) + "\n</div>"
+
+
 def build_tool(spec: dict) -> str:
     """도구 페이지 — 정적 HTML + 사이트 공통 껍데기."""
     body = (ROOT / "templates" / spec["template"]).read_text(encoding="utf-8")
     body = body.replace("{{ROOT}}", ROOT_PATH)
+    faq = spec.get("faq") or []
+    if faq:
+        body = body.replace("{{FAQ}}", render_faq(faq))
     tool_url = abs_url(f"/tools/{spec['slug']}/")
     app_ld = {
         "@context": "https://schema.org",
@@ -718,6 +745,20 @@ def build_tool(spec: dict) -> str:
     for js in spec["js"]:
         head += f'<script defer src="{rel("/static/tools/" + js)}?v={asset_ver(js)}"></script>\n'
     head += f'<script type="application/ld+json">{json.dumps(app_ld, ensure_ascii=False)}</script>\n'
+    if faq:
+        faq_ld = {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": q,
+                    "acceptedAnswer": {"@type": "Answer", "text": a},
+                }
+                for q, a in faq
+            ],
+        }
+        head += f'<script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>\n'
     return page_shell(
         spec["name"],
         spec["desc"],
@@ -752,7 +793,7 @@ def build_tools_index() -> str:
 """
     return page_shell(
         "무료 도구",
-        "설치·로그인 없이 브라우저에서 바로 쓰는 교사 업무 도구 모음입니다: 교원 근무경력·정년·만기일 계산기, 학급 자리 배치기, 2026 생기부 자동 교정기, 학생 활동보고서 양식 생성기.",
+        "설치·로그인 없이 브라우저에서 바로 쓰는 교사 업무 도구 모음입니다: 상장·확인서 바로 인쇄기, 교원 근무경력·정년·만기일 계산기, 학급 자리 배치기, 2026 생기부 자동 교정기, 학생 활동보고서 양식 생성기.",
         abs_url("/tools/"),
         body,
     )
@@ -765,6 +806,7 @@ TOOLS = [
         "css": "activity-report.css",
         "js": ["activity-report.js"],
         "name": "학생 활동보고서 양식 생성기",
+        "short": "활동보고서 양식",
         "desc": (
             "활동 유형을 고르고 필요한 항목만 체크하면 학생이 직접 채울 A4 활동보고서 "
             "양식이 만들어집니다. 설치와 로그인 없이 브라우저에서 인쇄하거나 PDF로 저장하세요."
@@ -776,6 +818,7 @@ TOOLS = [
         "css": "neis-checker.css",
         "js": ["neis-rules.js", "neis-checker.js"],
         "name": "2026 생기부 자동 교정기",
+        "short": "생기부 교정기",
         "desc": (
             "나이스에 붙여 넣을 문장을 넣으면 2026학년도 기재요령 기준으로 나이스 바이트와 "
             "기재 금지 표현, 문체, 맞춤법을 한 번에 검사합니다. 브라우저 안에서만 동작하고 "
@@ -788,6 +831,7 @@ TOOLS = [
         "css": "seat-chart.css",
         "js": ["seat-core.js", "seat-chart.js"],
         "name": "학급 자리 배치기",
+        "short": "자리 배치기",
         "seo_title": "학급 자리 배치기 — 조건부 자리 바꾸기·고정석·인쇄·이미지 저장 | 교사 자동화 연구소",
         "desc": (
             "설치·로그인 없이 주소만 열면 바로 쓰는 학급 자리 배치기입니다. 학생 명단을 붙여 넣고 "
@@ -801,6 +845,7 @@ TOOLS = [
         "css": "career-calculator.css",
         "js": ["career-core.js", "career-calculator.js"],
         "name": "교원 근무경력·정년·만기일 계산기",
+        "short": "경력·정년 계산기",
         "seo_title": "교원 근무경력·정년·만기일 계산기 — 날짜 즉시 계산 | 교사 자동화 연구소",
         "desc": (
             "시작일·종료일을 넣으면 근무경력(복수 구간 합산·휴직 빼기), 생년월일을 넣으면 정년퇴직일"
@@ -808,8 +853,55 @@ TOOLS = [
             "다운로드·설치·로그인 없이 주소 접속 즉시 사용하고, 입력한 날짜는 서버로 보내지 않습니다."
         ),
     },
+    {
+        "slug": "certificate-printer",
+        "template": "certificate-printer.html",
+        "css": "certificate-printer.css",
+        "js": ["certificate-core.js", "certificate-printer.js"],
+        "name": "상장·확인서 바로 인쇄기",
+        "short": "상장·인쇄기",
+        "seo_title": "상장·확인서 바로 인쇄기 — 엑셀 명단 붙여넣고 A4 상장 일괄 인쇄 (무설치) | 교사 자동화 연구소",
+        "desc": (
+            "엑셀·나이스 명단을 복사해 붙여넣기만 하면 설치 없이 A4 상장·활동 확인서·임명장·수료증을 "
+            "한 번에 인쇄하는 무료 웹 도구입니다. 행마다 다른 수상명·본문을 읽고, 세로/가로 A4·테두리·"
+            "직인·일련번호(제 2026-001 호)를 자동으로 넣습니다. 다운로드·설치·로그인 없이 주소 접속 "
+            "즉시 사용하고, 이름과 명단은 서버로 보내지 않고 브라우저 안에서만 처리합니다."
+        ),
+        "faq": [
+            (
+                "엑셀이나 나이스 명단은 어떻게 붙여넣나요?",
+                "엑셀·나이스·구글 시트에서 명단 범위를 복사해 명단 칸에 그대로 붙여넣으면 한 줄이 상장 한 장이 됩니다. "
+                "탭이나 쉼표로 구분한 칸을 읽고, 머리글 줄(수상명, 학년반, 이름, 본문)이 있으면 이름으로 열을 찾습니다. "
+                "머리글이 없으면 열 해석에서 1열 이름만, 2열 학년반·이름, 3열, 4열 형식을 고를 수 있습니다.",
+            ),
+            (
+                "설치나 회원가입, 로그인이 필요한가요?",
+                "아니요. 주소만 열면 바로 쓸 수 있고 설치·로그인·회원가입이 없습니다. 학생 이름과 명단, 올린 직인 이미지는 "
+                "외부 서버로 전송되지 않고 브라우저 안에서만 처리되며, 새로고침하면 모두 사라집니다.",
+            ),
+            (
+                "A4 한 장에 몇 명까지 인쇄되나요? 페이지는 어떻게 나뉘나요?",
+                "한 장에 한 명씩 들어가고, 인원수만큼 A4 페이지가 자동으로 나뉩니다. 세로와 가로 방향을 고를 수 있으며, "
+                "인쇄 대화상자에서 용지를 A4로, 머리글 및 바닥글은 끄면 여분의 글자 없이 상장만 깔끔하게 나옵니다.",
+            ),
+            (
+                "일련번호 제 2026-001 호는 자동으로 올라가나요?",
+                "네. 일련번호 표시를 켜고 연도와 시작 번호를 정하면 명단 순서대로 제 2026-001 호, 제 2026-002 호처럼 자동으로 "
+                "올라갑니다. 본문·제목에 일련번호 변수를 넣어 원하는 자리에 표시할 수도 있고, 표시를 끄면 번호 없이 인쇄됩니다.",
+            ),
+            (
+                "직인(도장)은 어떻게 넣나요?",
+                "직인 표시를 켜면 발급인 이름 뒤에 인을 붙여 붉은 원형 글자 직인을 그립니다. 직인 이미지 선택으로 학교 직인 "
+                "PNG 파일을 고르면 그 이미지가 들어가며, 이미지는 서버로 전송되지 않고 브라우저 메모리에만 머뭅니다.",
+            ),
+            (
+                "상장 말고 확인서·임명장·수료증도 만들 수 있나요?",
+                "프리셋 칩에서 상장(표창장), 활동 확인서, 임명장, 수료증을 고르면 제목과 본문이 맞춰지고 그 자리에서 자유롭게 "
+                "고칠 수 있습니다. 명단의 행마다 수상명과 본문을 따로 적으면 서로 다른 상장을 한 번에 인쇄할 수도 있습니다.",
+            ),
+        ],
+    },
 ]
-
 
 def build_404() -> str:
     body = f"""  <section class="notfound">
