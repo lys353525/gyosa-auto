@@ -492,6 +492,21 @@ body.page-tool main.wrap { max-width: 1240px; }
   -webkit-font-smoothing: antialiased;
 }
 .cert-paper.is-landscape { aspect-ratio: 297 / 210; --k: 0.75; }
+
+/* '진하게'(굵게) — 바탕 같은 명조체는 별도의 굵은 자형이 없어 인쇄 PDF 에서 합성 굵기가 빠진다.
+   글자 외곽선을 같은 색으로 살짝 덧그려 화면·인쇄 모두 진하게 보이게 한다(모든 크기 em 상대값). */
+.cert-paper .cert-serial,
+.cert-paper .cert-title,
+.cert-paper .cert-recipient,
+.cert-paper .cert-body,
+.cert-paper .cert-date,
+.cert-paper .cert-issuer,
+.cert-paper .cert-badge span,
+.cert-paper .cert-seal {
+  font-weight: 500;
+  -webkit-text-stroke: 0.026em currentColor;
+  paint-order: stroke fill;
+}
 .cert-paper.frame-gold { --frame: #b89335; --frame-soft: #d9c07a; --frame-ink: #8a6a1e; }
 .cert-paper.frame-navy { --frame: #1f3a5f; --frame-soft: #8ea4c0; --frame-ink: #1f3a5f; }
 .cert-paper.frame-coral { --frame: #d97762; --frame-soft: #f0b4a5; --frame-ink: #b4533d; --paper-tint: #fffaf7; }
