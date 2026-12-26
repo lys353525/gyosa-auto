@@ -25,10 +25,11 @@
     sealMode: 'text',
     sealImage: '',
     fontScale: 100,
-    lineHeight: 19
+    lineHeight: 17
   };
 
   var lastCerts = [];
+  var certFits = [];
   var lastParsed = null;
   var renderTimer = null;
   var presentOpen = false;
@@ -132,9 +133,11 @@
     return out.join('<br>');
   }
 
-  function paperHtml(cert) {
+  function paperHtml(cert, fit) {
     var fs = (state.fontScale / 100).toFixed(2);
     var lh = (state.lineHeight / 10).toFixed(1);
+    var tfit = fit && fit.t ? fit.t.toFixed(3) : '1';
+    var bfit = fit && fit.b ? fit.b.toFixed(3) : '1';
     var cls = 'cert-paper frame-' + state.frame + (state.orientation === 'landscape' ? ' is-landscape' : '');
     var serial = cert.serialText
       ? '<p class="cert-serial">' + CC.escapeHtml(cert.serialText) + '</p>'
@@ -144,7 +147,7 @@
       badge = '<p class="cert-badge"><span>' + cert.badgeHtml + '</span></p>';
     }
     var recipient = '<p class="cert-recipient">' +
-      (cert.recipientGroupHtml ? '<span class="rec-group">' + cert.recipientGroupHtml + '</span> ' : '') +
+      (cert.recipientGroupHtml ? '<span class="rec-group">' + cert.recipientGroupHtml + '</span>' : '') +
       '<span class="rec-name">' + cert.recipientNameHtml + '</span></p>';
     var seal = '';
     if (state.seal) {
@@ -160,20 +163,22 @@
           sealTextHtml(cert.issuerPlain) + '</span>';
       }
     }
-    return '<article class="' + cls + '" style="--fs:' + fs + ';--lh:' + lh + '">' +
+    return '<article class="' + cls + '" style="--fs:' + fs + ';--lh:' + lh + ';--tfit:' + tfit + ';--bfit:' + bfit + '">' +
       '<div class="cert-frame">' +
         serial +
         badge +
         '<h2 class="cert-title">' + cert.titleHtml + '</h2>' +
         recipient +
-        '<p class="cert-body">' + cert.bodyHtml + '</p>' +
+        '<div class="cert-body-wrap"><p class="cert-body">' + cert.bodyHtml + '</p></div>' +
         '<div class="cert-sign">' +
           '<p class="cert-date">' + CC.escapeHtml(cert.dateText) + '</p>' +
-          '<p class="cert-issuer">' + cert.issuerHtml + seal + '</p>' +
+          '<p class="cert-issuer"><span class="issuer-text">' + cert.issuerHtml + '</span>' + seal + '</p>' +
         '</div>' +
       '</div>' +
     '</article>';
   }
+
+  function fitFor(i) { return certFits[i] || { t: 1, b: 1 }; }
 
   /* ---------------------------------------------------------------------
      렌더링
@@ -186,10 +191,13 @@
     var built = CC.buildCertificates(parsed, settings);
     lastParsed = parsed;
     lastCerts = built.certs;
+    certFits = [];
     syncPageRule();
     renderSummary(parsed, built);
     renderSerialPreview(settings, built.count);
     renderPreview(built.certs);
+    fillPrint();
+    runFit();
   }
 
   function renderSummary(parsed, built) {
@@ -265,7 +273,7 @@
       html += '<div class="pv-item">' +
         '<p class="pv-label"><span>' + (c.serialText ? CC.escapeHtml(c.serialText) : '상장 ' + (i + 1)) + '</span>' +
         '<span>' + CC.escapeHtml(c.name) + (c.group ? ' · ' + CC.escapeHtml(c.group) : '') + '</span></p>' +
-        paperHtml(c) + '</div>';
+        paperHtml(c, fitFor(i)) + '</div>';
     }
     box.innerHTML = html;
 
@@ -299,8 +307,48 @@
     var box = $('certPrint');
     if (!box) return;
     var html = '';
-    for (var i = 0; i < lastCerts.length; i++) html += paperHtml(lastCerts[i]);
+    for (var i = 0; i < lastCerts.length; i++) html += paperHtml(lastCerts[i], fitFor(i));
     box.innerHTML = html;
+  }
+
+  /* 자동 맞춤 — 화면 밖 A4 실크기(#certPrint)에서 재어, 제목은 한 줄 안에 들어오게,
+     본문은 A4 한 장을 넘칠 때만 글자를 단계적으로 줄인다. 결과는 미리보기·인쇄에 똑같이 적용. */
+  function runFit() {
+    var box = $('certPrint');
+    if (!box) return;
+    var papers = box.querySelectorAll('.cert-paper');
+    var pv = document.querySelectorAll('#certPreview .cert-paper');
+    for (var i = 0; i < papers.length; i++) {
+      var paper = papers[i];
+      var frame = paper.querySelector('.cert-frame');
+      var title = paper.querySelector('.cert-title');
+      if (!frame || !title) continue;
+
+      paper.style.setProperty('--tfit', '1');
+      paper.style.setProperty('--bfit', '1');
+
+      var cs = (typeof window.getComputedStyle === 'function') ? window.getComputedStyle(frame) : null;
+      var padL = cs ? parseFloat(cs.paddingLeft) || 0 : 0;
+      var padR = cs ? parseFloat(cs.paddingRight) || 0 : 0;
+      var availW = frame.clientWidth - padL - padR;
+      var tf = 1;
+      for (var ti = 0; ti < 14 && title.scrollWidth > availW + 0.5; ti++) {
+        tf = Math.max(0.5, tf - 0.04);
+        paper.style.setProperty('--tfit', tf.toFixed(3));
+      }
+
+      var bf = 1;
+      for (var bi = 0; bi < 16 && frame.scrollHeight > frame.clientHeight + 1; bi++) {
+        bf = Math.max(0.56, bf - 0.04);
+        paper.style.setProperty('--bfit', bf.toFixed(3));
+      }
+
+      certFits[i] = { t: tf, b: bf };
+      if (pv && pv[i]) {
+        pv[i].style.setProperty('--tfit', tf.toFixed(3));
+        pv[i].style.setProperty('--bfit', bf.toFixed(3));
+      }
+    }
   }
 
   /* ---------------------------------------------------------------------
@@ -436,7 +484,7 @@
     var next = $('presentNext');
     if (paper) {
       paper.classList.toggle('is-landscape', state.orientation === 'landscape');
-      paper.innerHTML = paperHtml(lastCerts[presentIndex]);
+      paper.innerHTML = paperHtml(lastCerts[presentIndex], fitFor(presentIndex));
     }
     if (count) count.textContent = (presentIndex + 1) + ' / ' + total;
     var single = total <= 1;
@@ -556,7 +604,7 @@
       scheduleRender();
     });
     on($('lineHeight'), 'input', function () {
-      state.lineHeight = parseInt($('lineHeight').value, 10) || 19;
+      state.lineHeight = parseInt($('lineHeight').value, 10) || 17;
       $('lineHeightOut').textContent = (state.lineHeight / 10).toFixed(1);
       scheduleRender();
     });
@@ -636,9 +684,10 @@
       if (!lastCerts.length) { toast('명단을 먼저 붙여넣어 주세요. 이름이 있는 줄이 한 장이 됩니다.'); return; }
       syncPageRule();
       fillPrint();
+      runFit();
       window.print();
     });
-    window.addEventListener('beforeprint', function () { syncPageRule(); fillPrint(); });
+    window.addEventListener('beforeprint', function () { syncPageRule(); fillPrint(); runFit(); });
     on($('presentBtn'), 'click', openPresent);
     on($('presentClose'), 'click', closePresent);
     on($('presentPrev'), 'click', function () { stepPresent(-1); });
