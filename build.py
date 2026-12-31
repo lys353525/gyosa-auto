@@ -371,13 +371,13 @@ def category_chips(active: str = "") -> str:
     return "\n".join(items)
 
 
-def post_card(post: dict) -> str:
+def post_card(post: dict, heading: str = "h2") -> str:
     return f"""      <article class="post-item">
         <div class="post-meta">
-          <a class="post-cat" href="{rel('/category/' + post['category'] + '/')}">{esc(post['category_name'])}</a>
+          <a class="post-cat cat-{esc(post['category'])}" href="{rel('/category/' + post['category'] + '/')}">{esc(post['category_name'])}</a>
           <time datetime="{post['date']:%Y-%m-%d}">{post['date']:%Y년 %-m월 %-d일}</time>
         </div>
-        <h2 class="post-title"><a href="{rel('/posts/' + post['slug'] + '/')}">{esc(post['title'])}</a></h2>
+        <{heading} class="post-title"><a href="{rel('/posts/' + post['slug'] + '/')}">{esc(post['title'])}</a></{heading}>
         <p class="post-excerpt">{esc(post['description'])}</p>
         <p class="post-foot">약 {post['minutes']}분</p>
       </article>"""
@@ -388,9 +388,8 @@ def page_shell(title: str, description: str, canonical: str, body: str,
                active_cat: str = "", is_home: bool = False,
                body_class: str = "", full_title: str = "") -> str:
     brand = (
-        f'<h1 class="brand"><a href="{rel("/")}">{esc(SITE_NAME)}</a></h1>'
-        if is_home
-        else f'<p class="brand"><a href="{rel("/")}">{esc(SITE_NAME)}</a></p>'
+        f'<p class="brand"><a href="{rel("/")}">'
+        f'<span class="brand-mark" aria-hidden="true">교</span>{esc(SITE_NAME)}</a></p>'
     )
     og_title = full_title or (title if title == SITE_NAME else f"{title} · {SITE_NAME}")
     body_attr = f' class="{esc(body_class)}"' if body_class else ""
@@ -463,32 +462,94 @@ def page_shell(title: str, description: str, canonical: str, body: str,
 # --------------------------------------------------------------------------
 # 페이지 생성
 # --------------------------------------------------------------------------
-def launcher_cards() -> str:
-    """홈 첫 화면 — 무설치 웹툴 6종 런처 카드 (카드 전체가 링크)."""
-    by_slug = {t["slug"]: t for t in TOOLS}
-    items = []
-    for i, slug in enumerate(HOME_TOOL_ORDER, 1):
-        t = by_slug.get(slug)
-        if not t:
-            continue
-        url = rel(f"/tools/{slug}/")
-        items.append(
-            f'        <li><a class="launch-card" href="{url}">\n'
-            f'          <span class="launch-num" aria-hidden="true">{i:02d}</span>\n'
-            f'          <span class="launch-name">{esc(t["name"])}</span>\n'
-            f'          <span class="launch-desc">{esc(t.get("home_desc", ""))}</span>\n'
-            f'          <span class="launch-go">바로 열기 <span class="launch-arrow" aria-hidden="true">→</span></span>\n'
-            f'        </a></li>'
-        )
-    return "\n".join(items)
+# 웹툴 프로덕트 카드 아이콘 (24px stroke SVG, currentColor)
+TOOL_ICONS = {
+    "emerald": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7.5L19 8v10.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14 3.5V8h4.5"/><path d="m8.5 14.5 2 2 4-4.5"/></svg>',
+    "blue": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m9 14.5 2 2 4-4.5"/></svg>',
+    "amber": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5.5"/><path d="m8.6 13.6-1.6 7 5-2.5 5 2.5-1.6-7"/></svg>',
+    "violet": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
+    "coral": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h1M12 12h1M15.5 12h1M8.5 16h1M12 16h1M15.5 16h1"/></svg>',
+    "teal": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4.5h6a1 1 0 0 1 1 1v.5a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-.5a1 1 0 0 1 1-1Z"/><path d="M8.5 11.5h7M8.5 15.5h4.5"/></svg>',
+}
+
+
+def tool_card(spec: dict, desc_key: str = "home_desc") -> str:
+    """웹툴 프로덕트 카드 — 컬러 아이콘 배지 + 핵심 태그 칩 + 이름 + 한 줄 효용."""
+    url = rel(f"/tools/{spec['slug']}/")
+    color = spec.get("color", "emerald")
+    icon = TOOL_ICONS.get(color, TOOL_ICONS["emerald"])
+    tags = "".join(f'<span class="tool-tag">{esc(t)}</span>' for t in spec.get("tags", []))
+    desc = spec.get(desc_key, "") or spec["desc"]
+    return (
+        f'        <li><a class="tool-card t-{color}" href="{url}">\n'
+        f'          <span class="tool-ico" aria-hidden="true">{icon}</span>\n'
+        f'          <span class="tool-tags">{tags}</span>\n'
+        f'          <span class="tool-name">{esc(spec["name"])}</span>\n'
+        f'          <span class="tool-desc">{esc(desc)}</span>\n'
+        f'        </a></li>'
+    )
+
+
+def home_widget() -> str:
+    """홈 첫 화면 즉석 체험 위젯 (생기부 한 줄 검사 · 경조사 휴가 날짜)."""
+    return f'''  <div class="hw" id="hw">
+    <div class="hw-tabs" role="tablist" aria-label="바로 써보기">
+      <button type="button" class="hw-tab is-on" role="tab" id="hw-tab-neis" aria-controls="hw-panel-neis" aria-selected="true" data-hw-tab="neis">생기부 한 줄 검사</button>
+      <button type="button" class="hw-tab" role="tab" id="hw-tab-leave" aria-controls="hw-panel-leave" aria-selected="false" tabindex="-1" data-hw-tab="leave">경조사 휴가 날짜</button>
+    </div>
+
+    <section class="hw-panel" id="hw-panel-neis" role="tabpanel" aria-labelledby="hw-tab-neis">
+      <label class="hw-label" for="hwNeisText">생기부에 쓰려는 한 줄을 넣어 보세요</label>
+      <textarea id="hwNeisText" class="hw-input" rows="2" spellcheck="false">본 학생은 AI를 활용하여 ppt 발표를 잘함</textarea>
+      <div class="hw-result" aria-live="polite">
+        <div class="hw-metric">
+          <span class="hw-big" id="hwNeisBytes">53B</span>
+          <span class="hw-sub" id="hwNeisSub">나이스 기준 · 공백 제외 자수</span>
+        </div>
+        <ul class="hw-counts" aria-label="검사 결과 요약">
+          <li class="hw-count is-ban is-zero" id="hwNeisBan"><span class="hw-dot" aria-hidden="true"></span>금지 <b>0</b></li>
+          <li class="hw-count is-avoid is-zero" id="hwNeisAvoid"><span class="hw-dot" aria-hidden="true"></span>지양 <b>0</b></li>
+          <li class="hw-count is-fix is-zero" id="hwNeisFix"><span class="hw-dot" aria-hidden="true"></span>표기 <b>0</b></li>
+        </ul>
+      </div>
+      <a class="btn hw-cta" href="{rel('/tools/neis-checker/')}">전체 문장 검사하기</a>
+    </section>
+
+    <section class="hw-panel" id="hw-panel-leave" role="tabpanel" aria-labelledby="hw-tab-leave" hidden>
+      <div class="hw-fields">
+        <label class="hw-field" for="hwLeaveType"><span>경조사 종류</span>
+          <select id="hwLeaveType">
+            <option value="grandparent-death">조부모상 (3일)</option>
+            <option value="parent-death">부모상 (5일)</option>
+            <option value="self-marriage">본인 결혼 (5일)</option>
+          </select>
+        </label>
+        <label class="hw-field" for="hwLeaveDate"><span>사유 발생일</span>
+          <input type="date" id="hwLeaveDate" min="2026-01-01" max="2027-12-31" value="">
+        </label>
+      </div>
+      <div class="hw-result" aria-live="polite">
+        <div class="hw-metric">
+          <span class="hw-big hw-big-date" id="hwLeaveRange">날짜를 선택해 주세요</span>
+          <span class="hw-sub" id="hwLeaveSub"></span>
+        </div>
+      </div>
+      <p class="hw-warn" id="hwLeaveWarn" hidden></p>
+      <a class="btn hw-cta" href="{rel('/tools/leave-guide/')}">나이스 가이드 자세히</a>
+    </section>
+  </div>'''
 
 
 def build_home(posts: list[dict]) -> str:
-    cards = "\n".join(post_card(p) for p in posts) if posts else (
+    by_slug = {t["slug"]: t for t in TOOLS}
+    tool_cards = "\n".join(
+        tool_card(by_slug[s]) for s in HOME_TOOL_ORDER if s in by_slug
+    )
+    cards = "\n".join(post_card(p, heading="h3") for p in posts) if posts else (
         '      <p class="empty">아직 공개된 글이 없습니다.</p>'
     )
     topic_items = "\n".join(
-        f'      <li><a href="{rel("/category/" + c["slug"] + "/")}">'
+        f'      <li><a class="cat-{esc(c["slug"])}" href="{rel("/category/" + c["slug"] + "/")}">'
         f'<span class="topic-name">{esc(c["name"])}</span>'
         f'<span class="topic-desc">{esc(c["description"])}</span></a></li>'
         for c in CATEGORIES
@@ -504,38 +565,61 @@ def build_home(posts: list[dict]) -> str:
         },
         ensure_ascii=False,
     )
-    body = f"""  <section class="launcher" aria-labelledby="launcher-title">
-    <div class="section-head">
-      <p class="kicker">무설치 교사 웹툴 6종</p>
-      <h2 class="home-h" id="launcher-title">주소만 열면 바로 쓰는 학교 업무 도구</h2>
-      <p class="section-lead">설치·로그인·회원가입 없이 브라우저에서 바로 씁니다. 입력한 명단·문장·날짜는 서버로 보내지 않고 이 브라우저 안에서만 처리합니다.</p>
+    body = f"""  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 class="hero-h" id="hero-title">귀찮은 학교 업무,<br><span class="hero-em">10초 만에</span> 끝내세요</h1>
+      <p class="hero-sub">설치·로그인 없이 브라우저에서 바로 써요.</p>
+      <ul class="hero-points">
+        <li>설치·회원가입 없음</li>
+        <li>로그인 없음</li>
+        <li>입력 내용 서버 전송 0</li>
+      </ul>
     </div>
-    <ul class="launch-grid">
-{launcher_cards()}
+{home_widget()}
+  </section>
+
+  <section class="tools-sec" aria-labelledby="tools-title">
+    <div class="sec-head">
+      <h2 id="tools-title">학교 업무 도구 6가지</h2>
+      <p>주소만 열면 바로 써요. 입력한 명단·문장·날짜는 서버로 보내지 않아요.</p>
+    </div>
+    <ul class="tool-grid">
+{tool_cards}
     </ul>
   </section>
 
-  <section class="home-posts" aria-label="최근 글">
-    <h2 class="section-title">최근 글</h2>
+  <section class="home-posts" aria-labelledby="posts-title">
+    <div class="sec-head">
+      <h2 id="posts-title">최근 글</h2>
+      <p>학교 업무를 자동화하며 정리한 기록을 모아 뒀어요.</p>
+    </div>
     <div class="post-list is-grid">
 {cards}
     </div>
   </section>
 
-  <section class="topics" aria-label="주제별로 찾기">
-    <h2 class="section-title">주제별로 찾기</h2>
+  <section class="topics" aria-labelledby="topics-title">
+    <div class="sec-head">
+      <h2 id="topics-title">주제별로 찾기</h2>
+    </div>
     <ul class="topic-list">
 {topic_items}
     </ul>
   </section>
 
   <section class="home-cta">
-    <h2>자료실</h2>
-    <p>글에서 설명한 엑셀 서식과 체크리스트를 모아 둡니다. 지금은 준비 중이고, 완성되는 대로 하나씩 올립니다.</p>
+    <div>
+      <h2>자료실</h2>
+      <p>글에서 설명한 엑셀 서식과 체크리스트를 모아 둡니다. 지금은 준비 중이고, 완성되는 대로 하나씩 올립니다.</p>
+    </div>
     <a class="btn" href="{rel('/downloads/')}">자료실 둘러보기</a>
   </section>
 """
     head = f'<script type="application/ld+json">{jsonld}</script>\n'
+    head += f'<script defer src="{rel("/static/tools/neis-rules.js")}?v={asset_ver("neis-rules.js")}"></script>\n'
+    head += f'<script defer src="{rel("/static/tools/neis-checker.js")}?v={asset_ver("neis-checker.js")}"></script>\n'
+    head += f'<script defer src="{rel("/static/tools/leave-core.js")}?v={asset_ver("leave-core.js")}"></script>\n'
+    head += f'<script defer src="{rel("/static/home-widget.js")}?v={static_ver("home-widget.js")}"></script>\n'
     return page_shell(
         SITE_NAME,
         CFG.get("description", ""),
@@ -591,7 +675,7 @@ def build_post(post: dict, prev: dict | None, nxt: dict | None) -> str:
     body = f"""  <article class="post">
     <header class="post-header">
       <div class="post-meta">
-        <a class="post-cat" href="{rel('/category/' + post['category'] + '/')}">{esc(post['category_name'])}</a>
+        <a class="post-cat cat-{esc(post['category'])}" href="{rel('/category/' + post['category'] + '/')}">{esc(post['category_name'])}</a>
         <time datetime="{post['date']:%Y-%m-%d}">{post['date']:%Y년 %-m월 %-d일}</time>
         <span class="dot">·</span><span>약 {post['minutes']}분</span>
       </div>
@@ -790,25 +874,15 @@ def build_tool(spec: dict) -> str:
 
 
 def build_tools_index() -> str:
-    """무료 도구 목록 — 상단 '무료 도구' 칩이 가리키는 페이지. 홈 런처와 같은 카드 언어."""
-    cards = []
-    for i, spec in enumerate(ordered_tools(), 1):
-        url = rel(f"/tools/{spec['slug']}/")
-        cards.append(
-            f'    <li><a class="tool-card" href="{url}">\n'
-            f'      <span class="tool-card-num" aria-hidden="true">{i:02d}</span>\n'
-            f'      <h2 class="tool-card-name">{esc(spec["name"])}</h2>\n'
-            f'      <p class="tool-card-desc">{esc(spec["desc"])}</p>\n'
-            f'      <span class="tool-card-go">바로 열기 <span class="launch-arrow" aria-hidden="true">→</span></span>\n'
-            f'    </a></li>'
-        )
+    """무료 도구 목록 — 상단 '무료 도구' 칩이 가리키는 페이지. 홈과 같은 프로덕트 카드."""
+    cards = "\n".join(tool_card(spec, "desc") for spec in ordered_tools())
     body = f"""  <header class="page-header">
     <p class="kicker">무료 도구</p>
     <h1>설치 없이 브라우저에서 바로 쓰는 학교 업무 도구</h1>
     <p class="lead">주소만 열면 바로 씁니다. 다운로드·설치·로그인·회원가입이 없고, 입력한 내용은 서버로 보내지 않고 브라우저 안에서만 처리합니다.</p>
   </header>
-  <ul class="tool-cards">
-{chr(10).join(cards)}
+  <ul class="tool-grid">
+{cards}
   </ul>
 """
     return page_shell(
@@ -828,6 +902,8 @@ TOOLS = [
         "js": ["activity-report.js"],
         "name": "학생 활동보고서 양식 생성기",
         "short": "활동보고서 양식",
+        "color": "teal",
+        "tags": ["A4 양식", "활동 유형 9종", "PDF 저장"],
         "home_desc": "활동 유형만 고르면 A4 활동보고서 양식이 만들어집니다",
         "desc": (
             "활동 유형을 고르고 필요한 항목만 체크하면 학생이 직접 채울 A4 활동보고서 "
@@ -841,6 +917,8 @@ TOOLS = [
         "js": ["neis-rules.js", "neis-checker.js"],
         "name": "2026 생기부 자동 교정기",
         "short": "생기부 교정기",
+        "color": "emerald",
+        "tags": ["행특 900B", "기재 금지어", "맞춤법"],
         "home_desc": "바이트·기재 금지 표현·맞춤법을 한 번에 검사",
         "desc": (
             "나이스에 붙여 넣을 문장을 넣으면 2026학년도 기재요령 기준으로 나이스 바이트와 "
@@ -855,6 +933,8 @@ TOOLS = [
         "js": ["seat-core.js", "seat-chart.js"],
         "name": "학급 자리 배치기",
         "short": "자리 배치기",
+        "color": "violet",
+        "tags": ["TV 크게 보기", "고정석", "A4 인쇄"],
         "home_desc": "조건에 맞춰 자리를 바꾸고 크게 보기·A4 인쇄",
         "seo_title": "학급 자리 배치기 — 조건부 자리 바꾸기·고정석·인쇄·이미지 저장 | 교사 자동화 연구소",
         "desc": (
@@ -870,6 +950,8 @@ TOOLS = [
         "js": ["career-core.js", "career-calculator.js"],
         "name": "교원 근무경력·정년·만기일 계산기",
         "short": "경력·정년 계산기",
+        "color": "coral",
+        "tags": ["정년퇴직일", "전보 만기일", "경력 합산"],
         "home_desc": "근무경력·정년퇴직일·전보 만기일을 바로 계산",
         "seo_title": "교원 근무경력·정년·만기일 계산기 — 날짜 즉시 계산 | 교사 자동화 연구소",
         "desc": (
@@ -885,6 +967,8 @@ TOOLS = [
         "js": ["certificate-core.js", "certificate-printer.js"],
         "name": "나이스에 없는 상장·증서 만들기",
         "short": "장학·감사·학급상장",
+        "color": "amber",
+        "tags": ["공식 규격", "A4 일괄 인쇄", "명단 붙여넣기"],
         "home_desc": "명단을 붙여넣으면 장학증서·감사장·학급 상장 인쇄",
         "seo_title": "나이스에 없는 장학증서·감사장·공로상·학급 자체 상장 양식 — 명단 붙여넣고 A4 바로 인쇄 (무설치) | 교사 자동화 연구소",
         "desc": (
@@ -956,6 +1040,8 @@ TOOLS = [
         "js": ["leave-core.js", "leave-guide.js"],
         "name": "교사·학생 복무·경조사 휴가 계산기",
         "short": "복무·경조사 가이드",
+        "color": "blue",
+        "tags": ["공휴일 제외", "나이스 상신", "학생 출석인정"],
         "home_desc": "경조사 휴가 일수와 나이스 상신 가이드를 한 화면에",
         "seo_title": "교사·학생 경조사 휴가 계산기 — 토·일·공휴일 빼고 일수 계산·나이스 상신 가이드 (무설치) | 교사 자동화 연구소",
         "desc": (
@@ -1109,7 +1195,7 @@ def build_robots() -> str:
 
 
 FAVICON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#3F6B52"/>
+  <rect width="64" height="64" rx="16" fill="#0B8A5B"/>
   <path d="M18 42V22h6l8 13 8-13h6v20h-5V30l-7 11h-4l-7-11v12z" fill="#fff"/>
 </svg>
 """

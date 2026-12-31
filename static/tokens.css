@@ -1,6 +1,7 @@
 /* ==========================================================================
    교사 자동화 연구소 — design tokens (단일 원천)
    모든 페이지가 style.css 보다 먼저 이 파일을 읽는다.
+   방향: 토스·뱅크샐러드형 교사 실용 프로덕트 — 회색 캔버스 위 흰 카드(20px·옅은 그림자).
    색·타이포·여백·반경·컨트롤 높이·폭·다크모드 값은 여기서만 정의한다.
    기준 문서: DESIGN.md
    ========================================================================== */
@@ -8,25 +9,38 @@
 :root {
   color-scheme: light dark;
 
+  /* ---- Color — brand (forest emerald) ---- */
+  --accent: #0b8a5b;
+  --accent-strong: #08724b;
+  --accent-soft: #e7f5ee;
+  --accent-line: #bfe3d2;
+  --on-accent: #ffffff;
+
   /* ---- Color — surface & ink (light) ---- */
-  --accent: #3f6b52;
-  --accent-strong: #2f5540;
-  --accent-soft: #eef3ef;
-  --accent-line: #c9d9cf;
-  --bg: #ffffff;
-  --bg-subtle: #f5f7f5;
-  --card: #fafbfa;
-  --fg: #1d2321;
-  --fg-soft: #5c6661;
-  --fg-faint: #676f6a;
-  --line: #e3e7e4;
-  --line-strong: #c8d0cb;
+  --bg: #f2f4f6;            /* 캔버스 */
+  --bg-subtle: #e8ebef;     /* 트랙·조용한 채움 */
+  --card: #ffffff;          /* 카드·입력 표면 */
+  --card-2: #f7f8fa;        /* 카드 안 조용한 블록 */
+  --fg: #191f28;
+  --fg-soft: #4e5968;
+  --fg-faint: #6b7684;      /* 캡션·메타 (흰 카드 위 4.6:1) */
+  --fg-mute: #8b95a1;       /* 자리표시·비활성 (본문에는 쓰지 않음) */
+  --line: #e5e8eb;
+  --line-strong: #d1d6db;
 
   /* ---- Color — 검수 등급 (neis-checker 등) ---- */
   --c-ban: #c8423a;
   --c-avoid: #9a620c;
   --c-fix: #2b6591;
-  --c-ok: #3f6b52;
+  --c-ok: #0b8a5b;
+
+  /* ---- Color — 웹툴·카테고리 파스텔 배지 ---- */
+  --t-emerald-bg: #e7f5ee; --t-emerald-fg: #0a7b51;
+  --t-blue-bg: #e8f1fd;    --t-blue-fg: #1f62c4;
+  --t-amber-bg: #fff3d8;   --t-amber-fg: #8f5b00;
+  --t-violet-bg: #eee9ff;  --t-violet-fg: #5b3fd0;
+  --t-coral-bg: #ffece4;   --t-coral-fg: #b8431a;
+  --t-teal-bg: #dff4f3;    --t-teal-fg: #086b6c;
 
   /* ---- Typography ---- */
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
@@ -41,11 +55,13 @@
   --text-lg: 1.16rem;
   --text-xl: 1.4rem;
   --text-2xl: 1.62rem;
-  --leading-tight: 1.32;
+  --text-3xl: 2.2rem;
+  --text-hero: clamp(1.85rem, 3.1vw, 2.5rem);
+  --leading-tight: 1.28;
   --leading-snug: 1.55;
   --leading-body: 1.8;
   --tracking-tight: -0.02em;
-  --tracking-tighter: -0.03em;
+  --tracking-tighter: -0.035em;
 
   /* ---- Space (4px 눈금) ---- */
   --sp-1: 4px;
@@ -58,21 +74,22 @@
   --sp-8: 40px;
   --sp-9: 48px;
 
-  /* ---- Radius ---- */
+  /* ---- Radius — 토스형 둥근 모서리 ---- */
   --r-xs: 6px;
-  --r-sm: 8px;
-  --r-md: 10px;
-  --r-lg: 12px;
-  --r-xl: 14px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 16px;
+  --r-xl: 20px;             /* 카드 기본 반경 */
+  --r-2xl: 24px;            /* 히어로 위젯·큰 패널 */
   --r-pill: 999px;
   --radius: var(--r-xl);
 
   /* ---- Controls ---- */
   --tap: 44px;            /* 모바일 최소 탭 타깃 */
-  --control-h: 40px;      /* 기본 버튼·입력 높이 (데스크톱) */
-  --control-h-sm: 34px;   /* 보조(작은) 버튼 (데스크톱) */
-  --control-px: 14px;
-  --control-px-sm: 11px;
+  --control-h: 44px;      /* 기본 버튼·입력 높이 (데스크톱) */
+  --control-h-sm: 36px;   /* 보조(작은) 버튼 (데스크톱) */
+  --control-px: 16px;
+  --control-px-sm: 12px;
 
   /* ---- Layout ---- */
   --wrap-read: 720px;     /* 글 읽기 */
@@ -80,9 +97,11 @@
   --wrap: var(--wrap-read);
   --gutter: 20px;
 
-  /* ---- Depth — 기본은 헤어라인. 그림자는 떠 있는 요소에만 ---- */
-  --shadow-1: 0 1px 2px rgba(18, 26, 21, 0.06);
-  --shadow-pop: 0 6px 20px rgba(0, 0, 0, 0.22);
+  /* ---- Depth — 카드는 옅은 그림자로 띄운다 ---- */
+  --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 10px 28px rgba(15, 23, 42, 0.09);
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-pop: 0 8px 28px rgba(0, 0, 0, 0.24);
 
   /* ---- Motion & focus ---- */
   --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
@@ -91,22 +110,37 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --accent: #8cc4a6;
-    --accent-strong: #a6d6bc;
-    --accent-soft: #1b2721;
-    --accent-line: #2f4439;
-    --bg: #121514;
-    --bg-subtle: #171b19;
-    --card: #181d1b;
-    --fg: #e6eae7;
-    --fg-soft: #a9b2ad;
-    --fg-faint: #8b9690;
-    --line: #262d2a;
-    --line-strong: #39443e;
+    --accent: #3acf8c;
+    --accent-strong: #5fe0a6;
+    --accent-soft: #123327;
+    --accent-line: #1f523c;
+    --on-accent: #05160e;
+
+    --bg: #101113;
+    --bg-subtle: #262a30;
+    --card: #1b1d21;
+    --card-2: #22252a;
+    --fg: #f2f4f6;
+    --fg-soft: #b3bdc9;
+    --fg-faint: #8b95a1;
+    --fg-mute: #6b7684;
+    --line: #2a2e35;
+    --line-strong: #3a4049;
+
     --c-ban: #f08a80;
     --c-avoid: #e3b061;
     --c-fix: #7fb4dd;
-    --c-ok: #8cc4a6;
+    --c-ok: #3acf8c;
+
+    --t-emerald-bg: #123327; --t-emerald-fg: #6ee7b0;
+    --t-blue-bg: #12243b;    --t-blue-fg: #8fc4ff;
+    --t-amber-bg: #3a2b10;   --t-amber-fg: #f3c574;
+    --t-violet-bg: #261f45;  --t-violet-fg: #c4b4ff;
+    --t-coral-bg: #3d1f14;   --t-coral-fg: #ffb593;
+    --t-teal-bg: #0f2e2e;    --t-teal-fg: #7fe0dc;
+
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.28);
+    --shadow-card-hover: 0 10px 28px rgba(0, 0, 0, 0.42);
     --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
   }
 }
@@ -117,6 +151,7 @@
     --control-h: var(--tap);
     --control-h-sm: var(--tap);
     --gutter: 18px;
+    --text-3xl: 1.8rem;
   }
 }
 
