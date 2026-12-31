@@ -415,6 +415,7 @@ body.page-tool .result-big { letter-spacing: -0.03em; }
   body.page-tool .chip-x { width: var(--tap); height: var(--tap); }
   body.page-tool .present-nav { width: var(--tap); height: var(--tap); }
   body.page-tool .cc-del { min-width: var(--tap); }
+  body.page-tool input[type="range"] { min-height: var(--tap); }
 
   body.page-tool .card,
   body.page-tool .step { padding: 14px 14px 14px; }

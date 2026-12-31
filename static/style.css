@@ -1065,6 +1065,7 @@ body.page-tools main { padding-top: 12px; }
     padding: 0 15px;
     font-size: var(--text-sm);
   }
+  .brand a { min-height: var(--tap); }
   .tagline { flex: 1 1 100%; font-size: 0.86rem; }
 
   .hw-input,
