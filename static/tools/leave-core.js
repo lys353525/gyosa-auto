@@ -454,7 +454,7 @@
     var inner = [];
     if (type.death) inner.push(dotDate(res.occurrenceDate) + ' 사망');
     else inner.push(dotDate(res.occurrenceDate) + ' ' + (type.eventWord || '사유'));
-    var p = rangeCompact(res.startDate, res.endDate) + ' ' + res.grossDays + '일';
+    var p = (res.startDate === res.endDate ? dotDate(res.startDate) : rangeCompact(res.startDate, res.endDate)) + ' ' + res.grossDays + '일';
     if (type.death && res.anchorDate !== res.occurrenceDate) p += ', 사망일 다음 날부터';
     if (type.remote) {
       if (res.remoteDays > 0) p += ', 원격지(왕복 8시간 이상) +' + res.remoteDays + '일';

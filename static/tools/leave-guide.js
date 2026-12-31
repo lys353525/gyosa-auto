@@ -138,8 +138,7 @@
         else label = '제외';
         li.appendChild(el('span', 'tl-tag', label));
       }
-      if (!d.counted) li.appendChild(el('span', 'tl-tag', '제외'));
-      li.title = LC.formatKo(d.iso) + (d.holiday ? ' ' + d.holiday : '') + (d.counted ? ' · 휴가 ' + d.countIndex + '일차' : ' · 제외');
+      li.title = LC.formatKo(d.iso) + (d.holiday ? ' ' + d.holiday : '') + (d.counted ? ' · ' + d.countIndex + '일차' : ' · 제외');
       ol.appendChild(li);
     });
   }

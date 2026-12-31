@@ -313,6 +313,8 @@
   eq(LC.teacherReasonText(r4), '본인 입양(2027.1.4. 입양, 2027.1.4.~1.29. 20일)', '입양 사유 문구에는 원격지 없음');
   var r5 = T('spouse-birth', '2027-03-02');
   eq(LC.teacherReasonText(r5), '배우자 출산(2027.3.2. 출산, 2027.3.2.~3.29. 20일, 원격지 미해당)', '배우자 출산 사유 문구');
+  var r6 = T('child-marriage', '2026-11-28');
+  eq(LC.teacherReasonText(r6), '자녀 결혼(2026.11.28. 결혼, 2026.11.30. 1일, 원격지 미해당)', '하루짜리(토요일 사유일) 사유 문구');
   var l1 = S('parent-grandparent-death', '2027-05-04', { extraExcluded: ['2027-05-06'] });
   var letter = LC.studentLetterText(l1);
   ok(letter.indexOf('2027.5.4.(화)') !== -1, '안내 문구에 사유일');
