@@ -417,7 +417,8 @@ def page_shell(title: str, description: str, canonical: str, body: str,
 <link rel="alternate" type="application/rss+xml" title="{esc(SITE_NAME)} RSS" href="{rel('/rss.xml')}">
 <link rel="icon" href="{rel('/static/favicon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{rel('/static/style.css')}">
+<link rel="stylesheet" href="{rel('/static/tokens.css')}?v={static_ver('tokens.css')}">
+<link rel="stylesheet" href="{rel('/static/style.css')}?v={static_ver('style.css')}">
 {head_extra}</head>
 <body{body_attr}>
 <a class="skip" href="#main">본문으로 바로 가기</a>
@@ -462,6 +463,26 @@ def page_shell(title: str, description: str, canonical: str, body: str,
 # --------------------------------------------------------------------------
 # 페이지 생성
 # --------------------------------------------------------------------------
+def launcher_cards() -> str:
+    """홈 첫 화면 — 무설치 웹툴 6종 런처 카드 (카드 전체가 링크)."""
+    by_slug = {t["slug"]: t for t in TOOLS}
+    items = []
+    for i, slug in enumerate(HOME_TOOL_ORDER, 1):
+        t = by_slug.get(slug)
+        if not t:
+            continue
+        url = rel(f"/tools/{slug}/")
+        items.append(
+            f'        <li><a class="launch-card" href="{url}">\n'
+            f'          <span class="launch-num" aria-hidden="true">{i:02d}</span>\n'
+            f'          <span class="launch-name">{esc(t["name"])}</span>\n'
+            f'          <span class="launch-desc">{esc(t.get("home_desc", ""))}</span>\n'
+            f'          <span class="launch-go">바로 열기 <span class="launch-arrow" aria-hidden="true">→</span></span>\n'
+            f'        </a></li>'
+        )
+    return "\n".join(items)
+
+
 def build_home(posts: list[dict]) -> str:
     cards = "\n".join(post_card(p) for p in posts) if posts else (
         '      <p class="empty">아직 공개된 글이 없습니다.</p>'
@@ -483,39 +504,26 @@ def build_home(posts: list[dict]) -> str:
         },
         ensure_ascii=False,
     )
-    body = f"""  <section class="home-intro">
-    <p>{esc(CFG.get('description', ''))}</p>
+    body = f"""  <section class="launcher" aria-labelledby="launcher-title">
+    <div class="section-head">
+      <p class="kicker">무설치 교사 웹툴 6종</p>
+      <h2 class="home-h" id="launcher-title">주소만 열면 바로 쓰는 학교 업무 도구</h2>
+      <p class="section-lead">설치·로그인·회원가입 없이 브라우저에서 바로 씁니다. 입력한 명단·문장·날짜는 서버로 보내지 않고 이 브라우저 안에서만 처리합니다.</p>
+    </div>
+    <ul class="launch-grid">
+{launcher_cards()}
+    </ul>
   </section>
 
-  <section class="post-list" aria-label="최근 글">
+  <section class="home-posts" aria-label="최근 글">
     <h2 class="section-title">최근 글</h2>
+    <div class="post-list is-grid">
 {cards}
+    </div>
   </section>
 
-  <section class="home-tool" aria-label="무료 도구">
-    <p class="kicker">무료 도구</p>
-    <h2>학생 활동보고서 양식 생성기</h2>
-    <p>활동 유형을 고르고 필요한 항목만 체크하면 A4 양식이 바로 만들어집니다. 설치도 로그인도 없이 브라우저에서 인쇄하거나 PDF로 저장하세요. 학생 개인정보는 입력받지 않습니다.</p>
-    <a class="btn" href="{rel('/tools/activity-report/')}">도구 열기</a>
-    <h2 class="home-tool-2">2026 생기부 자동 교정기</h2>
-    <p>나이스에 붙여 넣을 문장을 검사해 바이트와 기재 금지 표현, 문체, 맞춤법을 짚어 줍니다. 진로 500자·행특 300자 축소까지 반영했습니다.</p>
-    <a class="btn" href="{rel('/tools/neis-checker/')}">도구 열기</a>
-    <h2 class="home-tool-2">학급 자리 배치기</h2>
-    <p>주소만 열면 바로 쓰는 자리 바꾸기 도구입니다. 명단을 붙여 넣고 고정석·앞자리 우선·떨어뜨리기 조건을 넣으면 자리를 바꿔 주고, 두 자리를 눌러 맞바꾸거나 크게 보기·A4 인쇄·PNG 저장까지 할 수 있습니다.</p>
-    <a class="btn" href="{rel('/tools/seat-chart/')}">도구 열기</a>
-    <h2 class="home-tool-2">교원 근무경력·정년·만기일 계산기</h2>
-    <p>날짜만 넣으면 근무경력(복수 구간 합산·휴직 빼기), 정년퇴직일(교육공무원법 제47조), 학교·지역 전보 만기일을 바로 계산합니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고, 입력한 날짜는 서버로 보내지 않습니다.</p>
-    <a class="btn" href="{rel('/tools/career-calculator/')}">도구 열기</a>
-    <h2 class="home-tool-2">나이스에 없는 상장·증서 만들기</h2>
-    <p>나이스에 없는 장학증서·감사장·공로상·학생자치회 임명장·학급 자체 상장(아침등교왕·질문왕 같은 학급 칭찬상)·동아리·봉사 확인서를 명단 붙여넣기만으로 A4 한 장씩 바로 인쇄합니다. 양식 6종, 테두리 6종, 상단 배지, 직인, 일련번호를 고르고 A4 바로 인쇄하세요. 이름과 명단은 서버로 보내지 않습니다.</p>
-    <a class="btn" href="{rel('/tools/certificate-printer/')}">도구 열기</a>
-    <h2 class="home-tool-2">교사·학생 복무·경조사 휴가 계산기</h2>
-    <p>경조사 종류와 날짜를 고르면 토요일·일요일·법정공휴일(2026~2027년)을 빼고 실제 휴가 기간·일수를 계산하고 나이스 상신 가이드·사유 문구·증빙 체크리스트를 보여 줍니다. 학생 출석인정 결석(재량휴업일 반영)과 육아시간·모성보호시간·임신검진·육아휴직 2026년 기준도 한 화면에 정리했습니다.</p>
-    <a class="btn" href="{rel('/tools/leave-guide/')}">도구 열기</a>
-  </section>
-
-  <section class="topics" aria-label="다루는 주제">
-    <h2 class="section-title">다루는 주제</h2>
+  <section class="topics" aria-label="주제별로 찾기">
+    <h2 class="section-title">주제별로 찾기</h2>
     <ul class="topic-list">
 {topic_items}
     </ul>
@@ -535,6 +543,7 @@ def build_home(posts: list[dict]) -> str:
         body,
         head_extra=head,
         is_home=True,
+        body_class="page-home page-wide",
     )
 
 
@@ -577,7 +586,7 @@ def build_post(post: dict, prev: dict | None, nxt: dict | None) -> str:
     jsonld = json.dumps(article_ld, ensure_ascii=False)
     tool_links = "\n".join(
         f'          <a class="cta-tool-link" href="{rel("/tools/" + t["slug"] + "/")}">{esc(t["short"])}</a>'
-        for t in TOOLS
+        for t in ordered_tools()
     )
     body = f"""  <article class="post">
     <header class="post-header">
@@ -707,10 +716,15 @@ def build_simple_page(page: dict, path: str, kicker: str = "") -> str:
     return page_shell(page["title"], page["description"], abs_url(path), body)
 
 
-def asset_ver(name: str) -> str:
-    """도구 자산의 내용 해시 꼬리표 — 파일을 고치면 브라우저 캐시를 바로 넘긴다."""
-    p = STATIC / "tools" / name
+def static_ver(relpath: str) -> str:
+    """static/ 아래 자산의 내용 해시 꼬리표 — 파일을 고치면 브라우저 캐시를 바로 넘긴다."""
+    p = STATIC / relpath
     return hashlib.md5(p.read_bytes()).hexdigest()[:8]
+
+
+def asset_ver(name: str) -> str:
+    """도구 자산(static/tools/*) 의 내용 해시 꼬리표."""
+    return static_ver("tools/" + name)
 
 
 def render_faq(faq: list) -> str:
@@ -746,6 +760,7 @@ def build_tool(spec: dict) -> str:
     }
     head = ""
     head += f'<link rel="stylesheet" href="{rel("/static/tools/" + spec["css"])}?v={asset_ver(spec["css"])}">\n'
+    head += f'<link rel="stylesheet" href="{rel("/static/tools/tool-ui.css")}?v={asset_ver("tool-ui.css")}">\n'
     for js in spec["js"]:
         head += f'<script defer src="{rel("/static/tools/" + js)}?v={asset_ver(js)}"></script>\n'
     head += f'<script type="application/ld+json">{json.dumps(app_ld, ensure_ascii=False)}</script>\n'
@@ -769,22 +784,23 @@ def build_tool(spec: dict) -> str:
         tool_url,
         body,
         head_extra=head,
-        body_class="page-tool",
+        body_class="page-tool page-wide",
         full_title=spec.get("seo_title", ""),
     )
 
 
 def build_tools_index() -> str:
-    """무료 도구 목록 — 상단 '무료 도구' 칩이 가리키는 페이지."""
+    """무료 도구 목록 — 상단 '무료 도구' 칩이 가리키는 페이지. 홈 런처와 같은 카드 언어."""
     cards = []
-    for spec in TOOLS:
+    for i, spec in enumerate(ordered_tools(), 1):
         url = rel(f"/tools/{spec['slug']}/")
         cards.append(
-            f'      <li class="tool-card">\n'
-            f'        <p class="tool-card-name"><a href="{url}">{esc(spec["name"])}</a></p>\n'
-            f'        <p class="tool-card-desc">{esc(spec["desc"])}</p>\n'
-            f'        <a class="mini-btn" href="{url}">도구 열기</a>\n'
-            f'      </li>'
+            f'    <li><a class="tool-card" href="{url}">\n'
+            f'      <span class="tool-card-num" aria-hidden="true">{i:02d}</span>\n'
+            f'      <h2 class="tool-card-name">{esc(spec["name"])}</h2>\n'
+            f'      <p class="tool-card-desc">{esc(spec["desc"])}</p>\n'
+            f'      <span class="tool-card-go">바로 열기 <span class="launch-arrow" aria-hidden="true">→</span></span>\n'
+            f'    </a></li>'
         )
     body = f"""  <header class="page-header">
     <p class="kicker">무료 도구</p>
@@ -800,6 +816,7 @@ def build_tools_index() -> str:
         "설치·로그인 없이 브라우저에서 바로 쓰는 교사 업무 도구 모음입니다: 교사·학생 복무·경조사 휴가 계산기(나이스 상신 가이드), 나이스에 없는 상장·증서 만들기(장학증서·감사장·공로상·학급 자체 상장), 교원 근무경력·정년·만기일 계산기, 학급 자리 배치기, 2026 생기부 자동 교정기, 학생 활동보고서 양식 생성기.",
         abs_url("/tools/"),
         body,
+        body_class="page-tools page-wide",
     )
 
 
@@ -811,6 +828,7 @@ TOOLS = [
         "js": ["activity-report.js"],
         "name": "학생 활동보고서 양식 생성기",
         "short": "활동보고서 양식",
+        "home_desc": "활동 유형만 고르면 A4 활동보고서 양식이 만들어집니다",
         "desc": (
             "활동 유형을 고르고 필요한 항목만 체크하면 학생이 직접 채울 A4 활동보고서 "
             "양식이 만들어집니다. 설치와 로그인 없이 브라우저에서 인쇄하거나 PDF로 저장하세요."
@@ -823,6 +841,7 @@ TOOLS = [
         "js": ["neis-rules.js", "neis-checker.js"],
         "name": "2026 생기부 자동 교정기",
         "short": "생기부 교정기",
+        "home_desc": "바이트·기재 금지 표현·맞춤법을 한 번에 검사",
         "desc": (
             "나이스에 붙여 넣을 문장을 넣으면 2026학년도 기재요령 기준으로 나이스 바이트와 "
             "기재 금지 표현, 문체, 맞춤법을 한 번에 검사합니다. 브라우저 안에서만 동작하고 "
@@ -836,6 +855,7 @@ TOOLS = [
         "js": ["seat-core.js", "seat-chart.js"],
         "name": "학급 자리 배치기",
         "short": "자리 배치기",
+        "home_desc": "조건에 맞춰 자리를 바꾸고 크게 보기·A4 인쇄",
         "seo_title": "학급 자리 배치기 — 조건부 자리 바꾸기·고정석·인쇄·이미지 저장 | 교사 자동화 연구소",
         "desc": (
             "설치·로그인 없이 주소만 열면 바로 쓰는 학급 자리 배치기입니다. 학생 명단을 붙여 넣고 "
@@ -850,6 +870,7 @@ TOOLS = [
         "js": ["career-core.js", "career-calculator.js"],
         "name": "교원 근무경력·정년·만기일 계산기",
         "short": "경력·정년 계산기",
+        "home_desc": "근무경력·정년퇴직일·전보 만기일을 바로 계산",
         "seo_title": "교원 근무경력·정년·만기일 계산기 — 날짜 즉시 계산 | 교사 자동화 연구소",
         "desc": (
             "시작일·종료일을 넣으면 근무경력(복수 구간 합산·휴직 빼기), 생년월일을 넣으면 정년퇴직일"
@@ -864,6 +885,7 @@ TOOLS = [
         "js": ["certificate-core.js", "certificate-printer.js"],
         "name": "나이스에 없는 상장·증서 만들기",
         "short": "장학·감사·학급상장",
+        "home_desc": "명단을 붙여넣으면 장학증서·감사장·학급 상장 인쇄",
         "seo_title": "나이스에 없는 장학증서·감사장·공로상·학급 자체 상장 양식 — 명단 붙여넣고 A4 바로 인쇄 (무설치) | 교사 자동화 연구소",
         "desc": (
             "나이스에서 바로 출력되지 않는 장학증서·감사장·공로상·학생자치회 임명장·학급 자체 상장·동아리·봉사 확인서를 "
@@ -934,6 +956,7 @@ TOOLS = [
         "js": ["leave-core.js", "leave-guide.js"],
         "name": "교사·학생 복무·경조사 휴가 계산기",
         "short": "복무·경조사 가이드",
+        "home_desc": "경조사 휴가 일수와 나이스 상신 가이드를 한 화면에",
         "seo_title": "교사·학생 경조사 휴가 계산기 — 토·일·공휴일 빼고 일수 계산·나이스 상신 가이드 (무설치) | 교사 자동화 연구소",
         "desc": (
             "경조사 종류와 날짜를 고르면 토요일·일요일·법정공휴일(2026~2027년 대체공휴일 포함)을 빼고 "
@@ -991,6 +1014,25 @@ TOOLS = [
         ],
     },
 ]
+
+# 홈 런처·도구 목록·글 하단 스트립에서 보여 주는 순서 (검색 수요·시즌 우선)
+HOME_TOOL_ORDER = [
+    "neis-checker",
+    "leave-guide",
+    "certificate-printer",
+    "seat-chart",
+    "career-calculator",
+    "activity-report",
+]
+
+
+def ordered_tools() -> list[dict]:
+    """HOME_TOOL_ORDER 순으로 정렬한 TOOLS (목록에 없는 도구는 뒤에 붙인다)."""
+    by_slug = {t["slug"]: t for t in TOOLS}
+    ordered = [by_slug[slug] for slug in HOME_TOOL_ORDER if slug in by_slug]
+    ordered += [t for t in TOOLS if t["slug"] not in HOME_TOOL_ORDER]
+    return ordered
+
 
 def build_404() -> str:
     body = f"""  <section class="notfound">

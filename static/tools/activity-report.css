@@ -1,7 +1,6 @@
 /* 교사 자동화 연구소 — 학생 활동보고서 양식 생성기
    site style.css 뒤에 로드됩니다. 색·글꼴 변수는 style.css 를 그대로 씁니다. */
 
-body.page-tool main.wrap { max-width: 1180px; }
 
 /* ---------- 머리말 ---------- */
 .tool-head { margin: 0 0 14px; }

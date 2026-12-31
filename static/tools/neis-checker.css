@@ -1,23 +1,7 @@
 /* 교사 자동화 연구소 — 2026 생기부 자동 교정기
-   site style.css 뒤에 로드됩니다. 색·글꼴 변수는 style.css 를 그대로 씁니다.
+   로드 순서: tokens.css → style.css → 이 파일 → tools/tool-ui.css
+   등급 색(--c-ban / --c-avoid / --c-fix / --c-ok)은 tokens.css 에서 온다.
    등급 색: 🔴 ban / 🟡 avoid / 🔵 fix  */
-
-body.page-tool main.wrap { max-width: 1240px; }
-
-:root {
-  --c-ban: #d0483f;
-  --c-avoid: #c07d17;
-  --c-fix: #2f6f9f;
-  --c-ok: #3F6B52;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --c-ban: #f08a80;
-    --c-avoid: #e3b061;
-    --c-fix: #7fb4dd;
-    --c-ok: #8cc4a6;
-  }
-}
 
 /* ---------- 머리말 ---------- */
 .tool-head { margin: 0 0 12px; }

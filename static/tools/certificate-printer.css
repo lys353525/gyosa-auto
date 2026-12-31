@@ -2,7 +2,6 @@
    (장학증서·감사장·공로상·학생자치회 임명장·학급 자체 상장·동아리·봉사 확인서)
    site style.css 뒤에 로드됩니다. 색·글꼴 변수는 style.css 를 그대로 씁니다. */
 
-body.page-tool main.wrap { max-width: 1240px; }
 
 /* ---------- 머리말 (다른 도구와 같은 결) ---------- */
 .tool-head { margin: 0 0 12px; }

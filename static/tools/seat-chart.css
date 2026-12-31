@@ -1,7 +1,6 @@
 /* 교사 자동화 연구소 — 학급 자리 배치기
    site style.css 뒤에 로드됩니다. 색·글꼴 변수는 style.css 를 그대로 씁니다. */
 
-body.page-tool main.wrap { max-width: 1240px; }
 
 /* ---------- 머리말 (다른 도구와 같은 결) ---------- */
 .tool-head { margin: 0 0 12px; }

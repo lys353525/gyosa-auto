@@ -1,7 +1,6 @@
 /* 교사 자동화 연구소 — 교사·학생 복무·경조사 휴가 계산기
    site style.css 뒤에 로드됩니다. 색·글꼴 변수는 style.css 를 그대로 씁니다. */
 
-body.page-tool main.wrap { max-width: 1120px; }
 
 /* ---------- 머리말 ---------- */
 .tool-head { margin: 0 0 12px; }
