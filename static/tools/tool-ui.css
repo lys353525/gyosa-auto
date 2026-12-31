@@ -266,6 +266,7 @@ body.page-tool .achip span { min-height: 36px; padding: 0 12px; }
 body.page-tool .fchip { min-height: 34px; padding: 0 12px; }
 body.page-tool .smp { min-height: 34px; padding: 0 12px; }
 body.page-tool .mini { min-height: var(--control-h-sm); padding: 0 11px; border-radius: var(--r-sm); }
+body.page-tool .cc-del { min-height: var(--control-h-sm); padding: 0 11px; border-radius: var(--r-sm); }
 body.page-tool .ex-chip { min-height: 38px; padding: 0 13px; }
 body.page-tool .term-chip { min-height: 38px; min-width: 52px; padding: 0 14px; }
 body.page-tool .preset-chip { min-height: 40px; padding: 0 14px; }
@@ -341,6 +342,7 @@ body.page-tool .result-sub { font-feature-settings: "tnum" 1; }
   body.page-tool .fchip,
   body.page-tool .smp,
   body.page-tool .mini,
+  body.page-tool .cc-del,
   body.page-tool .ex-chip,
   body.page-tool .term-chip,
   body.page-tool .preset-chip,
@@ -357,6 +359,7 @@ body.page-tool .result-sub { font-feature-settings: "tnum" 1; }
   }
   body.page-tool .chip-x { width: var(--tap); height: var(--tap); }
   body.page-tool .present-nav { width: var(--tap); height: var(--tap); }
+  body.page-tool .cc-del { min-width: var(--tap); }
 
   body.page-tool .card,
   body.page-tool .step { padding: 12px 12px 12px; }

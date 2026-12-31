@@ -812,8 +812,13 @@ main { padding: 30px 0 60px; }
     padding: 0 12px;
   }
   .cta-tool-link { min-height: var(--tap); padding: 0 14px; }
-  .foot-links { column-gap: 14px; row-gap: 0; }
-  .foot-links a { min-height: var(--tap); }
+  .foot-links { column-gap: 10px; row-gap: 0; }
+  .foot-links a {
+    min-height: var(--tap);
+    min-width: var(--tap);
+    justify-content: center;
+    padding: 0 4px;
+  }
   .mini-btn { min-height: var(--tap); }
 }
 
