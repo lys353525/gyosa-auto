@@ -651,6 +651,7 @@ body.page-tool main.wrap { max-width: 1120px; }
 
 /* ---------- 탭 3: 비교표·상황별 카드 ---------- */
 .lg-changes { margin-bottom: 12px; }
+.lg-changes .table-wrap { margin: 8px 0 0; }
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .cmp-table {
   width: 100%;
@@ -679,12 +680,12 @@ body.page-tool main.wrap { max-width: 1120px; }
 .cmp-table td.cmp-now::before { content: "→ "; color: var(--accent); font-weight: 800; }
 @media (prefers-color-scheme: dark) { .cmp-table td.cmp-old { text-decoration-color: #e09a8f; } }
 @media (max-width: 600px) {
-  .cmp-table { min-width: 0; }
+  .table-wrap .cmp-table { min-width: 0; }
   .cmp-table thead { display: none; }
   .cmp-table, .cmp-table tbody, .cmp-table tr, .cmp-table td { display: block; width: 100%; }
-  .cmp-table tr { padding: 9px 2px 10px; border-bottom: 1px solid var(--line); }
+  .cmp-table tr { padding: 9px 10px 10px; border-bottom: 1px solid var(--line); }
   .cmp-table tr:last-child { border-bottom: 0; }
-  .cmp-table td { border: 0; padding: 2px 0; }
+  .cmp-table td { border: 0; padding: 1px 0; }
   .cmp-table td.cmp-item { white-space: normal; font-size: 0.92rem; margin-bottom: 2px; }
   .cmp-table td.cmp-old { font-size: 0.8rem; }
   .cmp-table td.cmp-old::before {
