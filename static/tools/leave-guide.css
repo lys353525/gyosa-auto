@@ -800,6 +800,39 @@ body.page-tool main.wrap { max-width: 1120px; }
 }
 .help-list b { color: var(--fg); }
 .help-foot { margin: 12px 0 0; color: var(--fg-faint); font-size: 0.82rem; line-height: 1.7; }
+.faq-title { margin: 22px 0 10px; font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; }
+.help-links { margin: 14px 0 0; color: var(--fg-soft); font-size: 0.84rem; line-height: 1.9; }
+
+.tool-faq { display: grid; gap: 8px; }
+.faq-item {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  padding: 0;
+}
+.faq-item summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  color: var(--fg);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.5;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::before {
+  content: "Q ";
+  color: var(--accent);
+  font-weight: 800;
+}
+.faq-item p {
+  margin: 0;
+  padding: 0 14px 13px;
+  color: var(--fg-soft);
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+.faq-item[open] summary { color: var(--accent); }
 
 .toast {
   position: fixed;
