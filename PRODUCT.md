@@ -6,7 +6,7 @@
 
 ## 한 줄 정의
 
-현장 교사가 **설치·로그인 없이 주소만 열어 바로 쓰는 무설치 웹툴 6종**과, 그 도구를
+현장 교사가 **설치·로그인 없이 주소만 열어 바로 쓰는 무설치 웹툴 7종**과, 그 도구를
 만든 교무 업무 기록을 모아 둔 정적 사이트.
 
 ## 대상 사용자
@@ -22,7 +22,7 @@
 
 ## 해결하려는 문제
 
-학교 업무에서 되풀이되는 여섯 가지 일은 엑셀·한글·나이스 사이를 오가느라 시간이 든다.
+학교 업무에서 되풀이되는 일곱 가지 일은 엑셀·한글·나이스 사이를 오가느라 시간이 든다.
 이 사이트는 그것을 **브라우저 안에서만 도는 한 장짜리 도구**로 줄인다.
 
 | 웹툴 | 경로 | 배지 색 | 핵심 태그 | 해결하는 일 |
@@ -33,6 +33,7 @@
 | 학급 자리 배치기 | `/tools/seat-chart/` | 바이올렛 | TV 크게 보기 · 고정석 · A4 인쇄 | 조건을 반영한 자리 바꾸기 → 자리표, 크게 보기(교실 TV), A4 인쇄·PNG |
 | 교원 근무경력·정년·만기일 계산기 | `/tools/career-calculator/` | 코랄/오렌지 | 정년퇴직일 · 전보 만기일 · 경력 합산 | 경력 합산·정년퇴직일·전보 만기일 즉시 계산 |
 | 학생 활동보고서 양식 생성기 | `/tools/activity-report/` | 틸/시안 | A4 양식 · 활동 유형 9종 · PDF 저장 | 활동 유형별 A4 활동보고서 빈 양식 → 인쇄/PDF |
+| 발표·모둠 랜덤 뽑기 | `/tools/random-picker/` | 바이올렛/셔플 | 교실 TV 크게 보기 · 중복 없이 뽑기 · 모둠 균등 편성 | 발표자 뽑기·전체 순서 섞기·모둠 자동 편성 → 교실 TV 크게 보기(전체화면)·복사·A4 인쇄 |
 
 ## 홈 첫 화면 (Above the Fold) — 실용 프로덕트
 
@@ -47,7 +48,7 @@
      토·일·공휴일을 자동 제외한 실제 시작~종료일과 일수를 즉시 보여 준다 → `나이스 가이드 자세히`(`/tools/leave-guide/`).
    - 위젯은 도구와 **같은 계산 모듈**을 재사용한다: `NEIS.scan`(`neis-checker.js`)·`LeaveCore.calcLeave`(`leave-core.js`).
      별도 계산식을 복제하지 않는다.
-3. **웹툴 6종 프로덕트 카드 (데스크톱 3열×2행, 태블릿 2열, 모바일 1열)**
+3. **웹툴 7종 프로덕트 카드 (데스크톱 3열, 태블릿 2열, 모바일 1열)**
    - 일련번호(`01`~`06`)·`바로 열기 →` 반복 문구 없음.
    - 컬러 SVG 아이콘 배지 + 짧은 핵심 태그 칩 + 이름 + 한 줄 효용 설명. 카드 전체가 링크.
 4. 그 아래: 최근 글(흰 카드 목록 + 카테고리 컬러 칩) → 주제별로 찾기 → 자료실 CTA → 푸터.
@@ -71,19 +72,19 @@
 **유입 확대.** 검색(구글·네이버)에서 도구를 찾아 들어온 교사가 **첫 화면에서 바로
 해당 웹툴로 진입**하게 한다. 글은 도구로 들어가는 입구이자 검색 자산이다.
 
-- 성공 지표: 서치콘솔 클릭·노출, 웹툴 페이지(특히 `/tools/` 6종)의 조회·체류,
+- 성공 지표: 서치콘솔 클릭·노출, 웹툴 페이지(특히 `/tools/` 7종)의 조회·체류,
   홈 → 웹툴 클릭까지의 거리(1클릭).
-- 홈 첫 화면의 주인공은 글 목록이 아니라 **히어로 + 즉석 체험 위젯 + 웹툴 6종 카드**다.
+- 홈 첫 화면의 주인공은 글 목록이 아니라 **히어로 + 즉석 체험 위젯 + 웹툴 7종 카드**다.
   글·카테고리는 그 아래에서 탐색을 돕는다.
 
 ## 사이트 구조 (보존 계약)
 
-- URL: `/`, `/tools/`, `/tools/{activity-report,neis-checker,seat-chart,career-calculator,certificate-printer,leave-guide}/`,
+- URL: `/`, `/tools/`, `/tools/{activity-report,neis-checker,seat-chart,career-calculator,certificate-printer,leave-guide,random-picker}/`,
   `/posts/{slug}/`, `/category/{slug}/`, `/downloads/`, `/about/`, `/404.html`
 - `sitemap.xml`, `rss.xml`, `robots.txt`, `CNAME`, `.nojekyll`, 구글·네이버 인증 메타,
   `WebSite`/`Article`/`WebApplication`/`FAQPage` JSON-LD는 **그대로 둔다**.
 - 글의 마크다운·프런트매터, 도구의 계산·인쇄 로직(`static/tools/*-core.js`, `*.js`),
-  단위 테스트 5종은 디자인 개편의 변경 대상이 아니다.
+  단위 테스트 6종은 디자인 개편의 변경 대상이 아니다.
 - `certificate-printer.css`(한국 표창장 규격·인쇄 굵기·`@media print`)는 **건드리지 않는다**.
 
 ## 하지 않는 것 (비목표)
@@ -95,10 +96,10 @@
 
 ## 품질 기준 (완료의 정의)
 
-- 단위 테스트 5종 전수 통과: `run-tests.py`(생기부), `run-seat-tests.py`, `run-career-tests.py`,
-  `run-certificate-tests.py`, `run-leave-tests.py`.
+- 단위 테스트 6종 전수 통과: `run-tests.py`(생기부), `run-seat-tests.py`, `run-career-tests.py`,
+  `run-certificate-tests.py`, `run-leave-tests.py`, `run-random-tests.py`.
 - `python3 build.py --clean` 오류 0건 → `./publish.sh`로 `main`·`gh-pages` 배포.
-- 라이브 HTTP 200: `/`, `/tools/`, 6개 `/tools/*/`, 최신 글 1편.
+- 라이브 HTTP 200: `/`, `/tools/`, 7개 `/tools/*/`, 최신 글 1편.
 - 홈 즉석 위젯 2탭이 라이브에서 실제로 계산된다(생기부 한 줄 검사·경조사 휴가 날짜).
 - 1440px 데스크톱·390px 모바일에서 `document.documentElement.scrollWidth <= innerWidth` (가로 넘침 0).
 - 모바일에서 버튼·탭·칩·필터·네비 링크의 탭 타깃이 최소 44px.

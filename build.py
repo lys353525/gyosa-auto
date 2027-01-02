@@ -445,6 +445,7 @@ def page_shell(title: str, description: str, canonical: str, body: str,
       <a href="{rel('/tools/career-calculator/')}">경력·정년 계산기</a>
       <a href="{rel('/tools/certificate-printer/')}">상장·증서 만들기</a>
       <a href="{rel('/tools/leave-guide/')}">복무·경조사 가이드</a>
+      <a href="{rel('/tools/random-picker/')}">발표·모둠 뽑기</a>
       <a href="{rel('/about/')}">소개</a>
       <a href="{rel('/downloads/')}">자료실</a>
       <a href="{rel('/rss.xml')}">RSS</a>
@@ -470,6 +471,7 @@ TOOL_ICONS = {
     "violet": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>',
     "coral": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h1M12 12h1M15.5 12h1M8.5 16h1M12 16h1M15.5 16h1"/></svg>',
     "teal": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4.5h6a1 1 0 0 1 1 1v.5a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-.5a1 1 0 0 1 1-1Z"/><path d="M8.5 11.5h7M8.5 15.5h4.5"/></svg>',
+    "shuffle": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h3.2c2 0 3.3 1 4.4 2.8l2.8 4.4c1.1 1.8 2.4 2.8 4.4 2.8H21"/><path d="m18 14 3 3-3 3"/><path d="M3 17h3.2c1.4 0 2.5-.5 3.4-1.5"/><path d="M14.2 8.5c.9-1 2-1.5 3.4-1.5H21"/><path d="m18 4 3 3-3 3"/></svg>',
 }
 
 
@@ -477,7 +479,7 @@ def tool_card(spec: dict, desc_key: str = "home_desc") -> str:
     """웹툴 프로덕트 카드 — 컬러 아이콘 배지 + 핵심 태그 칩 + 이름 + 한 줄 효용."""
     url = rel(f"/tools/{spec['slug']}/")
     color = spec.get("color", "emerald")
-    icon = TOOL_ICONS.get(color, TOOL_ICONS["emerald"])
+    icon = TOOL_ICONS.get(spec.get("icon") or color, TOOL_ICONS["emerald"])
     tags = "".join(f'<span class="tool-tag">{esc(t)}</span>' for t in spec.get("tags", []))
     desc = spec.get(desc_key, "") or spec["desc"]
     return (
@@ -580,7 +582,7 @@ def build_home(posts: list[dict]) -> str:
 
   <section class="tools-sec" aria-labelledby="tools-title">
     <div class="sec-head">
-      <h2 id="tools-title">학교 업무 도구 6가지</h2>
+      <h2 id="tools-title">학교 업무 도구 7가지</h2>
       <p>주소만 열면 바로 써요. 입력한 명단·문장·날짜는 서버로 보내지 않아요.</p>
     </div>
     <ul class="tool-grid">
@@ -848,6 +850,17 @@ def build_tool(spec: dict) -> str:
     for js in spec["js"]:
         head += f'<script defer src="{rel("/static/tools/" + js)}?v={asset_ver(js)}"></script>\n'
     head += f'<script type="application/ld+json">{json.dumps(app_ld, ensure_ascii=False)}</script>\n'
+    if spec.get("breadcrumb"):
+        bc_ld = {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "홈", "item": abs_url("/")},
+                {"@type": "ListItem", "position": 2, "name": "무료 도구", "item": abs_url("/tools/")},
+                {"@type": "ListItem", "position": 3, "name": spec["name"], "item": tool_url},
+            ],
+        }
+        head += f'<script type="application/ld+json">{json.dumps(bc_ld, ensure_ascii=False)}</script>\n'
     if faq:
         faq_ld = {
             "@context": "https://schema.org",
@@ -887,7 +900,7 @@ def build_tools_index() -> str:
 """
     return page_shell(
         "무료 도구",
-        "설치·로그인 없이 브라우저에서 바로 쓰는 교사 업무 도구 모음입니다: 교사·학생 복무·경조사 휴가 계산기(나이스 상신 가이드), 나이스에 없는 상장·증서 만들기(장학증서·감사장·공로상·학급 자체 상장), 교원 근무경력·정년·만기일 계산기, 학급 자리 배치기, 2026 생기부 자동 교정기, 학생 활동보고서 양식 생성기.",
+        "설치·로그인 없이 브라우저에서 바로 쓰는 교사 업무 도구 모음입니다: 교사·학생 복무·경조사 휴가 계산기(나이스 상신 가이드), 나이스에 없는 상장·증서 만들기(장학증서·감사장·공로상·학급 자체 상장), 교원 근무경력·정년·만기일 계산기, 학급 자리 배치기, 발표·모둠 랜덤 뽑기(교실 TV 크게 보기), 2026 생기부 자동 교정기, 학생 활동보고서 양식 생성기.",
         abs_url("/tools/"),
         body,
         body_class="page-tools page-wide",
@@ -1099,6 +1112,72 @@ TOOLS = [
             ),
         ],
     },
+    {
+        "slug": "random-picker",
+        "template": "random-picker.html",
+        "css": "random-picker.css",
+        "js": ["random-core.js", "random-picker.js"],
+        "name": "발표·모둠 랜덤 뽑기",
+        "short": "발표·모둠 뽑기",
+        "color": "violet",
+        "icon": "shuffle",
+        "breadcrumb": True,
+        "tags": ["교실 TV 크게 보기", "중복 없이 뽑기", "모둠 균등 편성"],
+        "home_desc": "발표자 뽑기·순서 정하기·모둠 편성을 교실 TV 크게 보기로",
+        "seo_title": "발표·모둠 랜덤 뽑기 — 교실 발표자 뽑기·순서 정하기·모둠 편성 프로그램 (무설치, TV 크게 보기) | 교사 자동화 연구소",
+        "desc": (
+            "교실 발표자 뽑기, 전체 순서 정하기, 모둠 편성 프로그램을 한 화면에서 쓰는 무설치 랜덤 뽑기 웹툴입니다. "
+            "주소만 열면 익명 번호 1번~30번으로 바로 뽑을 수 있고, 뽑힌 사람은 자동으로 빠지며 1~5명까지 한 번에 뽑습니다. "
+            "모둠 수(2~10모둠)나 모둠당 인원으로 인원을 고르게 나누고, 남/여·역할 태그가 있으면 균형 있게 배정합니다. "
+            "교실 TV·전자칠판에 띄우는 크게 보기(전체화면)와 순서·모둠 복사·텍스트 저장·A4 인쇄까지 지원하며, "
+            "입력한 이름은 서버로 전송하지 않고 브라우저 안에서만 처리합니다."
+        ),
+        "faq": [
+            (
+                "발표자 뽑기에서 같은 사람이 계속 걸리지 않게 할 수 있나요?",
+                "네. '이미 뽑힌 사람은 빼기'가 기본으로 켜져 있어 뽑힌 사람은 다음 뽑기 대상에서 자동으로 빠집니다. "
+                "[되돌리기]로 마지막 뽑기를 취소하거나 [기록 초기화]로 전원을 다시 넣을 수 있고, "
+                "체크를 끄면 이미 뽑힌 사람도 다시 뽑힐 수 있습니다.",
+            ),
+            (
+                "교실 TV나 전자칠판에 크게 띄워서 보여 줄 수 있나요?",
+                "네. [크게 보기]를 누르면 브라우저 전체화면과 함께 초대형 글씨로 결과가 보여 맨 뒷자리에서도 읽을 수 있습니다. "
+                "화면을 누르거나 스페이스바로 뽑고, Esc로 빠져나옵니다. 전체화면이 막히는 환경에서도 화면 가득 보기로 동작합니다.",
+            ),
+            (
+                "모둠 편성은 인원이 고르게 나뉘나요? 모둠 수는 몇 개까지 되나요?",
+                "모둠 수는 2~10모둠, 또는 모둠당 인원(2~20명) 기준으로 고를 수 있습니다. 30명을 4모둠으로 나누면 8·8·7·7처럼 "
+                "모둠 간 인원 차이가 1명을 넘지 않게 균등하게 배정합니다.",
+            ),
+            (
+                "남녀나 역할을 골고루 나누려면 어떻게 입력하나요?",
+                "이름 뒤에 남 또는 여를 붙이면(예: 김민준 남) 성별 태그로 읽고, 이름:역할 형식(예: 박도윤:기록)으로 적으면 역할 태그가 됩니다. "
+                "모둠 편성에서 [남녀 균형]이나 [역할 균형]을 고르면 각 모둠에 태그가 고르게 퍼지도록 배정합니다. 태그가 없으면 단순 랜덤으로 편성합니다.",
+            ),
+            (
+                "학생 이름을 넣으면 개인정보가 서버로 전송되나요?",
+                "아니요. 입력한 이름과 명단은 외부 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다(서버 전송 0). "
+                "[브라우저에 저장]을 누를 때만 이 기기의 localStorage에 남고 다른 기기에서는 보이지 않으며, [저장 삭제]로 바로 지울 수 있습니다.",
+            ),
+            (
+                "설치나 회원가입, 로그인이 필요한가요?",
+                "아니요. 주소만 열면 바로 쓸 수 있고 설치·로그인·회원가입이 없습니다. 처음에는 익명 번호 1번~30번이 채워져 있어 "
+                "명단을 넣지 않고도 발표자 뽑기·순서 정하기·모둠 편성을 바로 써 볼 수 있습니다.",
+            ),
+            (
+                "뽑은 순서나 모둠 결과를 복사·인쇄해서 나눠 줄 수 있나요?",
+                "네. 순서 정하기는 전체 순서를 한 번에 복사하거나 텍스트 파일(.txt)로 저장하고 A4로 인쇄할 수 있습니다. "
+                "모둠 편성은 '1모둠: 이름, 이름…' 형식으로 복사하거나 모둠 카드 그대로 A4 한 장에 인쇄하고, "
+                "발표자 뽑기 기록도 복사·인쇄할 수 있습니다.",
+            ),
+            (
+                "모둠에서 학생끼리 자리를 바꾸거나 다른 모둠으로 옮길 수 있나요?",
+                "네. 학생을 한 번 누른 뒤 바꿀 학생을 누르면 두 학생이 자리를 맞바꿉니다(터치 화면 동작). "
+                "마우스로는 학생을 끌어 다른 학생에게 놓아 바꾸거나, 다른 모둠 칸에 끌어다 놓아 옮길 수 있습니다. "
+                "뽑기 결과는 무작위(중복 없는 무작위 표본)로 정해지므로 누를 때마다 달라집니다.",
+            ),
+        ],
+    },
 ]
 
 # 홈 런처·도구 목록·글 하단 스트립에서 보여 주는 순서 (검색 수요·시즌 우선)
@@ -1107,6 +1186,7 @@ HOME_TOOL_ORDER = [
     "leave-guide",
     "certificate-printer",
     "seat-chart",
+    "random-picker",
     "career-calculator",
     "activity-report",
 ]
