@@ -162,9 +162,12 @@
       return g.filter(function (k) { return activeMap[k]; });
     }).filter(function (g) { return g.length > 0; });
 
-    if (!gs.length) {
-      if (active.length) buildGroups();
-      else state.groups = [];
+    // 명단이 크게 바뀌어 필요한 모둠 수가 달라졌으면(예: 이름을 한 줄씩 입력하는 중) 새로 짠다
+    var planned = RC.planGroupCount(active.length, state.groupMode,
+      state.groupMode === 'size' ? state.groupSize : state.groupCount);
+    if (!active.length) { state.groups = []; return; }
+    if (!gs.length || gs.length !== planned) {
+      buildGroups();
       return;
     }
 
