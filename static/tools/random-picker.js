@@ -105,6 +105,7 @@
     groups: [],           // [[key]]
     sel: null,            // { g, m }
     present: null,        // 'pick' | 'order' | 'group' | null
+    prevScroll: 0,
     rolling: false,
     rollTimer: null,
     rollStopTimer: null
@@ -668,6 +669,11 @@
     copyText(RC.groupsToText(gs), '모둠 편성 결과를 복사했어요.');
   }
 
+  function onBuildGroups() {
+    if (!activeList().length) { toast('모둠을 짤 대상이 없어요. 명단을 확인해 주세요.'); return; }
+    buildGroupsAndRender('모둠을 새로 짰어요.');
+  }
+
   function printView(mode) {
     var d = new Date();
     if (mode === 'pick') {
@@ -785,6 +791,9 @@
      ====================================================================== */
   function setPresent(mode, fromEvent) {
     if (state.present === mode) mode = null;
+    if (!state.present && mode) {
+      state.prevScroll = window.scrollY || window.pageYOffset || 0;
+    }
     if (state.present) {
       var oldStage = $(STAGE_IDS[state.present]);
       if (oldStage) oldStage.classList.remove('is-present');
@@ -796,10 +805,17 @@
     }
     state.present = mode;
     document.body.classList.toggle('rp-present', !!mode);
+    document.documentElement.classList.toggle('rp-present', !!mode);
 
     if (mode) {
       var stage = $(STAGE_IDS[mode]);
-      if (stage) stage.classList.add('is-present');
+      if (stage) {
+        stage.classList.add('is-present');
+        stage.scrollTop = 0;
+      }
+      if (state.rolling) {
+        // 뽑기 중에 크게 보기로 들어가면 결과는 그대로 두고 흐름만 이어 간다
+      }
       var btn = $(PRESENT_BTN_IDS[mode]);
       if (btn) {
         btn.textContent = '크게 보기 종료';
@@ -811,6 +827,11 @@
           if (p && typeof p.catch === 'function') p.catch(function () {});
         } catch (e) { /* 전체화면을 못 켜도 화면 가득 보기는 동작 */ }
       }
+      // 전체화면으로 커지며 포커스가 버튼을 따라 아래로 스크롤되는 것을 막는다
+      window.scrollTo(0, 0);
+      setTimeout(function () {
+        if (state.present && state.present === mode) { stage.scrollTop = 0; window.scrollTo(0, 0); }
+      }, 60);
       announce('크게 보기로 전환했습니다. Esc 로 나옵니다.');
     } else {
       if (!fromEvent && document.fullscreenElement && document.exitFullscreen) {
@@ -819,6 +840,10 @@
           if (q && typeof q.catch === 'function') q.catch(function () {});
         } catch (e) {}
       }
+      var back = state.prevScroll;
+      setTimeout(function () {
+        if (!state.present) window.scrollTo(0, back || 0);
+      }, 60);
       if (!fromEvent) announce('크게 보기를 종료했습니다.');
     }
   }
@@ -1031,6 +1056,7 @@
       renderOrder();
     });
     $('rpShuffleBtn').addEventListener('click', shuffleOrder);
+    $('rpShuffleBtnTop').addEventListener('click', shuffleOrder);
     $('rpOrderCopyBtn').addEventListener('click', copyOrder);
     $('rpOrderTxtBtn').addEventListener('click', saveOrderTxt);
     $('rpOrderPrintBtn').addEventListener('click', function () { printView('order'); });
@@ -1078,10 +1104,8 @@
       setSeg('rpBalanceSeg', 'data-balance', state.balance);
       buildGroupsAndRender();
     });
-    $('rpGroupBtn').addEventListener('click', function () {
-      if (!activeList().length) { toast('모둠을 짤 대상이 없어요. 명단을 확인해 주세요.'); return; }
-      buildGroupsAndRender('모둠을 새로 짰어요.');
-    });
+    $('rpGroupBtn').addEventListener('click', onBuildGroups);
+    $('rpGroupBtnTop').addEventListener('click', onBuildGroups);
     $('rpGroupCopyBtn').addEventListener('click', copyGroups);
     $('rpGroupPrintBtn').addEventListener('click', function () { printView('group'); });
     $('rpGroupPresentBtn').addEventListener('click', function () { setPresent('group'); });
@@ -1099,6 +1123,12 @@
 
     /* 전체화면·키보드 */
     document.addEventListener('fullscreenchange', function () {
+      if (document.fullscreenElement && state.present) {
+        var st = $(STAGE_IDS[state.present]);
+        if (st) st.scrollTop = 0;
+        window.scrollTo(0, 0);
+        return;
+      }
       if (!document.fullscreenElement && state.present) setPresent(null, true);
     });
     document.addEventListener('keydown', function (ev) {

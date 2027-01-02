@@ -269,7 +269,7 @@
 .rp-hist-time { flex: 0 0 auto; color: var(--fg-faint); font-size: 0.78rem; font-variant-numeric: tabular-nums; }
 
 /* ---------- 순서 정하기 ---------- */
-.rp-order-tools { display: flex; justify-content: flex-end; }
+.rp-order-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px; }
 .rp-title-field {
   display: inline-flex;
   align-items: center;
@@ -285,7 +285,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   gap: 8px;
   text-align: left;
 }
@@ -436,23 +436,23 @@
 }
 
 /* ---------- 크게 보기 (교실 TV·전자칠판) ---------- */
-body.rp-present { overflow: hidden; }
-.rp-stage.is-present {
+html.rp-present, html.rp-present body { overflow: hidden; }
+html.rp-present .rp-stage.is-present {
   position: fixed;
   inset: 0;
   z-index: 80;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(10px, 2vh, 22px);
+  gap: clamp(8px, 1.4vh, 18px);
   margin: 0;
-  padding: clamp(46px, 6vh, 64px) clamp(14px, 3vw, 44px) clamp(14px, 3vh, 28px);
+  padding: clamp(44px, 5.5vh, 60px) clamp(14px, 3vw, 44px) clamp(10px, 2vh, 22px);
   border-radius: 0;
   background: var(--card);
   box-shadow: none;
   overflow: auto;
 }
-.rp-stage.is-present .rp-present-bar {
+html.rp-present .rp-stage.is-present .rp-present-bar {
   display: flex;
   position: absolute;
   top: clamp(10px, 1.8vw, 20px);
@@ -463,60 +463,60 @@ body.rp-present { overflow: hidden; }
   gap: 10px;
 }
 .rp-pb-title { color: var(--fg-faint); font-size: 0.84rem; font-weight: 700; }
-.rp-stage.is-present .rp-stage-main { min-height: 0; flex: 1 1 auto; padding: 0; }
-.rp-stage.is-present .rp-stage-kicker { font-size: clamp(0.95rem, 1.5vw, 1.3rem); }
-.rp-stage.is-present .rp-big { font-size: clamp(3rem, 13vw, 11rem); }
-.rp-stage.is-present .rp-big.is-multi { font-size: 1rem; gap: clamp(8px, 1.4vw, 22px); }
-.rp-stage.is-present .rp-pick-item {
+html.rp-present .rp-stage.is-present .rp-stage-main { min-height: 0; flex: 1 1 auto; padding: 0; }
+html.rp-present .rp-stage.is-present .rp-stage-kicker { font-size: clamp(0.95rem, 1.5vw, 1.3rem); }
+html.rp-present .rp-stage.is-present .rp-big { font-size: clamp(3rem, 13vw, 11rem); }
+html.rp-present .rp-stage.is-present .rp-big.is-multi { font-size: 1rem; gap: clamp(8px, 1.4vw, 22px); }
+html.rp-present .rp-stage.is-present .rp-pick-item {
   font-size: clamp(2rem, 6vw, 5.4rem);
   padding: clamp(6px, 1vw, 16px) clamp(14px, 2.2vw, 34px) clamp(8px, 1.2vw, 20px);
   border-radius: var(--r-2xl);
 }
-.rp-stage.is-present .rp-stage-sub { font-size: clamp(0.9rem, 1.3vw, 1.15rem); }
-.rp-stage.is-present .rp-stage-actions .btn {
+html.rp-present .rp-stage.is-present .rp-stage-sub { font-size: clamp(0.9rem, 1.3vw, 1.15rem); }
+html.rp-present .rp-stage.is-present .rp-stage-actions .btn {
   min-height: clamp(48px, 6vh, 64px);
   padding: 0 clamp(16px, 2vw, 28px);
   border-radius: var(--r-lg);
   font-size: clamp(0.95rem, 1.3vw, 1.2rem);
 }
-.rp-stage.is-present .rp-draw-btn { min-width: clamp(150px, 16vw, 240px); font-size: clamp(1.05rem, 1.6vw, 1.5rem); font-weight: 800; }
-.rp-stage.is-present .rp-stage-actions .seg-btn { min-height: clamp(42px, 5vh, 56px); padding: 0 clamp(10px, 1.2vw, 18px); font-size: clamp(0.86rem, 1.1vw, 1.05rem); }
-.rp-stage.is-present .rp-order-tools,
-.rp-stage.is-present .rp-group-tip { display: none; }
-.rp-stage.is-present .rp-order {
+html.rp-present .rp-stage.is-present .rp-draw-btn { min-width: clamp(150px, 16vw, 240px); font-size: clamp(1.05rem, 1.6vw, 1.5rem); font-weight: 800; }
+html.rp-present .rp-stage.is-present .rp-stage-actions .seg-btn { min-height: clamp(42px, 5vh, 56px); padding: 0 clamp(10px, 1.2vw, 18px); font-size: clamp(0.86rem, 1.1vw, 1.05rem); }
+html.rp-present .rp-stage.is-present .rp-order-tools,
+html.rp-present .rp-stage.is-present .rp-group-tip { display: none; }
+html.rp-present .rp-stage.is-present .rp-order {
   grid-template-columns: repeat(auto-fill, minmax(clamp(170px, 18vw, 280px), 1fr));
   gap: clamp(8px, 1vw, 14px);
 }
-.rp-stage.is-present .rp-o-item { padding: clamp(8px, 1vw, 14px) clamp(10px, 1.2vw, 18px); border-radius: var(--r-lg); }
-.rp-stage.is-present .rp-o-num {
+html.rp-present .rp-stage.is-present .rp-o-item { padding: clamp(8px, 1vw, 14px) clamp(10px, 1.2vw, 18px); border-radius: var(--r-lg); }
+html.rp-present .rp-stage.is-present .rp-o-num {
   min-width: clamp(34px, 3vw, 52px);
   height: clamp(34px, 3vw, 52px);
   border-radius: 12px;
   font-size: clamp(0.9rem, 1.5vw, 1.5rem);
 }
-.rp-stage.is-present .rp-o-name { font-size: clamp(1.2rem, 2.4vw, 2.4rem); }
-.rp-stage.is-present .rp-order.is-compact .rp-o-name { font-size: clamp(1.05rem, 1.9vw, 1.9rem); }
-.rp-stage.is-present .rp-groups {
+html.rp-present .rp-stage.is-present .rp-o-name { font-size: clamp(1.2rem, 2.4vw, 2.4rem); }
+html.rp-present .rp-stage.is-present .rp-order.is-compact .rp-o-name { font-size: clamp(1.05rem, 1.9vw, 1.9rem); }
+html.rp-present .rp-stage.is-present .rp-groups {
   grid-template-columns: repeat(auto-fill, minmax(clamp(220px, 24vw, 340px), 1fr));
-  gap: clamp(10px, 1.4vw, 18px);
+  gap: clamp(8px, 1vw, 14px);
 }
-.rp-stage.is-present .rp-group { padding: clamp(12px, 1.4vw, 20px); border-radius: var(--r-xl); }
-.rp-stage.is-present .rp-g-name { font-size: clamp(1.1rem, 1.8vw, 1.8rem); gap: 8px; }
-.rp-stage.is-present .rp-g-badge {
+html.rp-present .rp-stage.is-present .rp-group { padding: clamp(10px, 1.2vw, 16px); border-radius: var(--r-xl); }
+html.rp-present .rp-stage.is-present .rp-g-name { font-size: clamp(1.1rem, 1.8vw, 1.8rem); gap: 8px; }
+html.rp-present .rp-stage.is-present .rp-g-badge {
   min-width: clamp(30px, 2.6vw, 44px);
   height: clamp(30px, 2.6vw, 44px);
   border-radius: 12px;
   font-size: clamp(0.9rem, 1.5vw, 1.5rem);
 }
-.rp-stage.is-present .rp-g-count { font-size: clamp(0.8rem, 1.2vw, 1.1rem); }
-.rp-stage.is-present .rp-g-members { gap: clamp(6px, 0.8vw, 10px); }
-.rp-stage.is-present .rp-member {
-  min-height: clamp(44px, 6vh, 68px);
+html.rp-present .rp-stage.is-present .rp-g-count { font-size: clamp(0.8rem, 1.2vw, 1.1rem); }
+html.rp-present .rp-stage.is-present .rp-g-members { gap: clamp(5px, 0.7vw, 9px); }
+html.rp-present .rp-stage.is-present .rp-member {
+  min-height: clamp(42px, 5vh, 64px);
   padding: clamp(8px, 1vw, 14px) clamp(10px, 1.2vw, 18px);
   border-radius: var(--r-md);
   font-size: clamp(1.1rem, 2vw, 2rem);
 }
-.rp-stage.is-present .rp-m-tag { font-size: clamp(0.74rem, 1vw, 1rem); padding: 2px 8px; }
+html.rp-present .rp-stage.is-present .rp-m-tag { font-size: clamp(0.74rem, 1vw, 1rem); padding: 2px 8px; }
 
 /* ---------- 안내 · FAQ ---------- */
 .rp-help {
@@ -653,7 +653,7 @@ body.rp-present { overflow: hidden; }
   .rp { margin: 0; }
   .rp-grid { display: block; }
   .rp-panel[hidden] { display: none !important; }
-  .rp-stage, .rp-stage.is-present, .rp-history {
+  .rp-stage, html.rp-present .rp-stage.is-present, .rp-history {
     position: static !important;
     inset: auto !important;
     z-index: auto !important;
