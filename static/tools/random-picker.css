@@ -463,6 +463,7 @@ html.rp-present .rp-stage.is-present .rp-present-bar {
   justify-content: space-between;
   gap: 10px;
 }
+html.rp-present .rp-stage.is-present .rp-pick-main:hover { background: transparent; }
 .rp-pb-title { color: var(--fg-faint); font-size: 0.84rem; font-weight: 700; }
 html.rp-present .rp-stage.is-present .rp-stage-main { min-height: 0; flex: 1 1 auto; padding: 0; }
 html.rp-present .rp-stage.is-present .rp-stage-kicker { font-size: clamp(0.95rem, 1.5vw, 1.3rem); }
