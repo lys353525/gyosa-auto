@@ -425,6 +425,7 @@
 .rp-member.is-drag { opacity: 0.4; }
 .rp-member:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rp-m-name { min-width: 0; overflow-wrap: anywhere; }
+.rp-m-tags { display: inline-flex; flex: 0 0 auto; gap: 3px; }
 .rp-m-tag {
   flex: 0 0 auto;
   padding: 1px 6px;
@@ -516,6 +517,7 @@ html.rp-present .rp-stage.is-present .rp-member {
   border-radius: var(--r-md);
   font-size: clamp(1.1rem, 2vw, 2rem);
 }
+html.rp-present .rp-stage.is-present .rp-m-tags { gap: clamp(4px, 0.5vw, 8px); }
 html.rp-present .rp-stage.is-present .rp-m-tag { font-size: clamp(0.74rem, 1vw, 1rem); padding: 2px 8px; }
 
 /* ---------- 안내 · FAQ ---------- */
@@ -745,5 +747,6 @@ html.rp-present .rp-stage.is-present .rp-m-tag { font-size: clamp(0.74rem, 1vw, 
     transform: none !important;
   }
   .rp-member:last-child { border-bottom: 0 !important; }
+  .rp-m-tags { gap: 2px !important; }
   .rp-m-tag { padding: 0 1.5mm !important; border: 0.5pt solid #b9c9bf !important; border-radius: 1mm !important; background: #ffffff !important; color: #5c6661 !important; font-size: 8pt !important; }
 }

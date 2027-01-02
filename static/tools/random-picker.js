@@ -474,8 +474,14 @@
         if (isSel) b.classList.add('is-sel');
         b.setAttribute('aria-pressed', isSel ? 'true' : 'false');
         b.appendChild(el('span', 'rp-m-name', it.name));
-        var tag = it.gender ? (it.gender === 'M' ? '남' : '여') : (it.role || '');
-        if (tag) b.appendChild(el('span', 'rp-m-tag', tag));
+        var tags = [];
+        if (it.gender) tags.push(it.gender === 'M' ? '남' : '여');
+        if (it.role) tags.push(it.role);
+        if (tags.length) {
+          var tagWrap = el('span', 'rp-m-tags');
+          tags.forEach(function (t) { tagWrap.appendChild(el('span', 'rp-m-tag', t)); });
+          b.appendChild(tagWrap);
+        }
         members.appendChild(b);
       });
       box.appendChild(members);
