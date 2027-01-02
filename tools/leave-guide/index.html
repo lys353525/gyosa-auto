@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교사·학생 경조사 휴가 계산기 — 토·일·공휴일 빼고 일수 계산·나이스 상신 가이드 (무설치) | 교사 자동화 연구소</title>
+<meta name="description" content="경조사 종류와 날짜를 고르면 토요일·일요일·법정공휴일(2026~2027년 대체공휴일 포함)을 빼고 실제 휴가 기간과 일수를 계산해 주는 교사·학생 복무 가이드입니다. 교사 경조사 특별휴가(별표 2)와 나이스 상신 경로·사유 문구·증빙 체크리스트, 학생 출석인정 결석(재량휴업일 반영)과 담임 출결 처리·학부모 안내 문구, 육아시간·모성보호시간·임신검진휴가·배우자 임신검진 동행휴가·육아휴직 2026년 기준을 한 화면에 정리했습니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고 입력한 날짜는 서버로 보내지 않습니다.">
+<meta name="author" content="교사 자동화 연구소">
+<link rel="canonical" href="https://gyosalab.kr/tools/leave-guide/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="7C0MgbH_cVhMlOo1iZmqfOOvE4cN2hqTyoHaV2kJU3c">
+<meta name="naver-site-verification" content="0ae27d883dcc2f8f797599c77f827257716bbdc8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="교사 자동화 연구소">
+<meta property="og:title" content="교사·학생 경조사 휴가 계산기 — 토·일·공휴일 빼고 일수 계산·나이스 상신 가이드 (무설치) | 교사 자동화 연구소">
+<meta property="og:description" content="경조사 종류와 날짜를 고르면 토요일·일요일·법정공휴일(2026~2027년 대체공휴일 포함)을 빼고 실제 휴가 기간과 일수를 계산해 주는 교사·학생 복무 가이드입니다. 교사 경조사 특별휴가(별표 2)와 나이스 상신 경로·사유 문구·증빙 체크리스트, 학생 출석인정 결석(재량휴업일 반영)과 담임 출결 처리·학부모 안내 문구, 육아시간·모성보호시간·임신검진휴가·배우자 임신검진 동행휴가·육아휴직 2026년 기준을 한 화면에 정리했습니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고 입력한 날짜는 서버로 보내지 않습니다.">
+<meta property="og:url" content="https://gyosalab.kr/tools/leave-guide/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="교사·학생 경조사 휴가 계산기 — 토·일·공휴일 빼고 일수 계산·나이스 상신 가이드 (무설치) | 교사 자동화 연구소">
+<meta name="twitter:description" content="경조사 종류와 날짜를 고르면 토요일·일요일·법정공휴일(2026~2027년 대체공휴일 포함)을 빼고 실제 휴가 기간과 일수를 계산해 주는 교사·학생 복무 가이드입니다. 교사 경조사 특별휴가(별표 2)와 나이스 상신 경로·사유 문구·증빙 체크리스트, 학생 출석인정 결석(재량휴업일 반영)과 담임 출결 처리·학부모 안내 문구, 육아시간·모성보호시간·임신검진휴가·배우자 임신검진 동행휴가·육아휴직 2026년 기준을 한 화면에 정리했습니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고 입력한 날짜는 서버로 보내지 않습니다.">
+<link rel="alternate" type="application/rss+xml" title="교사 자동화 연구소 RSS" href="/rss.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/static/tokens.css?v=a2a613a3">
+<link rel="stylesheet" href="/static/style.css?v=024486f6">
+<link rel="stylesheet" href="/static/tools/leave-guide.css?v=7837fa2d">
+<link rel="stylesheet" href="/static/tools/tool-ui.css?v=8bde7fc9">
+<script defer src="/static/tools/leave-core.js?v=850ad5a5"></script>
+<script defer src="/static/tools/leave-guide.js?v=2b84c460"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "교사·학생 복무·경조사 휴가 계산기", "url": "https://gyosalab.kr/tools/leave-guide/", "description": "경조사 종류와 날짜를 고르면 토요일·일요일·법정공휴일(2026~2027년 대체공휴일 포함)을 빼고 실제 휴가 기간과 일수를 계산해 주는 교사·학생 복무 가이드입니다. 교사 경조사 특별휴가(별표 2)와 나이스 상신 경로·사유 문구·증빙 체크리스트, 학생 출석인정 결석(재량휴업일 반영)과 담임 출결 처리·학부모 안내 문구, 육아시간·모성보호시간·임신검진휴가·배우자 임신검진 동행휴가·육아휴직 2026년 기준을 한 화면에 정리했습니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고 입력한 날짜는 서버로 보내지 않습니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "교사 자동화 연구소"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "경조사휴가에서 토요일·일요일·공휴일도 휴가 일수에 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "「국가공무원 복무규정」 제22조에 따라 휴가기간 중의 토요일·공휴일(일요일 포함)은 휴가 일수에 산입하지 않습니다. 금요일 조부모상(3일)이면 금·월·화로 3일을 쓰는 식입니다. 다만 같은 사유 특별휴가가 30일 이상 이어지면 토요일·공휴일을 산입합니다."}}, {"@type": "Question", "name": "사망 경조사휴가는 사망일 다음 날부터 사용할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 사망으로 인한 경조사휴가는 사유가 발생한 날(사망일 또는 장례일) 또는 사망일 다음 날부터 사용할 수 있습니다. 장례일로 바꾸면 이를 증빙하는 자료를 요구할 수 있습니다."}}, {"@type": "Question", "name": "원격지 가산은 어떻게 적용되나요?", "acceptedAnswer": {"@type": "Answer", "text": "가장 빠른 교통수단으로도 왕복 8시간 이상 소요되는 원격지이면 실제 왕복에 필요한 일수를 2일 범위에서 더할 수 있습니다. 입양은 원격지 가산 대상이 아니고, 본인 결혼은 결혼식장을 기준으로 합니다."}}, {"@type": "Question", "name": "학생 출석인정 결석에서 재량휴업일도 빼고 세나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 2026학년도 학교생활기록부 기재요령 [별표 8]은 경조사 일수에 재량휴업일과 공휴일 및 토요일을 산입하지 않도록 정하고 있습니다. 이 도구는 재량휴업일을 직접 추가해 빼고 계산합니다. 출석인정 결석은 결석일수 미산입·개근 영향 없음이며 출결 특기사항에 사유를 적지 않습니다."}}, {"@type": "Question", "name": "배우자 출산 경조사휴가는 며칠이고 나누어 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "2025.2.11. 개정으로 20일(한 번에 둘 이상 출산하면 25일)입니다. 출산예정일 30일 전부터 출산 후 120일(다태아 150일) 이내에 3회(다태아 5회)까지 나누어 사용할 수 있습니다."}}, {"@type": "Question", "name": "육아시간은 만 5세 이하·24개월이 맞나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 2024.7.2. 개정으로 만 8세 이하 또는 초등학교 2학년 이하 자녀를 두면 자녀 1명당 36개월 범위에서 1일 최대 2시간(유급)의 육아시간을 쓸 수 있습니다. 20일을 쓰면 1개월로 차감하고, 방학 같은 비근무일은 차감되지 않습니다."}}, {"@type": "Question", "name": "나이스에서 복무 신청은 어디로 들어가나요?", "acceptedAnswer": {"@type": "Answer", "text": "나이스 → 기본메뉴 → 복무 → 개인근무상황관리 → 신청에서 대분류 특별휴가·소분류 경조사휴가를 고르고 기간·사유를 입력합니다. 결재선은 학교 위임전결규정에 따라 다르며, 화면 이름은 나이스 개편에 따라 조금 달라질 수 있습니다."}}, {"@type": "Question", "name": "이 도구의 계산 결과를 그대로 휴가 승인에 써도 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "참고용 안내입니다. 시도교육청 지침과 단위학교 학업성적관리규정·내규, 학교 복무담당·인사담당의 안내가 우선합니다. 공휴일 데이터는 2026~2027년만 들어 있고 임시공휴일은 포함하지 않았습니다."}}]}</script>
+</head>
+<body class="page-tool page-wide">
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="/"><span class="brand-mark" aria-hidden="true">교</span>교사 자동화 연구소</a></p>
+    <p class="tagline">학교 반복 업무를 엑셀과 스크립트로 줄이는 기록</p>
+    <nav class="chips" aria-label="메뉴">
+      <a class="chip chip-tool" href="/tools/">무료 도구</a>
+      <a class="chip" href="/tools/seat-chart/">자리 배치기</a>
+<a class="chip" href="/category/exam/">수능·평가</a>
+<a class="chip" href="/category/print/">인쇄·발주</a>
+<a class="chip" href="/category/class/">학급 운영</a>
+<a class="chip" href="/category/tools/">엑셀·도구</a>
+<a class="chip" href="/category/news/">연구소 소식</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="tool-head">
+  <p class="kicker">무료 도구</p>
+  <h1>교사·학생 복무·경조사 휴가 계산기<br class="br-wide"> &amp; 나이스 상신 가이드</h1>
+  <p class="tool-lead"><strong>다운로드·설치·로그인 없이 주소 접속 즉시 사용.</strong> 경조사 종류와 날짜를 고르면 토요일·일요일·법정공휴일을 빼고 <strong>실제 사용 기간과 일수</strong>를 계산하고, <strong>나이스 상신 가이드·사유 문구·증빙 체크리스트</strong>까지 바로 보여 줍니다. 2026~2027년 공휴일·대체공휴일 내장.</p>
+</div>
+
+<p class="tool-notice privacy"><span class="lock-ico" aria-hidden="true">🔒</span> <strong>서버 전송 0</strong> — 주소 접속 즉시 사용, 설치·로그인·회원가입이 없습니다. 고른 날짜와 조건은 외부 서버로 전송되지 않고 이 브라우저 안에서만 계산됩니다. 저장하지도 않습니다.</p>
+<p class="tool-notice law"><strong>근거·기준일</strong> — 「국가공무원 복무규정」 제20조·제22조·[별표 2](2025.2.11. 개정) · 「교원휴가에 관한 예규」(교육부예규 제104호, 시행 2026.2.27.) · 「2026학년도 학교생활기록부 기재요령」 [별표 8](교육부훈령 제555호, 시행 2026.3.1.) · 「관공서의 공휴일에 관한 규정」(2026.4.30. 개정) 기준, 2026.12.31. 확인. <b>참고용 안내이며 시도교육청 지침·단위학교 학업성적관리규정·내규가 우선합니다.</b></p>
+
+<noscript>
+  <p class="tool-noscript">이 도구는 브라우저 안에서 바로 계산합니다. 자바스크립트를 켜면 사용할 수 있습니다.</p>
+</noscript>
+
+<div class="lg" id="lg">
+  <div class="lg-tabs no-print" role="tablist" aria-label="복무 가이드 종류">
+    <button type="button" class="lg-tab is-on" role="tab" id="tab-teacher" aria-controls="panel-teacher" aria-selected="true" data-tab="teacher"><span class="tab-num">1</span><span class="tab-text">교사 경조사 특별휴가<small>계산기 + 나이스 가이드</small></span></button>
+    <button type="button" class="lg-tab" role="tab" id="tab-student" aria-controls="panel-student" aria-selected="false" tabindex="-1" data-tab="student"><span class="tab-num">2</span><span class="tab-text">학생 출석인정 결석<small>재량휴업일까지 반영</small></span></button>
+    <button type="button" class="lg-tab" role="tab" id="tab-family" aria-controls="panel-family" aria-selected="false" tabindex="-1" data-tab="family"><span class="tab-num">3</span><span class="tab-text">육아·모성보호·임신·육아휴직<small>2026년 달라진 점</small></span></button>
+  </div>
+
+  <!-- ============================== 탭 1: 교사 ============================== -->
+  <section class="lg-panel" id="panel-teacher" role="tabpanel" aria-labelledby="tab-teacher">
+    <div class="lg-examples no-print">
+      <p class="ex-title">자주 헷갈리는 예시 <span>누르면 날짜·조건이 바로 채워집니다</span></p>
+      <div class="ex-chips" id="teacherExamples"></div>
+    </div>
+
+    <div class="lg-grid">
+      <div class="lg-form">
+        <section class="card">
+          <h2 class="card-title"><span class="num">1</span>경조사 종류</h2>
+          <label class="lg-field" for="teacherType">어떤 경조사인가요?
+            <select id="teacherType"></select>
+          </label>
+          <p class="hint" id="teacherTypeHint"></p>
+        </section>
+
+        <section class="card" id="teacherCondCard">
+          <h2 class="card-title"><span class="num">2</span>사유발생일과 조건</h2>
+          <label class="lg-field" for="teacherDate">사유발생일 <span class="lg-field-sub" id="teacherDateSub">(결혼식일 또는 혼인신고일)</span>
+            <input type="date" id="teacherDate" min="2026-01-01" max="2027-12-31" value="2026-12-18">
+          </label>
+          <p class="hint">공휴일 데이터는 2026~2027년만 들어 있습니다.</p>
+
+          <div class="field-row lg-cond" id="teacherDeathRow">
+            <span class="field-label">사망 휴가 시작</span>
+            <div class="seg" id="teacherDeathSeg" role="group" aria-label="사망 휴가 시작">
+              <button type="button" class="seg-btn is-on" data-death="same" aria-pressed="true">사망일 당일부터</button>
+              <button type="button" class="seg-btn" data-death="next" aria-pressed="false">사망일 다음 날부터</button>
+            </div>
+            <p class="hint">사망으로 인한 경조사휴가는 사유가 발생한 날(사망일 또는 장례일) 또는 사망일 다음 날부터 사용할 수 있습니다. 장례일로 바꾸면 증빙을 요구할 수 있습니다.</p>
+          </div>
+
+          <div class="field-row lg-cond" id="teacherRemoteRow">
+            <span class="field-label">원격지 가산 <span class="lg-field-sub">(가장 빠른 교통수단으로도 왕복 8시간 이상)</span></span>
+            <div class="seg" id="teacherRemoteSeg" role="group" aria-label="원격지 가산">
+              <button type="button" class="seg-btn is-on" data-remote="0" aria-pressed="true">해당 없음</button>
+              <button type="button" class="seg-btn" data-remote="1" aria-pressed="false">+1일</button>
+              <button type="button" class="seg-btn" data-remote="2" aria-pressed="false">+2일</button>
+            </div>
+            <p class="hint">입양은 원격지 가산 대상이 아닙니다. 본인 결혼은 결혼식장을 기준으로 합니다.</p>
+          </div>
+        </section>
+
+        <section class="card lg-extra-card">
+          <h2 class="card-title"><span class="num">!</span>경조사휴가가 아닌 장례 — 수업일 중 연가</h2>
+          <ul class="rule-list">
+            <li><b>본인·배우자 부모의 형제자매</b>(백부·숙부·고모·이모·외삼촌·외숙모 등) 장례식</li>
+            <li><b>본인·배우자 형제자매의 배우자</b>(매형·매제·형수·올케·제수·동서 등) 장례식</li>
+          </ul>
+          <p class="hint">「교원휴가에 관한 예규」 제5조제1항에 따라 <b>특별휴가가 아니라 수업일 중 연가</b>로 승인받는 사유입니다. 나이스에서는 <b>연가</b>로 신청하고 사유란에 해당 호(장례식)를 적습니다.</p>
+        </section>
+      </div>
+
+      <div class="lg-result">
+        <div class="result-card" id="teacherResultCard" aria-live="polite">
+          <p class="result-kicker">실제 휴가 기간 · 적용 일수</p>
+          <p class="result-big" id="teacherBig">계산 중…</p>
+          <p class="result-sub" id="teacherSub"></p>
+          <dl class="kv">
+            <div><dt>휴가 기간</dt><dd id="teacherPeriod"></dd></div>
+            <div><dt>적용 일수</dt><dd id="teacherDays"></dd></div>
+            <div><dt>제외한 날</dt><dd id="teacherExcluded"></dd></div>
+            <div><dt>사유발생일</dt><dd id="teacherOcc"></dd></div>
+          </dl>
+          <p class="cc-warn" id="teacherWarn" hidden></p>
+
+          <div class="lg-timeline-wrap" id="teacherTlWrap">
+            <p class="tl-title">날짜별 달력 스트립</p>
+            <ol class="lg-timeline" id="teacherTimeline"></ol>
+            <p class="tl-legend"><span class="lg-dot is-leave"></span>휴가 산입일 <span class="lg-dot is-event"></span>사유발생일 <span class="lg-dot is-off"></span>토·일·공휴일(제외)</p>
+          </div>
+
+          <label class="lg-field lg-reason-field" for="teacherReason">사유 문구 <span class="lg-field-sub">(관계·장소 등은 직접 고쳐 쓴 뒤 복사하세요)</span>
+            <textarea id="teacherReason" class="reason-box" rows="3"></textarea>
+          </label>
+          <div class="row-actions no-print">
+            <button type="button" class="btn small primary" id="teacherCopyReason">사유 문구 복사</button>
+            <button type="button" class="btn small" id="teacherCopyResult">결과 복사</button>
+            <button type="button" class="btn small ghost" id="teacherPrintBtn">인쇄</button>
+          </div>
+        </div>
+
+        <div class="result-card lg-info-card" id="teacherInfoCard" hidden aria-live="polite"></div>
+
+        <div class="result-card lg-guide" id="teacherGuideCard">
+          <h2 class="guide-title">나이스 상신 가이드</h2>
+          <ol class="guide-steps">
+            <li><span class="gs-label">메뉴 경로</span><div class="gs-body"><b>나이스 → 기본메뉴 → 복무 → 개인근무상황관리 → 신청</b></div></li>
+            <li><span class="gs-label">근무상황</span><div class="gs-body">대분류 <b>특별휴가</b> → 소분류 <b>경조사휴가</b></div></li>
+            <li><span class="gs-label">기간·일수</span><div class="gs-body"><span id="teacherGuidePeriod"></span><p class="hint" id="teacherGuidePeriodHint"></p></div></li>
+            <li><span class="gs-label">사유 문구</span><div class="gs-body"><code class="guide-reason" id="teacherGuideReason"></code> <button type="button" class="btn small no-print" data-copy="teacherGuideReason">복사</button></div></li>
+            <li><span class="gs-label">분할 사용</span><div class="gs-body" id="teacherGuideSplit"></div></li>
+            <li><span class="gs-label">필수 증빙</span><div class="gs-body"><ul class="check-list" id="teacherGuideEvidence"></ul></div></li>
+          </ol>
+          <div class="guide-caution">
+            <p><b>주말·공휴일이 낀 경우</b> — 기간을 쪼개지 말고 <b>시작일~종료일</b>로 한 번에 신청하세요. 나이스 화면의 총 일수는 토요일·공휴일을 빼고 표시될 수 있으니, 사유란에 <b>실제 산입 일수</b>를 함께 적어 두면 안전합니다.</p>
+            <p><b>결재선</b> — 학교 위임전결규정에 따라 결재자가 다릅니다. 승인요청 후 결재 완료까지 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 탭 2: 학생 ============================== -->
+  <section class="lg-panel" id="panel-student" role="tabpanel" aria-labelledby="tab-student" hidden>
+    <div class="lg-examples no-print">
+      <p class="ex-title">자주 헷갈리는 예시 <span>누르면 날짜·재량휴업일이 바로 채워집니다</span></p>
+      <div class="ex-chips" id="studentExamples"></div>
+    </div>
+
+    <div class="lg-grid">
+      <div class="lg-form">
+        <section class="card">
+          <h2 class="card-title"><span class="num">1</span>학생 경조사 종류</h2>
+          <label class="lg-field" for="studentType">어떤 경조사인가요?
+            <select id="studentType"></select>
+          </label>
+          <p class="hint" id="studentTypeHint"></p>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title"><span class="num">2</span>사유발생일</h2>
+          <label class="lg-field" for="studentDate">사유발생일 <span class="lg-field-sub" id="studentDateSub">(결혼식일)</span>
+            <input type="date" id="studentDate" min="2026-01-01" max="2027-12-31" value="2027-05-04">
+          </label>
+          <div class="field-row lg-cond" id="studentDeathRow">
+            <span class="field-label">사망 결석 시작</span>
+            <div class="seg" id="studentDeathSeg" role="group" aria-label="사망 결석 시작">
+              <button type="button" class="seg-btn is-on" data-death="same" aria-pressed="true">사망일 당일부터</button>
+              <button type="button" class="seg-btn" data-death="next" aria-pressed="false">사망일 다음 날부터</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title"><span class="num">3</span>재량휴업일 추가 <span class="lg-mini">(선택)</span></h2>
+          <p class="hint">우리 학교 학사일정의 재량휴업일을 넣으면 결석일수에서 빼고 셉니다. 학생 경조사는 <b>토요일·일요일·공휴일·재량휴업일</b> 모두 불산입입니다.</p>
+          <div class="recharge-add">
+            <label class="sr-only" for="studentExtraDate">재량휴업일 날짜</label>
+            <input type="date" id="studentExtraDate" min="2026-01-01" max="2027-12-31" value="2027-05-06">
+            <button type="button" class="btn small" id="studentExtraAdd">+ 재량휴업일 추가</button>
+            <button type="button" class="btn small ghost" id="studentExtraClear">모두 지우기</button>
+          </div>
+          <ul class="extra-chips" id="studentExtraChips" aria-live="polite"></ul>
+        </section>
+      </div>
+
+      <div class="lg-result">
+        <div class="result-card" id="studentResultCard" aria-live="polite">
+          <p class="result-kicker">출석인정 결석 기간 · 인정 일수</p>
+          <p class="result-big" id="studentBig">계산 중…</p>
+          <p class="result-sub" id="studentSub"></p>
+          <dl class="kv">
+            <div><dt>인정 기간</dt><dd id="studentPeriod"></dd></div>
+            <div><dt>출석인정 결석</dt><dd id="studentDays"></dd></div>
+            <div><dt>제외한 날</dt><dd id="studentExcluded"></dd></div>
+            <div><dt>사유발생일</dt><dd id="studentOcc"></dd></div>
+          </dl>
+          <p class="cc-warn" id="studentWarn" hidden></p>
+
+          <div class="lg-timeline-wrap">
+            <p class="tl-title">날짜별 달력 스트립</p>
+            <ol class="lg-timeline" id="studentTimeline"></ol>
+            <p class="tl-legend"><span class="lg-dot is-leave"></span>출석인정 결석 <span class="lg-dot is-event"></span>사유발생일 <span class="lg-dot is-off"></span>토·일·공휴일·재량휴업일(제외)</p>
+          </div>
+
+          <div class="row-actions no-print">
+            <button type="button" class="btn small primary" id="studentCopyLetter">학부모 안내 문구 복사</button>
+            <button type="button" class="btn small" id="studentCopyResult">결과 복사</button>
+            <button type="button" class="btn small ghost" id="studentPrintBtn">인쇄</button>
+          </div>
+        </div>
+
+        <div class="result-card lg-guide" id="studentGuideCard">
+          <h2 class="guide-title">나이스 담임 출결 처리 가이드</h2>
+          <ol class="guide-steps">
+            <li><span class="gs-label">처리 구분</span><div class="gs-body"><b>출석인정 결석</b> — 결석일수에 산입하지 않아 <b>개근에 영향 없음</b></div></li>
+            <li><span class="gs-label">메뉴 경로</span><div class="gs-body"><b>나이스 → 학급담임 → 학적 → 출결관리 → 일일출결관리(담임용)</b> → 해당 날짜에 종류 <b>결석</b>·구분 <b>출석인정</b>으로 마감</div></li>
+            <li><span class="gs-label">출결 특기사항</span><div class="gs-body"><b>사유 미기재 원칙</b> — 생기부 출결 특기사항에는 사유를 적지 않습니다. 나이스 일일출결의 사유(비고)란에는 ‘경조사로 인한 출석인정 결석’처럼 적을 수 있습니다(학교 지침 확인). 기간 중 등교한 날은 출석으로 처리됩니다.</div></li>
+            <li><span class="gs-label">제출 서류</span><div class="gs-body"><ul class="check-list" id="studentGuideDocs"></ul></div></li>
+            <li><span class="gs-label">학부모 안내</span><div class="gs-body"><textarea id="studentLetter" class="reason-box" rows="7" aria-label="학부모 안내 문구"></textarea>
+              <div class="row-actions no-print"><button type="button" class="btn small primary" id="studentCopyLetter2">안내 문구 복사</button></div>
+            </div></li>
+          </ol>
+          <div class="guide-caution">
+            <p><b>마감 전 확인</b> — 같은 날 ‘미인정·질병·기타’로 결과 처리된 교시가 있으면 출석인정으로 마감할 수 없습니다. 출석인정 결석은 교시별 출결에 ‘/’를 표시하지 않습니다.</p>
+            <p><b>서류 기한</b> — 결석신고서·증빙 제출 기한은 학교 지침을 따릅니다(대개 결석일로부터 5일 이내). 나이스 학부모서비스 → 자녀 지원 → 결석신고서로 받을 수 있습니다.</p>
+            <p><b>기준</b> — 2026학년도 학교생활기록부 기재요령 [별표 8]. 학교 학업성적관리규정·교육청 지침이 우선합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 탭 3: 육아·모성보호 ============================== -->
+  <section class="lg-panel" id="panel-family" role="tabpanel" aria-labelledby="tab-family" hidden>
+    <p class="cc-tip">2026년 기준입니다. <b>구 규정(만 5세 이하·24개월·배우자 출산 10일 등)과 달라진 점</b>을 먼저 확인하고, 아래 상황별 카드에서 나이스 경로와 사유 문구를 복사하세요.</p>
+
+    <section class="card lg-changes" aria-labelledby="hChanges">
+      <h2 class="card-title" id="hChanges"><span class="num">✓</span>2026년에 달라진 점 한눈에</h2>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead><tr><th>제도</th><th>예전</th><th>지금 (2026)</th></tr></thead>
+          <tbody id="changesBody"></tbody>
+        </table>
+      </div>
+      <p class="hint">근거: 「국가공무원 복무규정」 제20조(2024.7.2.·2025.2.11.·2025.7.22.·2026.6.23. 개정), 「교육공무원법」 제44조·제45조. 시행일과 적용례는 학교 인사담당에게 확인하세요.</p>
+    </section>
+
+    <nav class="fam-nav no-print" aria-label="상황별 카드 바로가기">
+      <a class="fam-chip" href="#fam-care-time">육아시간</a>
+      <a class="fam-chip" href="#fam-maternity">모성보호시간</a>
+      <a class="fam-chip" href="#fam-checkup">임신검진휴가</a>
+      <a class="fam-chip" href="#fam-spouse-checkup">배우자 임신검진 동행</a>
+      <a class="fam-chip" href="#fam-parental-leave">육아휴직</a>
+      <a class="fam-chip" href="#fam-childbirth">출산휴가</a>
+      <a class="fam-chip" href="#fam-family-care">가족돌봄휴가</a>
+    </nav>
+
+    <article class="fam-card" id="fam-care-time">
+      <header class="fam-head">
+        <h3>육아시간</h3>
+        <span class="fam-badge">1일 최대 2시간 · 유급</span>
+        <span class="fam-badge soft">2024.7.2. 확대</span>
+      </header>
+      <ul class="fam-list">
+        <li><b>대상</b> — 만 8세 이하 또는 초등학교 2학년 이하 자녀. 두 요건 중 <b>하나만</b> 맞으면 됩니다(만 9세가 되는 날 전날까지 / 초등학교 3학년이 되는 날(3월 1일) 전날까지).</li>
+        <li><b>기간</b> — 자녀 1명당 <b>36개월</b> 범위(종전 만 5세 이하·24개월). 자녀가 여러 명이면 자녀별로 각각 36개월이지만 <b>같은 날 중복 사용은 불가</b>(하루 최대 2시간).</li>
+        <li><b>시간</b> — 1일 최대 2시간, 유급. <b>남·여 교원 모두</b> 사용할 수 있습니다. 육아시간을 쓴 날에도 하루 근무시간이 <b>4시간 이상</b> 남아야 합니다(4시간 미만이면 연가 처리).</li>
+        <li><b>차감</b> — 연속 사용은 월 단위(최초 사용일~다음 달 같은 날 전일), 띄엄띄엄 쓰면 <b>20일 = 1개월</b>로 차감. 방학처럼 출근하지 않는 날은 사용·차감 대상이 아닙니다.</li>
+        <li><b>제한</b> — 육아시간 사용일에는 <b>시간외근무 명령 불가</b>. 모성보호시간과 <b>같은 날 중복 불가</b>. 유연근무제는 총 근무시간에서 육아시간을 뺀 나머지가 4시간 이상이어야 합니다.</li>
+      </ul>
+      <div class="fam-nais">
+        <p class="fam-sub">나이스 절차 3단계</p>
+        <ol class="nais-steps">
+          <li><b>자녀 등록</b> — <code>인사 → 인사기록 → 개인정보변경신청 → 가족 → 자녀등록</code> (주민등록등본·가족관계증명서 첨부)</li>
+          <li><b>첫 사용 시 내부기안</b> — 학교 결재를 한 번 받아 둡니다.</li>
+          <li><b>신청</b> — <code>복무 → 개인근무상황관리 → 신청 → 특별휴가 → 육아시간</code> (자녀 선택 + 사유란 입력)</li>
+        </ol>
+        <div class="copy-row"><code class="guide-reason" id="famReason1">육아시간 사용(자녀: ○○○, 초등 1학년, 2027.3.2.~2027.7.16. 평일 16:00~18:00, 1일 2시간)</code><button type="button" class="btn small no-print" data-copy="famReason1">복사</button></div>
+      </div>
+      <p class="fam-basis">근거: 「국가공무원 복무규정」 제20조제5항 · 「국가공무원 복무·징계 관련 예규」 제8장 4.라.(6) · 「교원휴가에 관한 예규」 제8조②(교육감 자체기준 가능) — <b>시도교육청·학교 지침을 함께 확인하세요.</b></p>
+    </article>
+
+    <article class="fam-card" id="fam-maternity">
+      <header class="fam-head">
+        <h3>모성보호시간</h3>
+        <span class="fam-badge">1일 2시간 · 유급</span>
+        <span class="fam-badge soft">12주 이내·32주 이후 승인 의무</span>
+      </header>
+      <ul class="fam-list">
+        <li><b>대상</b> — 임신 중인 여성 교원.</li>
+        <li><b>시간</b> — 1일 2시간 범위에서 휴식·병원 진료 등. 임신 주수와 관계없이 신청할 수 있고, <b>임신 12주 이내 또는 32주 이후</b> 신청하면 <b>승인 의무</b>입니다(13~31주도 신청 가능).</li>
+        <li><b>제한</b> — 사용한 날 최소 <b>4시간 이상 근무</b>. 육아시간과 같은 날 중복 불가. 사용일에는 시간외근무 명령 불가. 시간선택제 교원은 4시간 초과 근무일 2시간, 4시간 이하 근무일 1시간.</li>
+      </ul>
+      <div class="fam-nais">
+        <p class="fam-sub">나이스</p>
+        <p><code>복무 → 개인근무상황관리 → 신청 → 특별휴가 → 모성보호시간</code></p>
+        <div class="copy-row"><code class="guide-reason" id="famReason2">모성보호시간 사용(임신 10주, 1일 2시간)</code><button type="button" class="btn small no-print" data-copy="famReason2">복사</button></div>
+      </div>
+      <p class="fam-basis">근거: 「국가공무원 복무규정」 제20조제4항 · 「국가공무원 복무·징계 관련 예규」 제8장 4.라.(5)</p>
+    </article>
+
+    <article class="fam-card" id="fam-checkup">
+      <header class="fam-head">
+        <h3>임신검진휴가</h3>
+        <span class="fam-badge">10일 범위 · 유급</span>
+      </header>
+      <ul class="fam-list">
+        <li><b>대상</b> — 임신 중인 여성 교원. 임신기간 중 검진을 위해 <b>10일 범위</b>에서 사용합니다.</li>
+        <li><b>단위</b> — 하루 또는 반일 단위로 사용할 수 있습니다.</li>
+        <li><b>증빙</b> — 진료확인서·산모수첩 등 검진 사실을 확인할 수 있는 자료.</li>
+      </ul>
+      <div class="fam-nais">
+        <p class="fam-sub">나이스</p>
+        <p><code>복무 → 개인근무상황관리 → 신청 → 특별휴가 → 임신검진휴가</code></p>
+        <div class="copy-row"><code class="guide-reason" id="famReason3">임신검진휴가 사용(임신 24주, 2027.3.10. 1일)</code><button type="button" class="btn small no-print" data-copy="famReason3">복사</button></div>
+      </div>
+      <p class="fam-basis">근거: 「국가공무원 복무규정」 제20조제16항</p>
+    </article>
+
+    <article class="fam-card" id="fam-spouse-checkup">
+      <header class="fam-head">
+        <h3>배우자 임신검진 동행휴가</h3>
+        <span class="fam-badge">10일 범위 · 유급</span>
+        <span class="fam-badge soft">2025.7.22. 신설</span>
+      </header>
+      <ul class="fam-list">
+        <li><b>대상</b> — <b>남성 교원</b>. 배우자 임신기간 중 검진에 동행하기 위해 <b>10일 범위</b>에서 사용합니다.</li>
+        <li><b>단위</b> — 하루 또는 반일 단위.</li>
+        <li><b>증빙</b> — 최초 신청 시 <b>가족관계증명서 + 배우자 임신확인서</b>, 검진마다 배우자의 임신 검진 사실을 증빙하는 <b>진료내역서</b> 등.</li>
+      </ul>
+      <div class="fam-nais">
+        <p class="fam-sub">나이스</p>
+        <p><code>복무 → 개인근무상황관리 → 신청 → 특별휴가 → 임신검진 동행휴가</code> (메뉴에 없으면 <b>기타특별휴가</b>로 사유를 적고 복무담당에게 확인)</p>
+        <div class="copy-row"><code class="guide-reason" id="famReason4">배우자 임신검진 동행휴가(임신 24주, 2027.3.10. 1일)</code><button type="button" class="btn small no-print" data-copy="famReason4">복사</button></div>
+      </div>
+      <p class="fam-basis">근거: 「국가공무원 복무규정」 제20조제19항(2025.7.22. 신설)</p>
+    </article>
+
+    <article class="fam-card" id="fam-parental-leave">
+      <header class="fam-head">
+        <h3>육아휴직</h3>
+        <span class="fam-badge">자녀 1명당 3년</span>
+        <span class="fam-badge soft">남녀 교원 모두</span>
+      </header>
+      <ul class="fam-list">
+        <li><b>대상</b> — 만 8세 이하 또는 초등학교 2학년 이하 자녀 양육(여성 교원은 임신·출산도 해당).</li>
+        <li><b>기간</b> — 자녀 1명당 <b>3년 이내</b>, 분할 가능. 휴직기간은 근속기간에 포함되고 인사상 불리한 처우를 받지 않습니다.</li>
+      </ul>
+      <div class="fam-nais">
+        <p class="fam-sub">신청 전 체크리스트</p>
+        <ul class="check-list">
+          <li>담당 업무 인수인계, 대체 교원(기간제) 수급과 시작 시기 협의(학기 중 시작은 학교·교육청 일정에 따라 조정)</li>
+          <li>호봉 승급·경력 산정·수당(가족수당 등)·성과상여금·평정 반영 → <b>시도교육청 지침 확인</b></li>
+          <li>복직 시기·복직 후 수업 배정, 2년 이상 휴직 시 복직 연수 이수 여부</li>
+          <li>휴직 중 건강보험·연금 등 납부 방법은 교육청 안내 확인</li>
+        </ul>
+        <p class="fam-sub">나이스</p>
+        <p>학교 인사담당 안내에 따라 <code>복무 → 휴직관리</code>(또는 인사 메뉴)에서 휴직원을 상신합니다. 메뉴명과 결재선은 학교 권한에 따라 다릅니다.</p>
+        <div class="copy-row"><code class="guide-reason" id="famReason5">육아휴직(자녀: ○○○, 2027.3.2.~2028.2.29., 만 8세 이하 자녀 양육)</code><button type="button" class="btn small no-print" data-copy="famReason5">복사</button></div>
+      </div>
+      <p class="fam-basis">근거: 「교육공무원법」 제44조제1항제7호·제45조제1항제6호 · 제44조제4항</p>
+    </article>
+
+    <article class="fam-card" id="fam-childbirth">
+      <header class="fam-head">
+        <h3>출산휴가</h3>
+        <span class="fam-badge">90일 · 유급</span>
+        <span class="fam-badge soft">미숙아 100일 · 다태아 120일</span>
+      </header>
+      <ul class="fam-list">
+        <li>출산 전·후를 통산하여 <b>90일</b>(미숙아 100일, 한 번에 둘 이상의 자녀를 임신한 경우 120일).</li>
+        <li>출산 <b>후</b> 휴가가 <b>45일 이상</b>(다태아 60일 이상)이 되도록 사용해야 합니다.</li>
+        <li>유산·사산 경험, 40세 이상, 의료기관 진단서(유산·조산 위험) 사유가 있으면 출산 전 최장 44일(다태아 59일) 범위에서 나누어 쓸 수 있습니다.</li>
+      </ul>
+      <div class="fam-nais">
+        <p class="fam-sub">나이스</p>
+        <p><code>복무 → 개인근무상황관리 → 신청 → 특별휴가 → 출산휴가</code> · 증빙: 출생증명서 또는 진단서 등</p>
+        <div class="copy-row"><code class="guide-reason" id="famReason6">출산휴가(2027.3.2. 출산예정, 90일)</code><button type="button" class="btn small no-print" data-copy="famReason6">복사</button></div>
+      </div>
+      <p class="fam-basis">근거: 「국가공무원 복무규정」 제20조제2항</p>
+    </article>
+
+    <article class="fam-card" id="fam-family-care">
+      <header class="fam-head">
+        <h3>가족돌봄휴가</h3>
+        <span class="fam-badge">연 10일 범위</span>
+        <span class="fam-badge soft">무급 원칙 · 자녀 돌봄은 일부 유급</span>
+      </header>
+      <ul class="fam-list">
+        <li><b>사유</b> — ① 어린이집·유치원·학교의 휴업·휴원·휴교, 그 밖에 이에 준하는 사유로 자녀·손자녀 돌봄 ② 공식 행사 참여·교사와의 상담 ③ <b>학적 공백기</b>(어린이집·학교 졸업 후 상급학교 입학 전) ④ 미성년·장애 자녀·손자녀의 병원 진료(건강검진·예방접종 포함) 동행 ⑤ 질병·사고·노령 등으로 조부모·외조부모·부모(배우자 부모 포함)·배우자·자녀·손자녀 돌봄.</li>
+        <li><b>유급</b> — 원칙적으로 무급. 자녀 돌봄은 <b>자녀 수에 1을 더한 일수</b>까지 연간 유급(장애인 자녀 또는 한부모가족은 1일 더).</li>
+      </ul>
+      <div class="fam-nais">
+        <p class="fam-sub">나이스</p>
+        <p><code>복무 → 개인근무상황관리 → 신청 → 특별휴가 → 가족돌봄휴가</code></p>
+        <div class="copy-row"><code class="guide-reason" id="famReason7">가족돌봄휴가(자녀 어린이집 휴원, 2027.1.11. 1일)</code><button type="button" class="btn small no-print" data-copy="famReason7">복사</button></div>
+      </div>
+      <p class="fam-basis">근거: 「국가공무원 복무규정」 제20조제14항·제15항(2026.6.23. 개정으로 학적 공백기 사유 추가)</p>
+    </article>
+  </section>
+
+  <section class="lg-help no-print">
+    <h2>이렇게 동작합니다</h2>
+    <ul class="help-list">
+      <li><b>주소 접속 즉시 사용</b> — 다운로드·설치·로그인이 없고 입력값은 서버로 보내지 않습니다(서버 전송 0).</li>
+      <li><b>교사 경조사휴가</b> — 「국가공무원 복무규정」 제22조에 따라 휴가기간 중 토요일·공휴일(일요일 포함)을 <b>일수에 산입하지 않고</b> 사유발생일부터 연속으로 셉니다. 사망은 사망일 당일 또는 다음 날부터, 원격지(왕복 8시간 이상)는 입양을 뺀 경조사에 2일 범위 안에서 더합니다. 같은 사유 특별휴가가 30일 이상이면 토·공휴일을 산입하는 단서(제22조)도 반영했습니다.</li>
+      <li><b>학생 출석인정 결석</b> — 「2026학년도 학교생활기록부 기재요령」 [별표 8]에 따라 토요일·일요일·공휴일·재량휴업일을 산입하지 않습니다. 결석일수에 산입하지 않아 개근에 영향을 주지 않고, 출결 특기사항에는 사유를 적지 않습니다.</li>
+      <li><b>공휴일</b> — 2026년(22일)·2027년(24일) 법정공휴일과 대체공휴일을 내장했습니다. 임시공휴일은 포함하지 않았고, 2026~2027년 밖의 날짜는 토·일요일만 제외합니다.</li>
+    </ul>
+    <p class="help-foot">이 도구는 법령·행정규칙을 바탕으로 한 참고용 안내입니다. 실제 휴가 승인·출결 처리는 소속 시도교육청 지침, 단위학교 학업성적관리규정·내규, 학교 복무담당·인사담당의 안내를 따르세요. 기준일: 2026.12.31.</p>
+
+    <h3 class="faq-title" id="faqTitle">자주 묻는 질문</h3>
+    <div class="tool-faq">
+  <details class="faq-item"><summary>경조사휴가에서 토요일·일요일·공휴일도 휴가 일수에 들어가나요?</summary><p>「국가공무원 복무규정」 제22조에 따라 휴가기간 중의 토요일·공휴일(일요일 포함)은 휴가 일수에 산입하지 않습니다. 금요일 조부모상(3일)이면 금·월·화로 3일을 쓰는 식입니다. 다만 같은 사유 특별휴가가 30일 이상 이어지면 토요일·공휴일을 산입합니다.</p></details>
+  <details class="faq-item"><summary>사망 경조사휴가는 사망일 다음 날부터 사용할 수 있나요?</summary><p>네. 사망으로 인한 경조사휴가는 사유가 발생한 날(사망일 또는 장례일) 또는 사망일 다음 날부터 사용할 수 있습니다. 장례일로 바꾸면 이를 증빙하는 자료를 요구할 수 있습니다.</p></details>
+  <details class="faq-item"><summary>원격지 가산은 어떻게 적용되나요?</summary><p>가장 빠른 교통수단으로도 왕복 8시간 이상 소요되는 원격지이면 실제 왕복에 필요한 일수를 2일 범위에서 더할 수 있습니다. 입양은 원격지 가산 대상이 아니고, 본인 결혼은 결혼식장을 기준으로 합니다.</p></details>
+  <details class="faq-item"><summary>학생 출석인정 결석에서 재량휴업일도 빼고 세나요?</summary><p>네. 2026학년도 학교생활기록부 기재요령 [별표 8]은 경조사 일수에 재량휴업일과 공휴일 및 토요일을 산입하지 않도록 정하고 있습니다. 이 도구는 재량휴업일을 직접 추가해 빼고 계산합니다. 출석인정 결석은 결석일수 미산입·개근 영향 없음이며 출결 특기사항에 사유를 적지 않습니다.</p></details>
+  <details class="faq-item"><summary>배우자 출산 경조사휴가는 며칠이고 나누어 쓸 수 있나요?</summary><p>2025.2.11. 개정으로 20일(한 번에 둘 이상 출산하면 25일)입니다. 출산예정일 30일 전부터 출산 후 120일(다태아 150일) 이내에 3회(다태아 5회)까지 나누어 사용할 수 있습니다.</p></details>
+  <details class="faq-item"><summary>육아시간은 만 5세 이하·24개월이 맞나요?</summary><p>아니요. 2024.7.2. 개정으로 만 8세 이하 또는 초등학교 2학년 이하 자녀를 두면 자녀 1명당 36개월 범위에서 1일 최대 2시간(유급)의 육아시간을 쓸 수 있습니다. 20일을 쓰면 1개월로 차감하고, 방학 같은 비근무일은 차감되지 않습니다.</p></details>
+  <details class="faq-item"><summary>나이스에서 복무 신청은 어디로 들어가나요?</summary><p>나이스 → 기본메뉴 → 복무 → 개인근무상황관리 → 신청에서 대분류 특별휴가·소분류 경조사휴가를 고르고 기간·사유를 입력합니다. 결재선은 학교 위임전결규정에 따라 다르며, 화면 이름은 나이스 개편에 따라 조금 달라질 수 있습니다.</p></details>
+  <details class="faq-item"><summary>이 도구의 계산 결과를 그대로 휴가 승인에 써도 되나요?</summary><p>참고용 안내입니다. 시도교육청 지침과 단위학교 학업성적관리규정·내규, 학교 복무담당·인사담당의 안내가 우선합니다. 공휴일 데이터는 2026~2027년만 들어 있고 임시공휴일은 포함하지 않았습니다.</p></details>
+</div>
+
+    <p class="help-links">관련 도구: <a href="/tools/career-calculator/">교원 근무경력·정년·만기일 계산기</a> · <a href="/tools/neis-checker/">2026 생기부 자동 교정기</a> · <a href="/tools/seat-chart/">학급 자리 배치기</a> · <a href="/tools/certificate-printer/">나이스에 없는 상장·증서 만들기</a> · <a href="/tools/activity-report/">학생 활동보고서 양식 생성기</a><br>토·일·공휴일을 빼고 세는 예시와 근거 조항은 <a href="/posts/teacher-student-leave-guide/">「교사·학생 경조사 휴가 계산기」 소개 글</a>에 정리했습니다.</p>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" role="status" id="live"></p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="바닥글">
+      <a href="/tools/">무료 도구</a>
+      <a href="/tools/activity-report/">활동보고서</a>
+      <a href="/tools/neis-checker/">생기부 교정기</a>
+      <a href="/tools/seat-chart/">자리 배치기</a>
+      <a href="/tools/career-calculator/">경력·정년 계산기</a>
+      <a href="/tools/certificate-printer/">상장·증서 만들기</a>
+      <a href="/tools/leave-guide/">복무·경조사 가이드</a>
+      <a href="/tools/random-picker/">발표·모둠 뽑기</a>
+      <a href="/about/">소개</a>
+      <a href="/downloads/">자료실</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="foot-note">현직 교사가 익명으로 운영합니다. 학교명·실명·개별 학생 정보는 싣지 않습니다.</p>
+    <p class="foot-copy">© 2027 교사 자동화 연구소</p>
+  </div>
+</footer>
+</body>
+</html>

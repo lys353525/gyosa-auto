@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>발표·모둠 랜덤 뽑기 — 교실 발표자 뽑기·순서 정하기·모둠 편성 프로그램 (무설치, TV 크게 보기) | 교사 자동화 연구소</title>
+<meta name="description" content="교실 발표자 뽑기, 전체 순서 정하기, 모둠 편성 프로그램을 한 화면에서 쓰는 무설치 랜덤 뽑기 웹툴입니다. 주소만 열면 익명 번호 1번~30번으로 바로 뽑을 수 있고, 뽑힌 사람은 자동으로 빠지며 1~5명까지 한 번에 뽑습니다. 모둠 수(2~10모둠)나 모둠당 인원으로 인원을 고르게 나누고, 남/여·역할 태그가 있으면 균형 있게 배정합니다. 교실 TV·전자칠판에 띄우는 크게 보기(전체화면)와 순서·모둠 복사·텍스트 저장·A4 인쇄까지 지원하며, 입력한 이름은 서버로 전송하지 않고 브라우저 안에서만 처리합니다.">
+<meta name="author" content="교사 자동화 연구소">
+<link rel="canonical" href="https://gyosalab.kr/tools/random-picker/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="7C0MgbH_cVhMlOo1iZmqfOOvE4cN2hqTyoHaV2kJU3c">
+<meta name="naver-site-verification" content="0ae27d883dcc2f8f797599c77f827257716bbdc8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="교사 자동화 연구소">
+<meta property="og:title" content="발표·모둠 랜덤 뽑기 — 교실 발표자 뽑기·순서 정하기·모둠 편성 프로그램 (무설치, TV 크게 보기) | 교사 자동화 연구소">
+<meta property="og:description" content="교실 발표자 뽑기, 전체 순서 정하기, 모둠 편성 프로그램을 한 화면에서 쓰는 무설치 랜덤 뽑기 웹툴입니다. 주소만 열면 익명 번호 1번~30번으로 바로 뽑을 수 있고, 뽑힌 사람은 자동으로 빠지며 1~5명까지 한 번에 뽑습니다. 모둠 수(2~10모둠)나 모둠당 인원으로 인원을 고르게 나누고, 남/여·역할 태그가 있으면 균형 있게 배정합니다. 교실 TV·전자칠판에 띄우는 크게 보기(전체화면)와 순서·모둠 복사·텍스트 저장·A4 인쇄까지 지원하며, 입력한 이름은 서버로 전송하지 않고 브라우저 안에서만 처리합니다.">
+<meta property="og:url" content="https://gyosalab.kr/tools/random-picker/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="발표·모둠 랜덤 뽑기 — 교실 발표자 뽑기·순서 정하기·모둠 편성 프로그램 (무설치, TV 크게 보기) | 교사 자동화 연구소">
+<meta name="twitter:description" content="교실 발표자 뽑기, 전체 순서 정하기, 모둠 편성 프로그램을 한 화면에서 쓰는 무설치 랜덤 뽑기 웹툴입니다. 주소만 열면 익명 번호 1번~30번으로 바로 뽑을 수 있고, 뽑힌 사람은 자동으로 빠지며 1~5명까지 한 번에 뽑습니다. 모둠 수(2~10모둠)나 모둠당 인원으로 인원을 고르게 나누고, 남/여·역할 태그가 있으면 균형 있게 배정합니다. 교실 TV·전자칠판에 띄우는 크게 보기(전체화면)와 순서·모둠 복사·텍스트 저장·A4 인쇄까지 지원하며, 입력한 이름은 서버로 전송하지 않고 브라우저 안에서만 처리합니다.">
+<link rel="alternate" type="application/rss+xml" title="교사 자동화 연구소 RSS" href="/rss.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/static/tokens.css?v=a2a613a3">
+<link rel="stylesheet" href="/static/style.css?v=024486f6">
+<link rel="stylesheet" href="/static/tools/random-picker.css?v=16ed2ab4">
+<link rel="stylesheet" href="/static/tools/tool-ui.css?v=8bde7fc9">
+<script defer src="/static/tools/random-core.js?v=271f18f8"></script>
+<script defer src="/static/tools/random-picker.js?v=f527ea8a"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "발표·모둠 랜덤 뽑기", "url": "https://gyosalab.kr/tools/random-picker/", "description": "교실 발표자 뽑기, 전체 순서 정하기, 모둠 편성 프로그램을 한 화면에서 쓰는 무설치 랜덤 뽑기 웹툴입니다. 주소만 열면 익명 번호 1번~30번으로 바로 뽑을 수 있고, 뽑힌 사람은 자동으로 빠지며 1~5명까지 한 번에 뽑습니다. 모둠 수(2~10모둠)나 모둠당 인원으로 인원을 고르게 나누고, 남/여·역할 태그가 있으면 균형 있게 배정합니다. 교실 TV·전자칠판에 띄우는 크게 보기(전체화면)와 순서·모둠 복사·텍스트 저장·A4 인쇄까지 지원하며, 입력한 이름은 서버로 전송하지 않고 브라우저 안에서만 처리합니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "교사 자동화 연구소"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "홈", "item": "https://gyosalab.kr/"}, {"@type": "ListItem", "position": 2, "name": "무료 도구", "item": "https://gyosalab.kr/tools/"}, {"@type": "ListItem", "position": 3, "name": "발표·모둠 랜덤 뽑기", "item": "https://gyosalab.kr/tools/random-picker/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "발표자 뽑기에서 같은 사람이 계속 걸리지 않게 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. '이미 뽑힌 사람은 빼기'가 기본으로 켜져 있어 뽑힌 사람은 다음 뽑기 대상에서 자동으로 빠집니다. [되돌리기]로 마지막 뽑기를 취소하거나 [기록 초기화]로 전원을 다시 넣을 수 있고, 체크를 끄면 이미 뽑힌 사람도 다시 뽑힐 수 있습니다."}}, {"@type": "Question", "name": "교실 TV나 전자칠판에 크게 띄워서 보여 줄 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. [크게 보기]를 누르면 브라우저 전체화면과 함께 초대형 글씨로 결과가 보여 맨 뒷자리에서도 읽을 수 있습니다. 화면을 누르거나 스페이스바로 뽑고, Esc로 빠져나옵니다. 전체화면이 막히는 환경에서도 화면 가득 보기로 동작합니다."}}, {"@type": "Question", "name": "모둠 편성은 인원이 고르게 나뉘나요? 모둠 수는 몇 개까지 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "모둠 수는 2~10모둠, 또는 모둠당 인원(2~20명) 기준으로 고를 수 있습니다. 30명을 4모둠으로 나누면 8·8·7·7처럼 모둠 간 인원 차이가 1명을 넘지 않게 균등하게 배정합니다."}}, {"@type": "Question", "name": "남녀나 역할을 골고루 나누려면 어떻게 입력하나요?", "acceptedAnswer": {"@type": "Answer", "text": "이름 뒤에 남 또는 여를 붙이면(예: 김민준 남) 성별 태그로 읽고, 이름:역할 형식(예: 박도윤:기록)으로 적으면 역할 태그가 됩니다. 모둠 편성에서 [남녀 균형]이나 [역할 균형]을 고르면 각 모둠에 태그가 고르게 퍼지도록 배정합니다. 태그가 없으면 단순 랜덤으로 편성합니다."}}, {"@type": "Question", "name": "학생 이름을 넣으면 개인정보가 서버로 전송되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 입력한 이름과 명단은 외부 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다(서버 전송 0). [브라우저에 저장]을 누를 때만 이 기기의 localStorage에 남고 다른 기기에서는 보이지 않으며, [저장 삭제]로 바로 지울 수 있습니다."}}, {"@type": "Question", "name": "설치나 회원가입, 로그인이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 주소만 열면 바로 쓸 수 있고 설치·로그인·회원가입이 없습니다. 처음에는 익명 번호 1번~30번이 채워져 있어 명단을 넣지 않고도 발표자 뽑기·순서 정하기·모둠 편성을 바로 써 볼 수 있습니다."}}, {"@type": "Question", "name": "뽑은 순서나 모둠 결과를 복사·인쇄해서 나눠 줄 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 순서 정하기는 전체 순서를 한 번에 복사하거나 텍스트 파일(.txt)로 저장하고 A4로 인쇄할 수 있습니다. 모둠 편성은 '1모둠: 이름, 이름…' 형식으로 복사하거나 모둠 카드 그대로 A4 한 장에 인쇄하고, 발표자 뽑기 기록도 복사·인쇄할 수 있습니다."}}, {"@type": "Question", "name": "모둠에서 학생끼리 자리를 바꾸거나 다른 모둠으로 옮길 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 학생을 한 번 누른 뒤 바꿀 학생을 누르면 두 학생이 자리를 맞바꿉니다(터치 화면 동작). 마우스로는 학생을 끌어 다른 학생에게 놓아 바꾸거나, 다른 모둠 칸에 끌어다 놓아 옮길 수 있습니다. 뽑기 결과는 무작위(중복 없는 무작위 표본)로 정해지므로 누를 때마다 달라집니다."}}]}</script>
+</head>
+<body class="page-tool page-wide">
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="/"><span class="brand-mark" aria-hidden="true">교</span>교사 자동화 연구소</a></p>
+    <p class="tagline">학교 반복 업무를 엑셀과 스크립트로 줄이는 기록</p>
+    <nav class="chips" aria-label="메뉴">
+      <a class="chip chip-tool" href="/tools/">무료 도구</a>
+      <a class="chip" href="/tools/seat-chart/">자리 배치기</a>
+<a class="chip" href="/category/exam/">수능·평가</a>
+<a class="chip" href="/category/print/">인쇄·발주</a>
+<a class="chip" href="/category/class/">학급 운영</a>
+<a class="chip" href="/category/tools/">엑셀·도구</a>
+<a class="chip" href="/category/news/">연구소 소식</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="tool-head">
+  <p class="kicker">무료 도구</p>
+  <h1>발표·모둠 랜덤 뽑기</h1>
+  <p class="tool-lead"><strong>주소만 열면 바로 씁니다.</strong> 다운로드·설치·로그인 없이 <strong>발표자 뽑기</strong>, <strong>전체 순서 정하기</strong>, <strong>모둠 자동 편성</strong>을 한 화면에서 해요. 뽑은 사람은 자동으로 빠지고, <strong>크게 보기</strong>로 교실 TV·전자칠판에 띄우면 맨 뒷자리까지 선명하게 보여요.</p>
+</div>
+
+<p class="tool-notice privacy"><span class="lock-ico" aria-hidden="true">🔒</span> <strong>서버 전송 0</strong> — 주소 접속 즉시 사용, 설치·로그인·회원가입이 없습니다. 입력한 이름은 브라우저에만 저장되며 서버로 전송되지 않아요. [브라우저에 저장]을 누를 때만 이 기기(localStorage)에 남습니다.</p>
+
+<noscript>
+  <p class="tool-noscript">이 도구는 브라우저 안에서 바로 동작합니다. 자바스크립트를 켜면 사용할 수 있습니다.</p>
+</noscript>
+
+<div class="rp" id="rp">
+  <div class="rp-tabs no-print" role="tablist" aria-label="뽑기 방식">
+    <button type="button" class="rp-tab is-on" role="tab" id="rp-tab-pick" aria-controls="rp-panel-pick" aria-selected="true" data-tab="pick"><span class="tab-num">1</span><span class="tab-text">발표자 뽑기<small>중복 없이 한 명씩·여러 명</small></span></button>
+    <button type="button" class="rp-tab" role="tab" id="rp-tab-order" aria-controls="rp-panel-order" aria-selected="false" tabindex="-1" data-tab="order"><span class="tab-num">2</span><span class="tab-text">순서 정하기<small>전체 순서를 무작위로</small></span></button>
+    <button type="button" class="rp-tab" role="tab" id="rp-tab-group" aria-controls="rp-panel-group" aria-selected="false" tabindex="-1" data-tab="group"><span class="tab-num">3</span><span class="tab-text">모둠 편성<small>2~10모둠 균등 배정</small></span></button>
+  </div>
+
+  <div class="rp-grid">
+    <aside class="rp-side no-print" aria-label="대상 명단">
+      <section class="card rp-roster">
+        <h2 class="card-title">대상 명단 <span class="count-badge" id="rpCount">30명</span></h2>
+
+        <div class="rp-range">
+          <label class="field-label" for="rpRangeN">번호 범위</label>
+          <div class="rp-range-row">
+            <span>1번 ~</span>
+            <input id="rpRangeN" type="number" min="1" max="200" step="1" value="30" inputmode="numeric" aria-label="마지막 번호">
+            <span>번</span>
+            <button type="button" class="btn small" id="rpRangeBtn">번호로 채우기</button>
+          </div>
+        </div>
+
+        <label class="field-label" for="rpNames">이름·모둠명 붙여넣기</label>
+        <textarea id="rpNames" rows="8" spellcheck="false" autocomplete="off" placeholder="1번&#10;2번&#10;3번"></textarea>
+        <p class="hint">한 줄에 한 명, 쉼표(,)로도 나눠요. 이름 뒤에 <code>남</code>·<code>여</code>를 붙이면 성별, <code>이름:역할</code>(예: <code>박도윤:기록</code>)을 붙이면 역할 태그로 읽어요.</p>
+        <p class="parsed" id="rpParsed" aria-live="polite"></p>
+
+        <div class="rp-exclude">
+          <p class="field-label">빼기 — 결석·제외 <span class="opt">누르면 제외</span></p>
+          <div class="rp-chips" id="rpChips" role="group" aria-label="제외할 대상"></div>
+        </div>
+
+        <div class="row-actions">
+          <button type="button" class="btn small" id="rpSaveBtn">브라우저에 저장</button>
+          <button type="button" class="btn small ghost" id="rpLoadBtn">불러오기</button>
+          <button type="button" class="btn small ghost" id="rpDeleteBtn">저장 삭제</button>
+        </div>
+        <p class="hint">저장은 이 브라우저(localStorage)에만 남고 서버로 보내지 않아요. 다른 기기에서는 보이지 않습니다.</p>
+      </section>
+    </aside>
+
+    <div class="rp-main">
+      <!-- ============================ ① 발표자 뽑기 ============================ -->
+      <section class="rp-panel" id="rp-panel-pick" role="tabpanel" aria-labelledby="rp-tab-pick">
+        <div class="card rp-stage" id="rpPickStage">
+          <div class="rp-present-bar no-print">
+            <span class="rp-pb-title">발표자 뽑기</span>
+            <button type="button" class="btn small" id="rpPickExit">나가기 (Esc)</button>
+          </div>
+          <div class="rp-print-head">
+            <h2 id="rpPickPrintTitle">발표자 뽑기 기록</h2>
+            <p id="rpPickPrintDate"></p>
+          </div>
+          <div class="rp-stage-main rp-pick-main" id="rpPickMain" title="눌러서 뽑기">
+            <p class="rp-stage-kicker" id="rpPickKicker">누가 발표할까요?</p>
+            <div class="rp-big" id="rpPickResult" aria-live="polite">준비됐어요</div>
+            <p class="rp-stage-sub" id="rpPickSub"></p>
+          </div>
+          <div class="rp-stage-actions no-print">
+            <button type="button" class="btn primary rp-draw-btn" id="rpDrawBtn">뽑기</button>
+            <div class="seg" id="rpCountSeg" role="group" aria-label="한 번에 뽑을 인원">
+              <button type="button" class="seg-btn is-on" data-count="1" aria-pressed="true">1명</button>
+              <button type="button" class="seg-btn" data-count="2" aria-pressed="false">2명</button>
+              <button type="button" class="seg-btn" data-count="3" aria-pressed="false">3명</button>
+              <button type="button" class="seg-btn" data-count="4" aria-pressed="false">4명</button>
+              <button type="button" class="seg-btn" data-count="5" aria-pressed="false">5명</button>
+            </div>
+            <button type="button" class="btn" id="rpSoundBtn" aria-pressed="false">소리 켜기</button>
+            <button type="button" class="btn" id="rpPickPresentBtn" aria-pressed="false">크게 보기</button>
+          </div>
+        </div>
+
+        <section class="card rp-history" aria-labelledby="rpHistTitle">
+          <div class="rp-hist-head">
+            <h2 class="card-title" id="rpHistTitle">뽑기 기록 <span class="count-badge" id="rpHistCount">0회</span></h2>
+            <label class="rp-check" for="rpNoRepeat"><input type="checkbox" id="rpNoRepeat" checked> 이미 뽑힌 사람은 빼기</label>
+          </div>
+          <p class="rp-empty" id="rpHistEmpty">아직 뽑은 사람이 없어요. [뽑기]를 누르면 여기에 기록이 쌓여요.</p>
+          <ol class="rp-hist-list" id="rpHistList"></ol>
+          <div class="row-actions no-print">
+            <button type="button" class="btn small" id="rpUndoBtn">되돌리기</button>
+            <button type="button" class="btn small ghost" id="rpResetBtn">기록 초기화</button>
+            <button type="button" class="btn small ghost" id="rpHistCopyBtn">기록 복사</button>
+            <button type="button" class="btn small ghost" id="rpPickPrintBtn">인쇄</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- ============================ ② 순서 정하기 ============================ -->
+      <section class="rp-panel" id="rp-panel-order" role="tabpanel" aria-labelledby="rp-tab-order" hidden>
+        <div class="card rp-stage" id="rpOrderStage">
+          <div class="rp-present-bar no-print">
+            <span class="rp-pb-title" id="rpOrderPbTitle">발표 순서</span>
+            <button type="button" class="btn small" id="rpOrderExit">나가기 (Esc)</button>
+          </div>
+          <div class="rp-order-tools no-print">
+            <button type="button" class="btn small primary" id="rpShuffleBtnTop">순서 다시 섞기</button>
+            <label class="rp-title-field" for="rpOrderTitle">순서 제목
+              <input type="text" id="rpOrderTitle" maxlength="30" value="발표 순서" autocomplete="off">
+            </label>
+          </div>
+          <div class="rp-print-head">
+            <h2 id="rpOrderPrintTitle">발표 순서</h2>
+            <p id="rpOrderPrintDate"></p>
+          </div>
+          <div class="rp-stage-main">
+            <p class="rp-stage-kicker" id="rpOrderKicker">전체 순서</p>
+            <ol class="rp-order" id="rpOrderList"></ol>
+            <p class="rp-empty" id="rpOrderEmpty" hidden>대상이 없어요. 명단을 확인해 주세요.</p>
+          </div>
+          <div class="rp-stage-actions no-print">
+            <button type="button" class="btn primary" id="rpShuffleBtn">순서 섞기</button>
+            <button type="button" class="btn" id="rpOrderPresentBtn" aria-pressed="false">크게 보기</button>
+            <button type="button" class="btn" id="rpOrderCopyBtn">복사</button>
+            <button type="button" class="btn" id="rpOrderTxtBtn">텍스트 저장</button>
+            <button type="button" class="btn ghost" id="rpOrderPrintBtn">인쇄</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================ ③ 모둠 편성 ============================ -->
+      <section class="rp-panel" id="rp-panel-group" role="tabpanel" aria-labelledby="rp-tab-group" hidden>
+        <div class="card rp-group-setup no-print">
+          <div class="rp-setup-row">
+            <span class="field-label">나누는 기준</span>
+            <div class="seg" id="rpGroupModeSeg" role="group" aria-label="나누는 기준">
+              <button type="button" class="seg-btn is-on" data-gmode="count" aria-pressed="true">모둠 수</button>
+              <button type="button" class="seg-btn" data-gmode="size" aria-pressed="false">모둠당 인원</button>
+            </div>
+            <label class="rp-inline" for="rpGroupValue"><span id="rpGroupValueLabel">모둠 수</span>
+              <input id="rpGroupValue" type="number" min="2" max="10" step="1" value="6" inputmode="numeric">
+              <span id="rpGroupValueUnit">모둠</span>
+            </label>
+            <button type="button" class="btn primary" id="rpGroupBtnTop">모둠 짜기</button>
+            <p class="rp-group-summary" id="rpGroupSummary" aria-live="polite"></p>
+          </div>
+          <div class="rp-setup-row">
+            <span class="field-label">분배 방식</span>
+            <div class="seg" id="rpBalanceSeg" role="group" aria-label="분배 방식">
+              <button type="button" class="seg-btn is-on" data-balance="random" aria-pressed="true">단순 랜덤</button>
+              <button type="button" class="seg-btn" data-balance="gender" aria-pressed="false">남녀 균형</button>
+              <button type="button" class="seg-btn" data-balance="role" aria-pressed="false">역할 균형</button>
+            </div>
+            <p class="hint" id="rpBalanceHint"></p>
+          </div>
+        </div>
+
+        <div class="card rp-stage rp-group-stage" id="rpGroupStage">
+          <div class="rp-present-bar no-print">
+            <span class="rp-pb-title">모둠 편성</span>
+            <button type="button" class="btn small" id="rpGroupExit">나가기 (Esc)</button>
+          </div>
+          <div class="rp-print-head">
+            <h2 id="rpGroupPrintTitle">모둠 편성표</h2>
+            <p id="rpGroupPrintDate"></p>
+          </div>
+          <p class="rp-group-tip no-print" id="rpGroupTip">학생을 누른 뒤 다른 학생을 누르면 자리를 바꿔요. 끌어다 놓아도 돼요.</p>
+          <div class="rp-groups" id="rpGroups" aria-live="polite"></div>
+          <p class="rp-empty" id="rpGroupsEmpty" hidden>대상이 없어요. 명단을 확인해 주세요.</p>
+          <div class="rp-stage-actions no-print">
+            <button type="button" class="btn primary" id="rpGroupBtn">모둠 짜기</button>
+            <button type="button" class="btn" id="rpGroupPresentBtn" aria-pressed="false">크게 보기</button>
+            <button type="button" class="btn" id="rpGroupCopyBtn">복사</button>
+            <button type="button" class="btn ghost" id="rpGroupPrintBtn">인쇄</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="rp-help no-print">
+    <h2>이렇게 동작합니다</h2>
+    <ul class="help-list">
+      <li><b>주소만 열면 바로</b> — 설치·로그인·회원가입이 없고, 이름과 명단은 서버로 보내지 않습니다. 처음에는 익명 번호 <b>1번~30번</b>으로 바로 뽑아 볼 수 있어요.</li>
+      <li><b>명단</b> — [번호로 채우기]로 1번~N번을 만들거나, 엑셀·나이스에서 복사한 이름을 붙여넣습니다. 결석·제외할 사람은 이름 칸을 눌러 빼요.</li>
+      <li><b>발표자 뽑기</b> — [뽑기]를 누르면 이름이 짧게 돌다가 멈춥니다. 뽑힌 사람은 다음 뽑기에서 자동으로 빠지고, 1~5명까지 한 번에 뽑을 수 있어요. 스페이스바로도 뽑고 멈출 수 있습니다.</li>
+      <li><b>순서 정하기</b> — 전체 대상을 무작위로 섞어 발표·줄서기·면담 순서를 정합니다. 복사·텍스트 저장·인쇄로 그대로 나눠 줄 수 있어요.</li>
+      <li><b>모둠 편성</b> — 모둠 수(2~10) 또는 모둠당 인원으로 <b>인원이 고르게</b> 나눕니다. 남/여 또는 역할 태그를 붙여 두면 [남녀 균형]·[역할 균형]으로 골고루 섞어요. 학생을 눌러 서로 바꾸거나 끌어다 옮길 수 있습니다.</li>
+      <li><b>크게 보기</b> — 교실 TV·전자칠판·프로젝터에 띄울 때 화면 가득 초대형 글씨로 보여 줍니다. <kbd>Esc</kbd>로 나옵니다.</li>
+      <li><b>소리</b> — 뽑기 틱·당첨 효과음은 [소리 켜기]를 누른 뒤에만 재생됩니다(기본 꺼짐).</li>
+    </ul>
+    <p class="help-foot">뽑기와 모둠 편성은 <b>누를 때마다 결과가 달라집니다.</b> 같은 사람이 연달아 걸리지 않도록 중복 제외를 기본으로 켜 두었지만, 최종 확인은 교사가 해 주세요.</p>
+
+    <h3 class="faq-title" id="faqTitle">자주 묻는 질문</h3>
+    <div class="tool-faq">
+  <details class="faq-item"><summary>발표자 뽑기에서 같은 사람이 계속 걸리지 않게 할 수 있나요?</summary><p>네. &#x27;이미 뽑힌 사람은 빼기&#x27;가 기본으로 켜져 있어 뽑힌 사람은 다음 뽑기 대상에서 자동으로 빠집니다. [되돌리기]로 마지막 뽑기를 취소하거나 [기록 초기화]로 전원을 다시 넣을 수 있고, 체크를 끄면 이미 뽑힌 사람도 다시 뽑힐 수 있습니다.</p></details>
+  <details class="faq-item"><summary>교실 TV나 전자칠판에 크게 띄워서 보여 줄 수 있나요?</summary><p>네. [크게 보기]를 누르면 브라우저 전체화면과 함께 초대형 글씨로 결과가 보여 맨 뒷자리에서도 읽을 수 있습니다. 화면을 누르거나 스페이스바로 뽑고, Esc로 빠져나옵니다. 전체화면이 막히는 환경에서도 화면 가득 보기로 동작합니다.</p></details>
+  <details class="faq-item"><summary>모둠 편성은 인원이 고르게 나뉘나요? 모둠 수는 몇 개까지 되나요?</summary><p>모둠 수는 2~10모둠, 또는 모둠당 인원(2~20명) 기준으로 고를 수 있습니다. 30명을 4모둠으로 나누면 8·8·7·7처럼 모둠 간 인원 차이가 1명을 넘지 않게 균등하게 배정합니다.</p></details>
+  <details class="faq-item"><summary>남녀나 역할을 골고루 나누려면 어떻게 입력하나요?</summary><p>이름 뒤에 남 또는 여를 붙이면(예: 김민준 남) 성별 태그로 읽고, 이름:역할 형식(예: 박도윤:기록)으로 적으면 역할 태그가 됩니다. 모둠 편성에서 [남녀 균형]이나 [역할 균형]을 고르면 각 모둠에 태그가 고르게 퍼지도록 배정합니다. 태그가 없으면 단순 랜덤으로 편성합니다.</p></details>
+  <details class="faq-item"><summary>학생 이름을 넣으면 개인정보가 서버로 전송되나요?</summary><p>아니요. 입력한 이름과 명단은 외부 서버로 전송되지 않고 이 브라우저 안에서만 처리됩니다(서버 전송 0). [브라우저에 저장]을 누를 때만 이 기기의 localStorage에 남고 다른 기기에서는 보이지 않으며, [저장 삭제]로 바로 지울 수 있습니다.</p></details>
+  <details class="faq-item"><summary>설치나 회원가입, 로그인이 필요한가요?</summary><p>아니요. 주소만 열면 바로 쓸 수 있고 설치·로그인·회원가입이 없습니다. 처음에는 익명 번호 1번~30번이 채워져 있어 명단을 넣지 않고도 발표자 뽑기·순서 정하기·모둠 편성을 바로 써 볼 수 있습니다.</p></details>
+  <details class="faq-item"><summary>뽑은 순서나 모둠 결과를 복사·인쇄해서 나눠 줄 수 있나요?</summary><p>네. 순서 정하기는 전체 순서를 한 번에 복사하거나 텍스트 파일(.txt)로 저장하고 A4로 인쇄할 수 있습니다. 모둠 편성은 &#x27;1모둠: 이름, 이름…&#x27; 형식으로 복사하거나 모둠 카드 그대로 A4 한 장에 인쇄하고, 발표자 뽑기 기록도 복사·인쇄할 수 있습니다.</p></details>
+  <details class="faq-item"><summary>모둠에서 학생끼리 자리를 바꾸거나 다른 모둠으로 옮길 수 있나요?</summary><p>네. 학생을 한 번 누른 뒤 바꿀 학생을 누르면 두 학생이 자리를 맞바꿉니다(터치 화면 동작). 마우스로는 학생을 끌어 다른 학생에게 놓아 바꾸거나, 다른 모둠 칸에 끌어다 놓아 옮길 수 있습니다. 뽑기 결과는 무작위(중복 없는 무작위 표본)로 정해지므로 누를 때마다 달라집니다.</p></details>
+</div>
+
+    <p class="help-links">관련 도구: <a href="/tools/seat-chart/">학급 자리 배치기</a> · <a href="/tools/certificate-printer/">나이스에 없는 상장·증서 만들기</a> · <a href="/tools/neis-checker/">2026 생기부 자동 교정기</a> · <a href="/tools/leave-guide/">교사·학생 복무·경조사 휴가 계산기</a> · <a href="/tools/career-calculator/">교원 근무경력·정년·만기일 계산기</a> · <a href="/tools/activity-report/">학생 활동보고서 양식 생성기</a></p>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" role="status" id="live"></p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="바닥글">
+      <a href="/tools/">무료 도구</a>
+      <a href="/tools/activity-report/">활동보고서</a>
+      <a href="/tools/neis-checker/">생기부 교정기</a>
+      <a href="/tools/seat-chart/">자리 배치기</a>
+      <a href="/tools/career-calculator/">경력·정년 계산기</a>
+      <a href="/tools/certificate-printer/">상장·증서 만들기</a>
+      <a href="/tools/leave-guide/">복무·경조사 가이드</a>
+      <a href="/tools/random-picker/">발표·모둠 뽑기</a>
+      <a href="/about/">소개</a>
+      <a href="/downloads/">자료실</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="foot-note">현직 교사가 익명으로 운영합니다. 학교명·실명·개별 학생 정보는 싣지 않습니다.</p>
+    <p class="foot-copy">© 2027 교사 자동화 연구소</p>
+  </div>
+</footer>
+</body>
+</html>

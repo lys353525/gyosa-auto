@@ -1,0 +1,429 @@
+/* ==========================================================================
+   교사 자동화 연구소 — 웹툴 공통 UI 기본기 (tool-ui.css)
+   로드 순서: tokens.css → style.css → 도구별 *.css → 이 파일
+   6개 웹툴의 머리말·안내 띠·카드·버튼·입력·탭·칩·숫자 정렬을 한 곳에서 통일한다.
+   값은 모두 tokens.css 변수를 쓴다. (DESIGN.md)
+   방향: 토스형 — 회색 캔버스 위 흰 카드(20px)·옅은 그림자, 둥근 버튼·입력.
+   ※ 도구별 레이아웃(그리드·미리보기·상장 종이·인쇄 규격)은 건드리지 않는다.
+      화면용 카드 장식(테두리·그림자)은 @media screen 안에서만 바꾼다 — 인쇄 규칙 보존.
+   ========================================================================== */
+
+/* ---------- 머리말 ---------- */
+body.page-tool .tool-head { margin: 4px 0 16px; }
+body.page-tool .tool-head .kicker {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+body.page-tool .tool-head h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.6rem, 2.6vw, 1.95rem);
+  line-height: var(--leading-tight);
+  font-weight: 800;
+  letter-spacing: var(--tracking-tighter);
+}
+body.page-tool .tool-lead {
+  margin: 0;
+  color: var(--fg-soft);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+body.page-tool .tool-lead strong,
+body.page-tool .tool-notice strong,
+body.page-tool .tool-notice b,
+body.page-tool .hero-note b { color: var(--fg); font-weight: 700; }
+body.page-tool .tool-noscript {
+  padding: 14px 15px;
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+  color: var(--fg-soft);
+}
+
+/* ---------- 안내 띠 ---------- */
+body.page-tool .tool-notice,
+body.page-tool .hero-note {
+  margin: 0 0 10px;
+  padding: 12px 15px;
+  border: 0;
+  border-left: 0;
+  border-radius: var(--r-lg);
+  background: var(--accent-soft);
+  color: var(--fg-soft);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+body.page-tool .hero-note,
+body.page-tool .tool-notice.law {
+  background: var(--card);
+  box-shadow: var(--shadow-card);
+}
+body.page-tool .tool-notice.privacy { margin-bottom: 10px; }
+body.page-tool .tool-notice.law { margin-bottom: 10px; }
+
+/* ---------- 도구 루트 간격 ---------- */
+body.page-tool .cc,
+body.page-tool .lg,
+body.page-tool .cp,
+body.page-tool .seat,
+body.page-tool .neis { margin-top: 16px; }
+body.page-tool .app { margin-top: 18px; }
+
+/* ---------- 카드 (흰 표면 · 20px · 옅은 그림자 · 카드 안 카드 금지) ---------- */
+body.page-tool .card,
+body.page-tool .step,
+body.page-tool .neis-setup,
+body.page-tool .summary,
+body.page-tool .preset-bar,
+body.page-tool .lg-examples,
+body.page-tool .result-card,
+body.page-tool .lg-guide,
+body.page-tool .chart-panel {
+  background: var(--card);
+  border-radius: var(--r-xl);
+  min-width: 0;
+}
+@media screen {
+  body.page-tool .card,
+  body.page-tool .step,
+  body.page-tool .neis-setup,
+  body.page-tool .summary,
+  body.page-tool .preset-bar,
+  body.page-tool .lg-examples,
+  body.page-tool .result-card,
+  body.page-tool .lg-guide,
+  body.page-tool .chart-panel {
+    border: 0;
+    box-shadow: var(--shadow-card);
+  }
+}
+body.page-tool .card,
+body.page-tool .step { padding: 18px 18px 18px; }
+body.page-tool .neis-setup,
+body.page-tool .summary { padding: 16px 16px 14px; }
+
+body.page-tool .card-title,
+body.page-tool .step h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 1.02rem;
+  line-height: 1.4;
+  font-weight: 800;
+  letter-spacing: var(--tracking-tight);
+}
+body.page-tool .step h2 { margin-bottom: 6px; }
+body.page-tool .num,
+body.page-tool .card-title .num,
+body.page-tool .step .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+body.page-tool .card-title .opt,
+body.page-tool .lock {
+  padding: 2px 8px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--bg);
+  color: var(--fg-faint);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+body.page-tool .hint {
+  margin: 0 0 8px;
+  color: var(--fg-faint);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+body.page-tool .hint b { color: var(--fg-soft); font-weight: 600; }
+body.page-tool .hint code {
+  padding: 1px 5px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg-soft);
+  font-size: 0.76rem;
+  font-family: var(--font-mono);
+}
+body.page-tool .field-row { margin-bottom: 10px; }
+body.page-tool .field-label { color: var(--fg-soft); font-size: 0.84rem; font-weight: 700; }
+
+/* ---------- 버튼 ---------- */
+body.page-tool .btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--control-h);
+  padding: 0 var(--control-px);
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--bg-subtle);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+    opacity var(--dur) var(--ease);
+}
+body.page-tool .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+body.page-tool .btn.primary:hover { background: var(--accent-strong); }
+body.page-tool .btn.ghost { background: transparent; color: var(--fg-soft); }
+body.page-tool .btn.ghost:hover { background: var(--bg-subtle); }
+body.page-tool .btn.small {
+  min-height: var(--control-h-sm);
+  padding: 0 var(--control-px-sm);
+  font-size: 0.84rem;
+}
+body.page-tool .btn:hover { opacity: 1; }
+body.page-tool .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body.page-tool .btn.is-off { opacity: 0.45; cursor: default; }
+body.page-tool .main-actions .btn.primary { font-weight: 800; }
+
+/* ---------- 입력 ---------- */
+body.page-tool input[type="text"],
+body.page-tool input[type="number"],
+body.page-tool input[type="date"],
+body.page-tool input[type="search"],
+body.page-tool select,
+body.page-tool textarea {
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--card);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 8px 11px;
+  min-height: var(--control-h);
+  max-width: 100%;
+  box-sizing: border-box;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+body.page-tool select { min-width: 0; }
+body.page-tool textarea { line-height: 1.6; resize: vertical; }
+body.page-tool input:focus-visible,
+body.page-tool select:focus-visible,
+body.page-tool textarea:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(11, 138, 91, 0.14);
+}
+body.page-tool input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+body.page-tool input[type="range"] { accent-color: var(--accent); }
+
+/* ---------- 세그먼트·탭 ---------- */
+body.page-tool .seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border: 0;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  max-width: 100%;
+}
+body.page-tool .seg-btn {
+  appearance: none;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--fg-soft);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  min-height: var(--control-h-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  line-height: 1.3;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+body.page-tool .seg-btn.is-on {
+  background: var(--card);
+  color: var(--accent);
+  box-shadow: var(--shadow-1);
+}
+body.page-tool .seg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+body.page-tool .cc-tab,
+body.page-tool .lg-tab {
+  border: 0;
+  border-radius: var(--r-lg);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+body.page-tool .cc-tab { min-height: 48px; }
+body.page-tool .lg-tab { min-height: 56px; }
+@media screen {
+  body.page-tool .cc-tab,
+  body.page-tool .lg-tab {
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+  }
+  body.page-tool .cc-tab.is-on,
+  body.page-tool .lg-tab.is-on {
+    background: var(--accent-soft);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+  }
+}
+
+/* ---------- 칩·필터·보조 버튼 (모바일 44px 탭 타깃) ---------- */
+body.page-tool .achip span,
+body.page-tool .fchip,
+body.page-tool .smp,
+body.page-tool .mini,
+body.page-tool .ex-chip,
+body.page-tool .term-chip,
+body.page-tool .preset-chip,
+body.page-tool .var-chip,
+body.page-tool .fam-chip,
+body.page-tool .extra-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: var(--r-pill);
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+body.page-tool .achip span { min-height: 38px; padding: 0 13px; }
+body.page-tool .fchip { min-height: 36px; padding: 0 13px; }
+body.page-tool .smp { min-height: 36px; padding: 0 13px; }
+body.page-tool .mini { min-height: var(--control-h-sm); padding: 0 12px; border-radius: var(--r-sm); }
+body.page-tool .cc-del { min-height: var(--control-h-sm); padding: 0 12px; border-radius: var(--r-sm); }
+body.page-tool .ex-chip { min-height: 38px; padding: 0 13px; }
+body.page-tool .term-chip { min-height: 38px; min-width: 52px; padding: 0 14px; }
+body.page-tool .preset-chip { min-height: 40px; padding: 0 14px; }
+body.page-tool .var-chip { min-height: 30px; padding: 0 10px; border-radius: var(--r-sm); }
+body.page-tool .fam-chip { min-height: 38px; padding: 0 13px; text-decoration: none; }
+body.page-tool .extra-chip { min-height: 36px; padding: 0 12px; }
+body.page-tool .chip-x {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+body.page-tool .present-close { min-height: 40px; }
+body.page-tool .faq-item summary,
+body.page-tool .adv summary {
+  min-height: var(--control-h);
+}
+
+/* ---------- 숫자 정렬 ---------- */
+body.page-tool time,
+body.page-tool .result-big,
+body.page-tool .result-sub,
+body.page-tool .result-kicker,
+body.page-tool .cc-row-result,
+body.page-tool .cc-badge,
+body.page-tool .hint-inline,
+body.page-tool .counter,
+body.page-tool .meter-line,
+body.page-tool .meter-sub,
+body.page-tool .delta,
+body.page-tool .tc b,
+body.page-tool .fchip b,
+body.page-tool .step-count,
+body.page-tool .parsed,
+body.page-tool .count-badge,
+body.page-tool .present-count,
+body.page-tool .sl-day,
+body.page-tool .tl-day {
+  font-variant-numeric: tabular-nums;
+}
+body.page-tool .result-big,
+body.page-tool .result-sub { font-feature-settings: "tnum" 1; }
+body.page-tool .result-big { letter-spacing: -0.03em; }
+
+/* ---------- 다크 모드: 악센트 위 글자 ---------- */
+@media (prefers-color-scheme: dark) {
+  body.page-tool .btn.primary,
+  body.page-tool .mini.primary,
+  body.page-tool .seg-btn.is-on,
+  body.page-tool .num,
+  body.page-tool .card-title .num,
+  body.page-tool .step .num { color: var(--on-accent); }
+  body.page-tool .seg-btn.is-on { background: var(--accent); }
+}
+
+/* ---------- 모바일 (≤640px) — 탭 타깃 44px ---------- */
+@media (max-width: 640px) {
+  body.page-tool .tool-head h1 { font-size: 1.42rem; }
+
+  /* 입력 글자 16px: iOS 자동 확대 방지 */
+  body.page-tool input[type="text"],
+  body.page-tool input[type="number"],
+  body.page-tool input[type="date"],
+  body.page-tool input[type="search"],
+  body.page-tool select,
+  body.page-tool textarea,
+  body.page-tool #editor { font-size: 16px; }
+
+  body.page-tool .btn,
+  body.page-tool .btn.small,
+  body.page-tool .seg-btn,
+  body.page-tool .achip span,
+  body.page-tool .fchip,
+  body.page-tool .smp,
+  body.page-tool .mini,
+  body.page-tool .cc-del,
+  body.page-tool .ex-chip,
+  body.page-tool .term-chip,
+  body.page-tool .preset-chip,
+  body.page-tool .var-chip,
+  body.page-tool .fam-chip,
+  body.page-tool .extra-chip,
+  body.page-tool .cc-tab,
+  body.page-tool .lg-tab,
+  body.page-tool .present-close,
+  body.page-tool .present-nav,
+  body.page-tool .faq-item summary,
+  body.page-tool .adv summary {
+    min-height: var(--tap);
+  }
+  body.page-tool .chip-x { width: var(--tap); height: var(--tap); }
+  body.page-tool .present-nav { width: var(--tap); height: var(--tap); }
+  body.page-tool .cc-del { min-width: var(--tap); }
+  body.page-tool input[type="range"] { min-height: var(--tap); }
+
+  body.page-tool .card,
+  body.page-tool .step { padding: 14px 14px 14px; }
+}
+
+/* ---------- 움직임 줄이기 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body.page-tool .btn,
+  body.page-tool .cc-tab,
+  body.page-tool .lg-tab { transition: none; }
+}

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>교사 자동화 연구소</title>
+    <link>https://gyosalab.kr/</link>
+    <description>수능 감독관 배정, 인쇄물 발주 검수, 수행평가 정리처럼 학교에서 반복되는 일을 자동화한 과정과 파일을 정리합니다.</description>
+    <language>ko</language>
+    <lastBuildDate>Sat, 02 Jan 2027 21:39:31 +0900</lastBuildDate>
+    <atom:link href="https://gyosalab.kr/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>학부모 상담 주간 시간표, 중복 없이 10분 만에 잡기</title>
+      <link>https://gyosalab.kr/posts/parent-consultation-schedule/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/parent-consultation-schedule/</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 +0900</pubDate>
+      <category>학급 운영</category>
+      <description>온라인 폼·종이 신청서·문자로 섞여 들어온 학부모 상담 신청을 겹치지 않게 시간표로 짜는 방법입니다. 고정 다섯 칸 표, 익명 번호, 막아 둘 시간 칸, 변경 연락 처리 순서를 정리합니다.</description>
+    </item>
+    <item>
+      <title>교사·학생 경조사 휴가 계산기 — 토·일·공휴일 빼고 정확히, 나이스 상신 가이드까지</title>
+      <link>https://gyosalab.kr/posts/teacher-student-leave-guide/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/teacher-student-leave-guide/</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0900</pubDate>
+      <category>엑셀·도구</category>
+      <description>경조사 종류와 날짜만 고르면 토요일·일요일·법정공휴일을 빼고 실제 휴가 기간과 일수를 계산하고, 나이스 상신 경로·사유 문구·증빙 체크리스트까지 보여 주는 무설치 웹 도구입니다. 학생 출석인정 결석(재량휴업일 반영)과 육아시간·모성보호시간·육아휴직 2026년 기준도 정리했습니다.</description>
+    </item>
+    <item>
+      <title>체험학습 신청서·동의서 접수 대장, 미제출·미동의 한눈에 잡기</title>
+      <link>https://gyosalab.kr/posts/field-trip-consent-log/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/field-trip-consent-log/</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 +0900</pubDate>
+      <category>학급 운영</category>
+      <description>체험학습 신청서·참여동의·사진·개인정보 동의를 폰 메모나 브라우저 표 한 장으로 정리하는 방법입니다. 고정 여섯 칸 표, 익명 번호, 미제출·보완 필요·완료 3단계 상태와 실수하기 쉬운 지점을 정리합니다.</description>
+    </item>
+    <item>
+      <title>과학실 안전 점검 일지, 월별 체크와 미조치 관리법</title>
+      <link>https://gyosalab.kr/posts/science-lab-safety-checklist/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/science-lab-safety-checklist/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 +0900</pubDate>
+      <category>엑셀·도구</category>
+      <description>과학실 안전 점검을 새 엑셀 서식 없이 폰 메모 표 한 장과 사진으로 매달 같은 순서로 하는 방법입니다. 여섯 가지 고정 확인 항목, 정상·조치 필요·조치 완료 3단계, 구역별 표 예시와 실수하기 쉬운 지점을 정리합니다.</description>
+    </item>
+    <item>
+      <title>과학실 물품 실사, 학기말 폐기·보충 목록 잡기</title>
+      <link>https://gyosalab.kr/posts/science-lab-inventory-check/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/science-lab-inventory-check/</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 +0900</pubDate>
+      <category>엑셀·도구</category>
+      <description>학기말 과학실 물품 실사를 새 엑셀 서식 없이 폰 브라우저 메모 표 한 장으로 끝내는 방법입니다. 구역별 표 예시, 유지·보충·폐기/수리 3분류, 규격·단위 적기와 중복 집계·폐기 혼동 같은 실수 지점을 정리합니다.</description>
+    </item>
+    <item>
+      <title>학급 자리 배치 프로그램, 조건 넣어 1분 만에 바꾸기</title>
+      <link>https://gyosalab.kr/posts/seat-chart-tool/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/seat-chart-tool/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+      <category>학급 운영</category>
+      <description>다운로드·설치·로그인 없이 주소만 열면 바로 쓰는 학급 자리 배치기입니다. 명단을 붙여 넣고 고정석·앞자리 우선·떨어뜨리기 조건으로 자리를 바꾸고, 두 자리 맞바꾸기·학생 시점 전환·크게 보기·A4 인쇄까지 브라우저에서 처리합니다.</description>
+    </item>
+    <item>
+      <title>나이스에 없는 상장 일괄 출력, 엑셀 명단으로 장학증서·감사장·학급 상장 뽑기</title>
+      <link>https://gyosalab.kr/posts/certificate-batch-print/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/certificate-batch-print/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+      <category>엑셀·도구</category>
+      <description>나이스에 없는 장학증서·감사장·공로상·학생자치회 임명장·학급 자체 상장(칭찬상)을 엑셀 명단으로 한 번에 출력하는 방법입니다. 명단·상장 시트 설계, 유효성 검사로 번호 고르기, XLOOKUP·INDEX/MATCH로 이름과 날짜 불러오기, TEXT 날짜 서식, 매크로 없이 블록을 쌓아 한 번에 인쇄하는 설정을 정리합니다.</description>
+    </item>
+    <item>
+      <title>교사 근무경력·정년·학교 만기일, 날짜만 넣고 3초 계산</title>
+      <link>https://gyosalab.kr/posts/career-calculator-tool/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/career-calculator-tool/</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0900</pubDate>
+      <category>엑셀·도구</category>
+      <description>시작일·종료일로 근무경력(복수 구간 합산·휴직 빼기), 생년월일로 정년퇴직일, 전입일과 만기 연수로 학교·지역 전보 만기일을 바로 계산하는 무료 웹 도구입니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고 입력한 날짜는 서버로 보내지 않습니다.</description>
+    </item>
+    <item>
+      <title>모의고사 성적 엑셀, 반별 응시율·교과 평균 한 시트에</title>
+      <link>https://gyosalab.kr/posts/mock-exam-response-rate-average/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/mock-exam-response-rate-average/</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0900</pubDate>
+      <category>수능·평가</category>
+      <description>모의고사 성적을 반별 응시율과 교과 평균으로 한 시트에 정리하는 방법입니다. 원자료에서 COUNTIFS로 재적·응시·결시 인원과 응시율을 계산하고, AVERAGEIFS로 반별·교과별 평균을 내며, 결시 공란과 선택과목 주의점을 정리합니다.</description>
+    </item>
+    <item>
+      <title>감독관 배정 명렬표·확인서, 인쇄용으로 뽑기</title>
+      <link>https://gyosalab.kr/posts/supervision-print-sheet/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/supervision-print-sheet/</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0900</pubDate>
+      <category>수능·평가</category>
+      <description>시험 감독관 배정 결과를 고사실별 인쇄용 명렬표와 개인별 확인서로 뽑는 방법입니다. FILTER·INDEX+SMALL 수식과 인쇄 영역, 반복 행, 페이지 나누기 미리보기, 머리글·바닥글 설정을 정리합니다.</description>
+    </item>
+    <item>
+      <title>고입 전형 서류 접수, 엑셀 체크리스트로 누락 잡기</title>
+      <link>https://gyosalab.kr/posts/high-school-admission-checklist/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/high-school-admission-checklist/</guid>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0900</pubDate>
+      <category>수능·평가</category>
+      <description>고입 전형 서류 접수를 엑셀 한 시트로 관리하는 방법입니다. 전형별 필수 서류와 제출 내역을 COUNTIF·IF로 대조해 누락을 표시하고, COUNTIFS로 전형별 현황을 세며, 접수번호 중복과 보완 요청 상태까지 필터로 걸러 냅니다.</description>
+    </item>
+    <item>
+      <title>과학실 기자재 구매 요청서, 엑셀로 예산까지</title>
+      <link>https://gyosalab.kr/posts/science-lab-purchase-budget/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/science-lab-purchase-budget/</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 +0900</pubDate>
+      <category>엑셀·도구</category>
+      <description>과학실 기자재 구매 요청서를 엑셀 한 시트에 모으고, SUMIFS로 예산 항목별 집행액과 잔액을 맞추는 방법을 정리합니다. 부가세·배송비·수수료까지 넣은 합계 검증 수식과 실수 지점도 함께 봅니다.</description>
+    </item>
+    <item>
+      <title>생기부 문장, 붙여 넣으면 바로 검수되는 도구를 만들었습니다 (2026 기재요령)</title>
+      <link>https://gyosalab.kr/posts/neis-saenggibu-checker/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/neis-saenggibu-checker/</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+      <category>엑셀·도구</category>
+      <description>나이스에 붙여 넣을 문장을 그대로 넣으면 바이트와 기재 금지 표현, 문체, 맞춤법을 한 번에 짚어 주는 무료 도구입니다. 2026학년도 기재요령의 진로 500자·행특 300자·봉사 50자 축소를 반영했습니다.</description>
+    </item>
+    <item>
+      <title>생기부 학생 활동 기록, 학기 중에 미리 남기기</title>
+      <link>https://gyosalab.kr/posts/student-activity-record-log/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/student-activity-record-log/</guid>
+      <pubDate>Wed, 16 Dec 2026 00:00:00 +0900</pubDate>
+      <category>수능·평가</category>
+      <description>세특을 쓸 때 기억에 기대지 않으려면 학기 중에 학생 활동을 남겨 둬야 합니다. 활동기록 시트 한 장과 TEXTJOIN·COUNTIF로 학생별 기록을 모으는 방법을 정리합니다.</description>
+    </item>
+    <item>
+      <title>학급 출결·상담·연락, 엑셀 한 시트로 정리하기</title>
+      <link>https://gyosalab.kr/posts/class-record-sheet/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/class-record-sheet/</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 +0900</pubDate>
+      <category>학급 운영</category>
+      <description>출결·상담·학부모 연락 기록을 한 시트에 모으고, 데이터 유효성 검사와 COUNTIFS로 학생별 집계를 뽑는 학급 운영 엑셀 서식 방법을 정리합니다.</description>
+    </item>
+    <item>
+      <title>수행평가 파일 정리, 엑셀로 미제출자 3분 대조</title>
+      <link>https://gyosalab.kr/posts/performance-file-check/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/performance-file-check/</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 +0900</pubDate>
+      <category>수능·평가</category>
+      <description>수행평가 제출 파일의 이름을 학번_이름_과제명으로 통일하고, 파일 목록을 엑셀로 불러 COUNTIF 한 줄로 제출자와 미제출자를 대조하는 방법을 정리합니다.</description>
+    </item>
+    <item>
+      <title>인쇄물 시안 검수, 발주 전 꼭 볼 체크리스트</title>
+      <link>https://gyosalab.kr/posts/print-proof-checklist/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/print-proof-checklist/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 +0900</pubDate>
+      <category>인쇄·발주</category>
+      <description>인쇄소에서 받은 시안 PDF를 발주 전에 확인하는 순서와 기준을 정리합니다. 도련 3mm, 제본 안쪽 여백, CMYK와 300dpi, 쪽번호와 오탈자까지 한 번에 점검합니다.</description>
+    </item>
+    <item>
+      <title>교사 자동화 연구소를 시작합니다</title>
+      <link>https://gyosalab.kr/posts/start/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/start/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0900</pubDate>
+      <category>연구소 소식</category>
+      <description>수능 감독관 배정표부터 인쇄물 시안 검수까지, 학교에서 되풀이되는 일을 엑셀과 스크립트로 줄여 온 기록을 이곳에 정리합니다.</description>
+    </item>
+    <item>
+      <title>학생 활동보고서 양식, 필요한 항목만 골라서 3분 만에 만들기</title>
+      <link>https://gyosalab.kr/posts/activity-report-tool/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/activity-report-tool/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0900</pubDate>
+      <category>엑셀·도구</category>
+      <description>학기말에 학생 활동 기록이 없어 세특을 못 쓰는 일을 줄이려고 만든 무료 도구입니다. 활동 유형과 항목을 고르면 A4 활동보고서 양식이 바로 만들어집니다.</description>
+    </item>
+    <item>
+      <title>수능 감독관 배정표, 엑셀로 30분 만에 끝내기</title>
+      <link>https://gyosalab.kr/posts/exam-supervision-assignment/</link>
+      <guid isPermaLink="true">https://gyosalab.kr/posts/exam-supervision-assignment/</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 +0900</pubDate>
+      <category>수능·평가</category>
+      <description>감독관 명단과 고사실 목록만 넣으면 후보를 추천하고 중복·연속 배정을 잡아내는 엑셀 배정표를 만드는 절차와 수식을 정리합니다.</description>
+    </item>
+  </channel>
+</rss>

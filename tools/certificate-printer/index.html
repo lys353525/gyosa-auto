@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나이스에 없는 장학증서·감사장·공로상·학급 자체 상장 양식 — 명단 붙여넣고 A4 바로 인쇄 (무설치) | 교사 자동화 연구소</title>
+<meta name="description" content="나이스에서 바로 출력되지 않는 장학증서·감사장·공로상·학생자치회 임명장·학급 자체 상장·동아리·봉사 확인서를 명단 붙여넣기만으로 A4 한 장씩 바로 인쇄하는 무료 웹 도구입니다. 장학증서 양식, 감사장 양식, 공로상 양식, 학생자치회 상장, 학급 자체 상장(아침등교왕·급식클린상·질문왕·분위기메이커상 같은 학급 칭찬상), 동아리 임명장·활동 확인서를 제목·본문만 고쳐 바로 쓰고, 행마다 다른 수상명·본문, 세로/가로 A4, 테두리 6종(따뜻한 코랄·민트 포인트 포함), 상단 배지, 글자·이미지 직인, 일련번호(제 2026-001 호)를 자동으로 넣습니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고, 이름과 명단은 서버로 보내지 않고 브라우저 안에서만 처리합니다.">
+<meta name="author" content="교사 자동화 연구소">
+<link rel="canonical" href="https://gyosalab.kr/tools/certificate-printer/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="google-site-verification" content="7C0MgbH_cVhMlOo1iZmqfOOvE4cN2hqTyoHaV2kJU3c">
+<meta name="naver-site-verification" content="0ae27d883dcc2f8f797599c77f827257716bbdc8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="교사 자동화 연구소">
+<meta property="og:title" content="나이스에 없는 장학증서·감사장·공로상·학급 자체 상장 양식 — 명단 붙여넣고 A4 바로 인쇄 (무설치) | 교사 자동화 연구소">
+<meta property="og:description" content="나이스에서 바로 출력되지 않는 장학증서·감사장·공로상·학생자치회 임명장·학급 자체 상장·동아리·봉사 확인서를 명단 붙여넣기만으로 A4 한 장씩 바로 인쇄하는 무료 웹 도구입니다. 장학증서 양식, 감사장 양식, 공로상 양식, 학생자치회 상장, 학급 자체 상장(아침등교왕·급식클린상·질문왕·분위기메이커상 같은 학급 칭찬상), 동아리 임명장·활동 확인서를 제목·본문만 고쳐 바로 쓰고, 행마다 다른 수상명·본문, 세로/가로 A4, 테두리 6종(따뜻한 코랄·민트 포인트 포함), 상단 배지, 글자·이미지 직인, 일련번호(제 2026-001 호)를 자동으로 넣습니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고, 이름과 명단은 서버로 보내지 않고 브라우저 안에서만 처리합니다.">
+<meta property="og:url" content="https://gyosalab.kr/tools/certificate-printer/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="나이스에 없는 장학증서·감사장·공로상·학급 자체 상장 양식 — 명단 붙여넣고 A4 바로 인쇄 (무설치) | 교사 자동화 연구소">
+<meta name="twitter:description" content="나이스에서 바로 출력되지 않는 장학증서·감사장·공로상·학생자치회 임명장·학급 자체 상장·동아리·봉사 확인서를 명단 붙여넣기만으로 A4 한 장씩 바로 인쇄하는 무료 웹 도구입니다. 장학증서 양식, 감사장 양식, 공로상 양식, 학생자치회 상장, 학급 자체 상장(아침등교왕·급식클린상·질문왕·분위기메이커상 같은 학급 칭찬상), 동아리 임명장·활동 확인서를 제목·본문만 고쳐 바로 쓰고, 행마다 다른 수상명·본문, 세로/가로 A4, 테두리 6종(따뜻한 코랄·민트 포인트 포함), 상단 배지, 글자·이미지 직인, 일련번호(제 2026-001 호)를 자동으로 넣습니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고, 이름과 명단은 서버로 보내지 않고 브라우저 안에서만 처리합니다.">
+<link rel="alternate" type="application/rss+xml" title="교사 자동화 연구소 RSS" href="/rss.xml">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="/static/tokens.css?v=a2a613a3">
+<link rel="stylesheet" href="/static/style.css?v=024486f6">
+<link rel="stylesheet" href="/static/tools/certificate-printer.css?v=d8bfaf97">
+<link rel="stylesheet" href="/static/tools/tool-ui.css?v=8bde7fc9">
+<script defer src="/static/tools/certificate-core.js?v=d7f08d97"></script>
+<script defer src="/static/tools/certificate-printer.js?v=d5794fd4"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "나이스에 없는 상장·증서 만들기", "url": "https://gyosalab.kr/tools/certificate-printer/", "description": "나이스에서 바로 출력되지 않는 장학증서·감사장·공로상·학생자치회 임명장·학급 자체 상장·동아리·봉사 확인서를 명단 붙여넣기만으로 A4 한 장씩 바로 인쇄하는 무료 웹 도구입니다. 장학증서 양식, 감사장 양식, 공로상 양식, 학생자치회 상장, 학급 자체 상장(아침등교왕·급식클린상·질문왕·분위기메이커상 같은 학급 칭찬상), 동아리 임명장·활동 확인서를 제목·본문만 고쳐 바로 쓰고, 행마다 다른 수상명·본문, 세로/가로 A4, 테두리 6종(따뜻한 코랄·민트 포인트 포함), 상단 배지, 글자·이미지 직인, 일련번호(제 2026-001 호)를 자동으로 넣습니다. 다운로드·설치·로그인 없이 주소 접속 즉시 사용하고, 이름과 명단은 서버로 보내지 않고 브라우저 안에서만 처리합니다.", "applicationCategory": "EducationalApplication", "operatingSystem": "웹 브라우저", "inLanguage": "ko", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "교사 자동화 연구소"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "나이스 상장과 무엇이 다른가요? 나이스에 없는 상장인가요?", "acceptedAnswer": {"@type": "Answer", "text": "표창장·개근상처럼 나이스에서 바로 출력되는 공식 양식은 나이스에서 출력하세요. 이 도구는 나이스에서는 나오지 않는 장학증서·감사장·공로상·학생자치회 임명장·학급 자체 상장·동아리·봉사 확인서를 교사가 직접 문구를 정해 A4로 인쇄하는 데 맞췄습니다."}}, {"@type": "Question", "name": "장학증서 양식은 어떻게 쓰나요?", "acceptedAnswer": {"@type": "Answer", "text": "맨 위 양식 빠르게 고르기에서 장학증서를 누르고 제목·수상명(장학금 이름)·본문·발급인(예: 한빛고 장학회장)을 고친 뒤 명단에 수상명·학년반·이름·본문을 붙여넣습니다. 행마다 성적우수·모범·성장 장학금처럼 다른 수상명을 적으면 한 번에 여러 장이 나옵니다."}}, {"@type": "Question", "name": "학급 자체 상장(칭찬상)은 어떻게 만드나요?", "acceptedAnswer": {"@type": "Answer", "text": "학급 자체 상장 프리셋은 아침등교왕·급식클린상·질문왕·분위기메이커상처럼 칭호를 수상명 칸에, 한 줄 이유를 본문 칸에 적어 만듭니다. 칭호가 제목 위 배지로 크게 들어가고, 따뜻한 코랄 테두리와 담임교사 발급인이 기본으로 잡힙니다."}}, {"@type": "Question", "name": "감사장·공로상은 학부모나 외부 인사에게도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 감사장 프리셋은 위 분은 으로 시작하는 문구를 쓰고, 명단의 학년반(소속) 칸에 학부모·진로멘토단·지역 강사처럼 소속을 적으면 됩니다. 공로상은 학생자치회·동아리·학교 발전에 공로가 큰 학생에게 쓰고, 학생자치회 임명장은 회장·부회장·부서장 임명에 씁니다."}}, {"@type": "Question", "name": "테두리와 배지로 디자인을 바꿀 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "테두리는 클래식 금색·네이비·따뜻한 코랄·민트 포인트·미니멀·테두리 없음 6종이고, 상단 배지 문구에 {{수상명}}을 넣으면 행마다 다른 칭호가 띠로 들어갑니다. 세로/가로 A4, 글자 크기, 본문 줄 간격도 조절할 수 있습니다."}}, {"@type": "Question", "name": "엑셀이나 구글 시트 명단은 어떻게 붙여넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "엑셀·구글 시트에서 명단 범위를 복사해 명단 칸에 그대로 붙여넣으면 한 줄이 상장 한 장이 됩니다. 탭이나 쉼표로 구분한 칸을 읽고, 머리글 줄(수상명, 학년반, 이름, 본문)이 있으면 이름으로 열을 찾습니다. 머리글이 없으면 열 해석에서 1열 이름만, 2열 학년반·이름, 3열, 4열 형식을 고를 수 있습니다."}}, {"@type": "Question", "name": "설치나 회원가입, 로그인이 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 주소만 열면 바로 쓸 수 있고 설치·로그인·회원가입이 없습니다. 학생 이름과 명단, 올린 직인 이미지는 외부 서버로 전송되지 않고 브라우저 안에서만 처리되며, 새로고침하면 모두 사라집니다."}}, {"@type": "Question", "name": "A4 한 장에 몇 명까지 인쇄되나요? 페이지는 어떻게 나뉘나요?", "acceptedAnswer": {"@type": "Answer", "text": "한 장에 한 명씩 들어가고, 인원수만큼 A4 페이지가 자동으로 나뉩니다. 세로와 가로 방향을 고를 수 있으며, 인쇄 대화상자에서 용지를 A4로, 머리글 및 바닥글은 끄면 여분의 글자 없이 상장만 깔끔하게 나옵니다."}}, {"@type": "Question", "name": "일련번호 제 2026-001 호는 자동으로 올라가나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 일련번호 표시를 켜고 연도와 시작 번호를 정하면 명단 순서대로 제 2026-001 호, 제 2026-002 호처럼 자동으로 올라갑니다. 본문·제목에 일련번호 변수를 넣어 원하는 자리에 표시할 수도 있고, 표시를 끄면 번호 없이 인쇄됩니다."}}, {"@type": "Question", "name": "직인(도장)은 어떻게 넣나요?", "acceptedAnswer": {"@type": "Answer", "text": "직인 표시를 켜면 발급인 이름 뒤에 인을 붙여 붉은 원형 글자 직인을 그립니다. 직인 이미지 선택으로 학교 직인 PNG 파일을 고르면 그 이미지가 들어가며, 이미지는 서버로 전송되지 않고 브라우저 메모리에만 머뭅니다."}}]}</script>
+</head>
+<body class="page-tool page-wide">
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="site-header">
+  <div class="wrap">
+    <p class="brand"><a href="/"><span class="brand-mark" aria-hidden="true">교</span>교사 자동화 연구소</a></p>
+    <p class="tagline">학교 반복 업무를 엑셀과 스크립트로 줄이는 기록</p>
+    <nav class="chips" aria-label="메뉴">
+      <a class="chip chip-tool" href="/tools/">무료 도구</a>
+      <a class="chip" href="/tools/seat-chart/">자리 배치기</a>
+<a class="chip" href="/category/exam/">수능·평가</a>
+<a class="chip" href="/category/print/">인쇄·발주</a>
+<a class="chip" href="/category/class/">학급 운영</a>
+<a class="chip" href="/category/tools/">엑셀·도구</a>
+<a class="chip" href="/category/news/">연구소 소식</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+<div class="tool-head">
+  <p class="kicker">무료 도구 · 나이스에 없는 양식</p>
+  <h1>나이스에 없는 장학증서·감사장·공로상·학급 자체 상장 만들기</h1>
+  <p class="tool-lead"><strong>다운로드·설치·로그인 없이 주소 접속 즉시 사용.</strong> 엑셀·구글 시트에서 복사한 명단을 붙여넣으면 <strong>장학증서·감사장·공로상·학생자치회 임명장·학급 자체 상장·동아리·봉사 확인서</strong>가 A4 한 장씩 바로 만들어집니다. 열자마자 예시 3장의 미리보기가 보이고, 내 명단을 붙여 넣은 뒤 <strong>A4 바로 인쇄</strong>만 누르면 끝입니다. 이름과 명단은 <strong>서버로 보내지 않고</strong> 이 브라우저 안에서만 처리합니다.</p>
+</div>
+
+<p class="hero-note">공식 표창장·개근상 등은 나이스에서 바로 출력되지만, 나이스에 없는 장학증서·감사장·공로상·자치회·학급 자체 상장은 여기서 명단 붙여넣고 A4로 바로 인쇄하세요.</p>
+
+<p class="tool-notice privacy"><span class="lock-ico" aria-hidden="true">🔒</span> <strong>서버 전송 0</strong> — 주소 접속 즉시 사용, 설치·로그인·회원가입이 없습니다. 붙여넣은 학생 이름·명단과 올린 직인 이미지는 외부 서버로 전송되지 않고 이 브라우저의 메모리 안에서만 처리됩니다. 새로고침하면 모두 사라지고, 어디에도 저장하지 않습니다.</p>
+
+<noscript>
+  <p class="tool-noscript">이 도구는 브라우저 안에서 바로 상장을 만듭니다. 자바스크립트를 켜면 사용할 수 있습니다.</p>
+</noscript>
+
+<div class="cp" id="cp">
+  <p class="cp-tip no-print">열자마자 <b>장학증서 예시 3장</b>이 미리보기로 보입니다. 위에서 양식을 고르고 명단 칸에 내 명단을 붙여 넣으면 바로 바뀝니다.</p>
+
+  <!-- 양식 빠른 선택 — 나이스에 없는 6가지 양식을 한눈에 -->
+  <div class="preset-bar no-print">
+    <p class="preset-bar-head"><span class="pb-kicker">나이스에 없는 양식</span><span class="pb-title">양식 빠르게 고르기</span><span class="pb-sub">누르면 제목·본문·배지·테두리가 함께 바뀝니다</span></p>
+    <div class="preset-chips" id="presetChips" role="group" aria-label="양식 프리셋"></div>
+  </div>
+
+  <div class="cp-grid">
+    <!-- 왼쪽: 설정 -->
+    <div class="cp-form no-print">
+
+      <section class="card" aria-labelledby="hTpl">
+        <h2 class="card-title" id="hTpl"><span class="num">1</span>양식 문구</h2>
+        <label class="cp-field" for="titleInput">제목
+          <input id="titleInput" type="text" maxlength="30" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="cp-field" for="awardInput">수상명·칭호·활동명 <span class="opt">행에 없을 때 공통으로</span>
+          <input id="awardInput" type="text" maxlength="60" autocomplete="off">
+        </label>
+        <label class="cp-field" for="bodyInput">본문 <span class="opt">여러 줄 가능</span>
+          <textarea id="bodyInput" rows="3" spellcheck="false"></textarea>
+        </label>
+        <div class="var-chips no-print" id="varChips" aria-label="본문에 넣을 수 있는 변수">
+          <span class="var-label">변수 넣기</span>
+          <button type="button" class="var-chip" data-var="{{이름}}">{{이름}}</button>
+          <button type="button" class="var-chip" data-var="{{학년반}}">{{학년반}}</button>
+          <button type="button" class="var-chip" data-var="{{수상명}}">{{수상명}}</button>
+          <button type="button" class="var-chip" data-var="{{칭호}}">{{칭호}}</button>
+          <button type="button" class="var-chip" data-var="{{일련번호}}">{{일련번호}}</button>
+          <button type="button" class="var-chip" data-var="{{날짜}}">{{날짜}}</button>
+          <button type="button" class="var-chip" data-var="{{발급인}}">{{발급인}}</button>
+        </div>
+        <p class="hint">변수는 제목·본문·발급인·배지 어디에나 넣을 수 있고, 명단의 그 행에 값이 있으면 그 값이 우선합니다. 모르는 변수는 글자 그대로 남습니다.</p>
+        <div class="cp-two">
+          <label class="cp-field" for="issuerInput">발급인
+            <input id="issuerInput" type="text" maxlength="40" autocomplete="off">
+          </label>
+          <label class="cp-field" for="dateInput">날짜
+            <input id="dateInput" type="date">
+          </label>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="hRoster">
+        <h2 class="card-title" id="hRoster"><span class="num">2</span>명단 붙여넣기</h2>
+        <p class="hint">엑셀·구글 시트에서 복사한 범위를 그대로 붙여넣으세요. <b>탭</b>이나 <b>쉼표</b>로 구분한 한 줄이 상장 한 장입니다. 머리글 줄(<code>수상명, 학년반, 이름, 본문</code>)이 있으면 이름으로 열을 찾고, 없으면 아래 <b>열 해석</b>대로 읽습니다. 감사장처럼 학생이 아닌 분은 <code>학년반</code>(소속) 칸에 <code>학부모</code>·<code>한빛고 진로멘토단</code>·<code>지역 강사</code>처럼 적습니다.</p>
+        <label class="sr-only" for="rosterInput">명단</label>
+        <textarea id="rosterInput" rows="6" spellcheck="false" autocomplete="off" placeholder="수상명, 학년반, 이름, 본문&#10;성적우수 장학금, 2학년 1반, 김민수,&#10;모범 장학금, 2학년 1반, 이서연,"></textarea>
+        <div class="roster-tools">
+          <label class="cp-select" for="layoutSel">열 해석
+            <select id="layoutSel"></select>
+          </label>
+        </div>
+        <div class="row-actions">
+          <button type="button" class="btn small" id="sampleBtn">예시 불러오기</button>
+          <button type="button" class="btn small" id="csvOpenBtn">CSV·TSV 파일 열기</button>
+          <input type="file" id="csvFile" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
+          <button type="button" class="btn small ghost" id="csvSaveBtn">샘플 CSV 받기</button>
+          <button type="button" class="btn small ghost" id="clearRosterBtn">명단 비우기</button>
+        </div>
+        <p class="parsed" id="parsedSummary" aria-live="polite"></p>
+        <ul class="skip-list" id="skipList" hidden></ul>
+      </section>
+
+      <section class="card" aria-labelledby="hDesign">
+        <h2 class="card-title" id="hDesign"><span class="num">3</span>디자인·번호</h2>
+        <div class="field-row">
+          <span class="field-label">용지 방향</span>
+          <div class="seg" id="orientSeg" role="group" aria-label="용지 방향">
+            <button type="button" class="seg-btn is-on" data-orient="portrait" aria-pressed="true">세로 A4</button>
+            <button type="button" class="seg-btn" data-orient="landscape" aria-pressed="false">가로 A4</button>
+          </div>
+        </div>
+        <div class="field-row">
+          <span class="field-label">테두리</span>
+          <div class="seg" id="frameSeg" role="group" aria-label="테두리"></div>
+        </div>
+
+        <div class="badge-box">
+          <label class="cp-check" for="badgeChk"><input type="checkbox" id="badgeChk" checked> 상단 배지 표시 <span class="hint-inline">제목 위에 수상명·칭호를 띠로</span></label>
+          <label class="cp-field" for="badgeInput">배지 문구
+            <input id="badgeInput" type="text" maxlength="40" autocomplete="off" placeholder="예: {{수상명}} · 아침등교왕">
+          </label>
+          <p class="hint">학급 자체 상장·학생자치회 상장에서 칭호를 제목 위에 크게 보여 줍니다. <code>{{수상명}}</code>을 넣으면 명단의 행마다 다른 칭호가 배지에 들어갑니다.</p>
+        </div>
+
+        <div class="seal-box">
+          <label class="cp-check" for="sealChk"><input type="checkbox" id="sealChk" checked> 직인(도장) 표시</label>
+          <div class="field-row seal-row" id="sealRow">
+            <div class="seg" id="sealSeg" role="group" aria-label="직인 종류">
+              <button type="button" class="seg-btn is-on" data-seal="text" aria-pressed="true">글자 직인</button>
+              <button type="button" class="seg-btn" data-seal="image" aria-pressed="false">이미지 직인</button>
+            </div>
+            <button type="button" class="btn small ghost" id="sealImgBtn">직인 이미지 선택</button>
+            <input type="file" id="sealFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
+            <button type="button" class="btn small ghost" id="sealImgClear" hidden>이미지 빼기</button>
+          </div>
+          <p class="hint" id="sealHint">글자 직인은 발급인 이름 뒤에 ‘인’을 붙여 붉은 원형 도장으로 그립니다. 이미지 직인은 이 브라우저 메모리에만 머물고 서버로 올라가지 않습니다.</p>
+        </div>
+
+        <div class="slider-row">
+          <label for="fontScale">글자 크기 <output id="fontScaleOut" for="fontScale">100%</output></label>
+          <input type="range" id="fontScale" min="80" max="130" step="5" value="100">
+        </div>
+        <div class="slider-row">
+          <label for="lineHeight">본문 줄 간격 <output id="lineHeightOut" for="lineHeight">1.7</output></label>
+          <input type="range" id="lineHeight" min="13" max="24" step="1" value="17">
+        </div>
+
+        <div class="cp-two serial-row">
+          <label class="cp-field" for="yearInput">일련번호 연도
+            <input id="yearInput" type="number" min="2000" max="2100" step="1" inputmode="numeric" value="2026">
+          </label>
+          <label class="cp-field" for="startInput">시작 번호
+            <input id="startInput" type="number" min="0" max="9999" step="1" inputmode="numeric" value="1">
+          </label>
+        </div>
+        <label class="cp-check" for="serialChk"><input type="checkbox" id="serialChk" checked> 일련번호 표시 <span class="hint-inline" id="serialPreview">제 2026-001 호</span></label>
+      </section>
+    </div>
+
+    <!-- 오른쪽: 미리보기 -->
+    <section class="cp-output" aria-labelledby="hPreview">
+      <div class="out-bar no-print">
+        <h2 class="card-title" id="hPreview"><span class="num">4</span>A4 미리보기 <span class="count-badge" id="countBadge">0장</span></h2>
+        <div class="main-actions">
+          <button type="button" class="btn primary" id="printBtn">A4 바로 인쇄</button>
+          <button type="button" class="btn" id="presentBtn">크게 보기</button>
+        </div>
+      </div>
+      <p class="out-hint no-print">인쇄 대화상자에서 용지는 <b>A4</b>, 여백은 <b>기본/없음</b>, <b>머리글 및 바닥글</b>은 끄세요. 상장은 한 명씩 A4 한 장으로 페이지가 나뉩니다.</p>
+      <p class="out-warn" id="outWarn" hidden></p>
+      <div class="cert-preview" id="certPreview" aria-live="polite"></div>
+      <p class="out-more" id="outMore" hidden></p>
+    </section>
+  </div>
+
+  <section class="cp-help no-print">
+    <h2>이렇게 사용합니다</h2>
+    <ol class="help-list">
+      <li><b>양식 고르기</b> — 위의 <b>나이스에 없는 양식</b>에서 장학증서·감사장·공로상·학생자치회 임명장·학급 자체 상장·동아리·봉사 확인서 중 하나를 누르면 제목·수상명·본문·배지·테두리가 함께 바뀝니다. 모두 그 자리에서 자유롭게 고칠 수 있습니다.</li>
+      <li><b>명단 붙여넣기</b> — 엑셀·구글 시트에서 복사한 명단을 명단 칸에 그대로 붙여넣으세요. 한 줄이 상장 한 장입니다. 머리글 줄(<code>수상명, 학년반, 이름, 본문</code>)이 있으면 이름으로 열을 찾고, 없으면 열 해석을 바꿔 읽습니다.</li>
+      <li><b>행마다 다른 내용</b> — 명단의 <code>수상명</code>(또는 <code>칭호</code>·<code>활동명</code>)·<code>본문</code> 칸에 값이 있으면 그 행은 그 값을 쓰고, 비어 있으면 위에서 정한 공통 값을 씁니다. 학급 자체 상장은 행마다 칭호와 한 줄 이유를 넣으면 한 번에 여러 장이 만들어집니다.</li>
+      <li><b>디자인·번호</b> — 세로/가로 A4, 테두리 6종(클래식 금색·네이비·따뜻한 코랄·민트 포인트·미니멀·테두리 없음), 상단 배지, 직인(글자·이미지), 글자 크기·줄 간격, 일련번호(<code>제 2026-001 호</code>) 시작 번호를 정합니다. 번호는 명단 순서대로 자동으로 올라갑니다.</li>
+      <li><b>A4 바로 인쇄</b> — 미리보기 확인 후 누르면 사이트 머리글·버튼 없이 상장만 한 장씩 인쇄됩니다. <b>크게 보기</b>에서는 한 장씩 크게 넘겨 보며 교실 TV·프로젝터에 띄울 수 있습니다.</li>
+    </ol>
+    <p class="help-foot">예시 학교명 ‘한빛고등학교’·‘한빛고 장학회’와 예시 이름은 모두 가상의 샘플입니다. 실제 발급인·학교명으로 바꿔 사용하세요. 공식 표창장·개근상 등 나이스에서 출력되는 양식은 나이스에서 출력하고, 이 도구는 나이스에 없는 장학증서·감사장·공로상·학생자치회·학급 자체 상장·동아리 확인서에 쓰세요. 상장 문구와 직인 사용은 학교 규정과 발급 절차를 확인하세요.</p>
+
+    <h3 class="faq-title" id="faqTitle">자주 묻는 질문</h3>
+    <div class="tool-faq">
+  <details class="faq-item"><summary>나이스 상장과 무엇이 다른가요? 나이스에 없는 상장인가요?</summary><p>표창장·개근상처럼 나이스에서 바로 출력되는 공식 양식은 나이스에서 출력하세요. 이 도구는 나이스에서는 나오지 않는 장학증서·감사장·공로상·학생자치회 임명장·학급 자체 상장·동아리·봉사 확인서를 교사가 직접 문구를 정해 A4로 인쇄하는 데 맞췄습니다.</p></details>
+  <details class="faq-item"><summary>장학증서 양식은 어떻게 쓰나요?</summary><p>맨 위 양식 빠르게 고르기에서 장학증서를 누르고 제목·수상명(장학금 이름)·본문·발급인(예: 한빛고 장학회장)을 고친 뒤 명단에 수상명·학년반·이름·본문을 붙여넣습니다. 행마다 성적우수·모범·성장 장학금처럼 다른 수상명을 적으면 한 번에 여러 장이 나옵니다.</p></details>
+  <details class="faq-item"><summary>학급 자체 상장(칭찬상)은 어떻게 만드나요?</summary><p>학급 자체 상장 프리셋은 아침등교왕·급식클린상·질문왕·분위기메이커상처럼 칭호를 수상명 칸에, 한 줄 이유를 본문 칸에 적어 만듭니다. 칭호가 제목 위 배지로 크게 들어가고, 따뜻한 코랄 테두리와 담임교사 발급인이 기본으로 잡힙니다.</p></details>
+  <details class="faq-item"><summary>감사장·공로상은 학부모나 외부 인사에게도 쓸 수 있나요?</summary><p>네. 감사장 프리셋은 위 분은 으로 시작하는 문구를 쓰고, 명단의 학년반(소속) 칸에 학부모·진로멘토단·지역 강사처럼 소속을 적으면 됩니다. 공로상은 학생자치회·동아리·학교 발전에 공로가 큰 학생에게 쓰고, 학생자치회 임명장은 회장·부회장·부서장 임명에 씁니다.</p></details>
+  <details class="faq-item"><summary>테두리와 배지로 디자인을 바꿀 수 있나요?</summary><p>테두리는 클래식 금색·네이비·따뜻한 코랄·민트 포인트·미니멀·테두리 없음 6종이고, 상단 배지 문구에 {{수상명}}을 넣으면 행마다 다른 칭호가 띠로 들어갑니다. 세로/가로 A4, 글자 크기, 본문 줄 간격도 조절할 수 있습니다.</p></details>
+  <details class="faq-item"><summary>엑셀이나 구글 시트 명단은 어떻게 붙여넣나요?</summary><p>엑셀·구글 시트에서 명단 범위를 복사해 명단 칸에 그대로 붙여넣으면 한 줄이 상장 한 장이 됩니다. 탭이나 쉼표로 구분한 칸을 읽고, 머리글 줄(수상명, 학년반, 이름, 본문)이 있으면 이름으로 열을 찾습니다. 머리글이 없으면 열 해석에서 1열 이름만, 2열 학년반·이름, 3열, 4열 형식을 고를 수 있습니다.</p></details>
+  <details class="faq-item"><summary>설치나 회원가입, 로그인이 필요한가요?</summary><p>아니요. 주소만 열면 바로 쓸 수 있고 설치·로그인·회원가입이 없습니다. 학생 이름과 명단, 올린 직인 이미지는 외부 서버로 전송되지 않고 브라우저 안에서만 처리되며, 새로고침하면 모두 사라집니다.</p></details>
+  <details class="faq-item"><summary>A4 한 장에 몇 명까지 인쇄되나요? 페이지는 어떻게 나뉘나요?</summary><p>한 장에 한 명씩 들어가고, 인원수만큼 A4 페이지가 자동으로 나뉩니다. 세로와 가로 방향을 고를 수 있으며, 인쇄 대화상자에서 용지를 A4로, 머리글 및 바닥글은 끄면 여분의 글자 없이 상장만 깔끔하게 나옵니다.</p></details>
+  <details class="faq-item"><summary>일련번호 제 2026-001 호는 자동으로 올라가나요?</summary><p>네. 일련번호 표시를 켜고 연도와 시작 번호를 정하면 명단 순서대로 제 2026-001 호, 제 2026-002 호처럼 자동으로 올라갑니다. 본문·제목에 일련번호 변수를 넣어 원하는 자리에 표시할 수도 있고, 표시를 끄면 번호 없이 인쇄됩니다.</p></details>
+  <details class="faq-item"><summary>직인(도장)은 어떻게 넣나요?</summary><p>직인 표시를 켜면 발급인 이름 뒤에 인을 붙여 붉은 원형 글자 직인을 그립니다. 직인 이미지 선택으로 학교 직인 PNG 파일을 고르면 그 이미지가 들어가며, 이미지는 서버로 전송되지 않고 브라우저 메모리에만 머뭅니다.</p></details>
+</div>
+
+    <p class="help-links">관련 도구: <a href="/tools/seat-chart/">학급 자리 배치기</a> · <a href="/tools/neis-checker/">2026 생기부 자동 교정기</a> · <a href="/tools/activity-report/">학생 활동보고서 양식 생성기</a> · <a href="/tools/career-calculator/">교원 근무경력·정년·만기일 계산기</a><br>장학증서·감사장·학급 자체 상장을 엑셀 명단으로 한 번에 뽑는 방법은 <a href="/posts/certificate-batch-print/">「나이스에 없는 상장 일괄 출력, 엑셀 명단으로 장학증서·감사장·학급 상장 뽑기」</a> 글에 정리해 두었습니다.</p>
+  </section>
+</div>
+
+<!-- 인쇄 전용 영역: 화면에서는 숨기고 인쇄할 때만 채워 보여 줍니다 -->
+<div class="cert-print" id="certPrint" aria-hidden="true"></div>
+
+<!-- 크게 보기 (미리보기 캐러셀) -->
+<div class="present" id="present" hidden role="dialog" aria-modal="true" aria-label="상장 크게 보기">
+  <div class="present-top">
+    <p class="present-count" id="presentCount">1 / 3</p>
+    <button type="button" class="present-close" id="presentClose">✕ 닫기</button>
+  </div>
+  <div class="present-stage">
+    <button type="button" class="present-nav prev" id="presentPrev" aria-label="이전 상장">‹</button>
+    <div class="present-paper" id="presentPaper"></div>
+    <button type="button" class="present-nav next" id="presentNext" aria-label="다음 상장">›</button>
+  </div>
+  <p class="present-tip">← → 키로 넘기고 <kbd>Esc</kbd>로 닫습니다. 휴대폰에서는 좌우로 넘기세요.</p>
+</div>
+
+<style id="pageRule">@page { size: A4 portrait; margin: 0; }</style>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<p class="sr-only" role="status" id="live"></p>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav class="foot-links" aria-label="바닥글">
+      <a href="/tools/">무료 도구</a>
+      <a href="/tools/activity-report/">활동보고서</a>
+      <a href="/tools/neis-checker/">생기부 교정기</a>
+      <a href="/tools/seat-chart/">자리 배치기</a>
+      <a href="/tools/career-calculator/">경력·정년 계산기</a>
+      <a href="/tools/certificate-printer/">상장·증서 만들기</a>
+      <a href="/tools/leave-guide/">복무·경조사 가이드</a>
+      <a href="/tools/random-picker/">발표·모둠 뽑기</a>
+      <a href="/about/">소개</a>
+      <a href="/downloads/">자료실</a>
+      <a href="/rss.xml">RSS</a>
+      <a href="/sitemap.xml">사이트맵</a>
+    </nav>
+    <p class="foot-note">현직 교사가 익명으로 운영합니다. 학교명·실명·개별 학생 정보는 싣지 않습니다.</p>
+    <p class="foot-copy">© 2027 교사 자동화 연구소</p>
+  </div>
+</footer>
+</body>
+</html>
